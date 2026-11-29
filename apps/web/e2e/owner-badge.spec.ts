@@ -18,7 +18,7 @@ test("marks a dessert as Mia's, shows it calmly and takes the mark away again", 
   page,
 }) => {
   // 1. Add Mia on «Personen».
-  await page.goto('/more/people');
+  await page.goto('/settings/people');
   await expect(page.getByRole('heading', { level: 1, name: 'Personen' })).toBeVisible();
   await page.getByLabel('Name', { exact: true }).fill('Mia');
   await page.getByRole('button', { name: 'Person hinzufügen' }).click();

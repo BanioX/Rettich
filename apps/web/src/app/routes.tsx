@@ -178,23 +178,33 @@ export const routes: RouteObject[] = [
         }),
       },
       {
-        path: 'more/people',
+        path: 'settings',
+        lazy: async () => ({
+          Component: (await import('../features/settings/SettingsPage')).SettingsPage,
+        }),
+      },
+      {
+        path: 'settings/people',
         lazy: async () => ({
           Component: (await import('../features/people/PeoplePage')).PeoplePage,
         }),
       },
       {
-        path: 'more/data',
+        path: 'settings/data',
         lazy: async () => ({
           Component: (await import('../features/household/HouseholdPage')).HouseholdPage,
         }),
       },
       {
-        path: 'more/extras',
+        path: 'settings/extras',
         lazy: async () => ({
           Component: (await import('../features/more/ExtrasPage')).ExtrasPage,
         }),
       },
+      // Before the gear (ADR-0098) these lived under «Mehr»: old links and bookmarks still open them.
+      { path: 'more/people', element: <Navigate to="/settings/people" replace /> },
+      { path: 'more/data', element: <Navigate to="/settings/data" replace /> },
+      { path: 'more/extras', element: <Navigate to="/settings/extras" replace /> },
       // Addresses before the four tabs (ADR-0031): bookmarks and installed apps keep working.
       { path: 'scan', element: <Navigate to="/add" replace /> },
       // «Mit eigener KI» was removed on 7.11.2026 (ADR-0012): old links land on «Erfassen».

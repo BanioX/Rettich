@@ -10,10 +10,13 @@ test.describe('a new person', () => {
     const more = page.getByRole('main');
     await expect(more.getByRole('link', { name: /^Journal/ })).toBeVisible();
     await expect(more.getByRole('link', { name: /^Nachkaufen/ })).toBeVisible();
-    await expect(more.getByRole('link', { name: /^Deine Daten/ })).toBeVisible();
-    for (const hidden of [/^Klimabilanz/, /^Wo ist was\?/, /^Personen/, /^Ferien-Check/]) {
+    for (const hidden of [/^Klimabilanz/, /^Wo ist was\?/, /^Ferien-Check/]) {
       await expect(more.getByRole('link', { name: hidden })).toHaveCount(0);
     }
+    // Settings sit behind the gear at the top right (ADR-0098).
+    await more.getByRole('link', { name: 'Einstellungen' }).click();
+    await expect(more.getByRole('link', { name: /^Deine Daten/ })).toBeVisible();
+    await expect(more.getByRole('link', { name: /^Personen/ })).toHaveCount(0);
 
     await more.getByRole('link', { name: /^Funktionen.*Basis/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Funktionen' })).toBeVisible();
@@ -38,8 +41,9 @@ test.describe('a new person', () => {
     );
     await page.getByRole('link', { name: 'Mehr' }).first().click();
     await expect(more.getByRole('link', { name: /^Wo ist was\?/ })).toBeVisible();
-    await expect(more.getByRole('link', { name: /^Personen/ })).toBeVisible();
     await expect(more.getByRole('link', { name: /^Klimabilanz/ })).toHaveCount(0);
+    await more.getByRole('link', { name: 'Einstellungen' }).click();
+    await expect(more.getByRole('link', { name: /^Personen/ })).toBeVisible();
     await expect(more.getByRole('link', { name: /^Funktionen.*Eigene Auswahl/ })).toBeVisible();
   });
 });
@@ -54,7 +58,7 @@ test.describe('a new person under «Wissen»', () => {
     await expect(page.getByText('Funktionen', { exact: true })).toBeVisible();
     await expect(page.getByText('Klimabilanz', { exact: true })).toHaveCount(0);
 
-    await page.goto('/more/extras');
+    await page.goto('/settings/extras');
     await page.getByRole('switch', { name: 'Erweitert' }).click();
     await page.goto('/knowledge');
     await expect(page.getByRole('heading', { level: 2, name: 'Rezepte' })).toBeVisible();
@@ -88,7 +92,7 @@ test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
     await page.goto('/add');
     await expect(page.getByRole('link', { name: /Reste erfassen/ })).toHaveCount(0);
 
-    await page.goto('/more/extras');
+    await page.goto('/settings/extras');
     await page.getByRole('switch', { name: 'Erweitert' }).click();
     await page.goto('/add');
     await expect(page.getByRole('link', { name: /Reste erfassen/ })).toBeVisible();
@@ -106,7 +110,11 @@ test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
 
 test('a person who already uses Rettich keeps every function', async ({ page }) => {
   await page.goto('/more');
-  for (const shown of [/^Klimabilanz/, /^Wo ist was\?/, /^Personen/, /^Funktionen.*Erweitert/]) {
+  for (const shown of [/^Klimabilanz/, /^Wo ist was\?/]) {
+    await expect(page.getByRole('main').getByRole('link', { name: shown })).toBeVisible();
+  }
+  await page.goto('/settings');
+  for (const shown of [/^Personen/, /^Funktionen.*Erweitert/]) {
     await expect(page.getByRole('main').getByRole('link', { name: shown })).toBeVisible();
   }
 });

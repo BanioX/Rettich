@@ -28,6 +28,7 @@ Was der Code ausserhalb seiner selbst bewirkt: ans Netz senden, auf dem Gerät s
 | SE-31 | localStorage | `fridgeai:feedback-ask` | «Später» (bis wann) und «Nicht mehr fragen» für die Frage nach einer Woche; nicht im Export (ADR-0089) | bis zum Löschen der Website-Daten |
 | SE-36 | localStorage | `fridgeai:open-food-facts` | Ob Rettich Open Food Facts fragen darf: «on» oder «off»; neue Personen «off», nicht im Export (ADR-0096) | bis zum Löschen der Website-Daten |
 | SE-35 | localStorage | `fridgeai:extras` | Welche Funktionen dieses Gerät zeigt: «Erweitert» an oder aus und jede Gruppe; nur Anzeige, nicht im Export (ADR-0095) | bis zum Löschen der Website-Daten |
+| SE-37 | sessionStorage | `fridgeai:settings-from` | Tab, auf dem das Zahnrad getippt wurde; «Zurück» in den Einstellungen führt dorthin, nicht im Export (ADR-0098) | bis der Tab zu ist |
 
 ## Geräte-Funktionen
 

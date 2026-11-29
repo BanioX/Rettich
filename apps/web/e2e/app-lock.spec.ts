@@ -18,7 +18,7 @@ test('app lock: on → reload → locked without app content → unlock → cont
     },
   });
 
-  await page.goto('/more/data');
+  await page.goto('/settings/data');
   const lockSwitch = page.getByRole('switch', { name: 'App-Sperre verwenden' });
   await expect(lockSwitch).toBeEnabled();
   await lockSwitch.click();

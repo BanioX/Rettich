@@ -96,7 +96,7 @@ describe('TodayPage', () => {
       name: new RegExp(`^${messages.today.backup.title}`),
     });
     expect(row.textContent).toContain('vor 40 Tagen');
-    expect(row.getAttribute('href')).toBe('/more/data');
+    expect(row.getAttribute('href')).toBe('/settings/data');
   });
 
   it('shows «Nicht mehr verwenden» for use-by items past their date', async () => {

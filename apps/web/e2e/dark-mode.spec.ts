@@ -15,7 +15,15 @@ test('dark mode: the main screens pass the accessibility check, contrast include
   const ground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(ground).toBe('rgb(11, 12, 14)');
 
-  for (const path of ['/', '/inventory', '/add', '/more', '/more/history', '/knowledge']) {
+  for (const path of [
+    '/',
+    '/inventory',
+    '/add',
+    '/more',
+    '/more/history',
+    '/knowledge',
+    '/settings',
+  ]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const results = await new AxeBuilder({ page }).analyze();

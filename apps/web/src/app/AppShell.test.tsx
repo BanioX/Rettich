@@ -109,19 +109,25 @@ describe('AppShell', () => {
     expect(screen.getByRole('tablist')).toBeDefined();
   });
 
-  it('opens Nachkaufen and the data from the «Mehr» menu', async () => {
+  it('opens the data behind the gear and Nachkaufen from the «Mehr» menu (ADR-0098)', async () => {
     await renderAt('/more');
     expect(
       await screen.findByRole('heading', { level: 1, name: messages.pages.more }),
     ).toBeDefined();
     expect(screen.queryByText(/Schnittstelle/)).toBeNull();
-    await userEvent.click(screen.getByRole('link', { name: new RegExp(messages.pages.data) }));
+    await userEvent.click(screen.getByRole('link', { name: messages.settings.open }));
+    await userEvent.click(
+      await screen.findByRole('link', { name: new RegExp(messages.pages.data) }),
+    );
     expect(
       await screen.findByRole('heading', { level: 1, name: messages.pages.data }),
     ).toBeDefined();
-    // The back link in the page, not the tab of the same name.
     await userEvent.click(
-      within(screen.getByRole('main')).getByRole('link', { name: messages.pages.more }),
+      within(screen.getByRole('main')).getByRole('link', { name: messages.pages.settings }),
+    );
+    // Back to the tab the gear was on, not into the page just left.
+    await userEvent.click(
+      within(await screen.findByRole('main')).getByRole('link', { name: messages.pages.more }),
     );
     await userEvent.click(
       await screen.findByRole('link', { name: new RegExp(messages.pages.shopping) }),

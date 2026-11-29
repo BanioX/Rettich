@@ -32,6 +32,7 @@ export const messages = {
     climate: 'Klimabilanz',
     people: 'Personen',
     extras: 'Funktionen',
+    settings: 'Einstellungen',
   },
   placeholder: 'Kommt bald.',
   loading: 'Rettich wird geladen …',
@@ -945,7 +946,7 @@ export const messages = {
       },
       {
         title: 'Gehört',
-        text: 'Markiere etwas mit den Initialen der Person, der es gehört. Ohne Markierung darf es jede Person im Haushalt verwerten. Die Personen findest du unter «Mehr».',
+        text: 'Markiere etwas mit den Initialen der Person, der es gehört. Ohne Markierung darf es jede Person im Haushalt verwerten. Die Personen findest du in den Einstellungen, oben rechts beim Zahnrad.',
       },
       {
         title: 'Abzeichen',
@@ -977,7 +978,7 @@ export const messages = {
       },
       {
         title: 'Sicherung',
-        text: 'Alles bleibt auf diesem Gerät. Darum lohnt sich ab und zu ein Export unter «Mehr» bei «Deine Daten». So gehen deine Daten nicht verloren, wenn das Gerät ausfällt.',
+        text: 'Alles bleibt auf diesem Gerät. Darum lohnt sich ab und zu ein Export unter «Einstellungen» bei «Deine Daten». So gehen deine Daten nicht verloren, wenn das Gerät ausfällt.',
       },
       {
         title: 'Nährwerte bei Frischem',
@@ -993,7 +994,7 @@ export const messages = {
       },
       {
         title: 'App-Sperre',
-        text: 'Unter «Mehr» bei «Deine Daten» kannst du Rettich sperren. Dann öffnet es sich erst nach Face ID, Touch ID oder dem Code deines Geräts. Das prüft das Gerät selbst, ohne Server.',
+        text: 'In den Einstellungen (Zahnrad oben rechts) kannst du Rettich unter «Deine Daten» sperren. Dann öffnet es sich erst nach Face ID, Touch ID oder dem Code deines Geräts. Das prüft das Gerät selbst, ohne Server.',
       },
       {
         title: 'Teilen an Rettich',
@@ -1001,7 +1002,7 @@ export const messages = {
       },
       {
         title: 'Funktionen',
-        text: 'Rettich zeigt zuerst das Wichtigste. Unter «Mehr» bei «Funktionen» schaltest du mit «Erweitert» weitere Gruppen dazu, jede einzeln. Ausblenden löscht nichts.',
+        text: 'Rettich zeigt zuerst das Wichtigste. In den Einstellungen (Zahnrad oben rechts) schaltest du unter «Funktionen» mit «Erweitert» weitere Gruppen dazu, jede einzeln. Ausblenden löscht nichts.',
       },
     ],
     guideTitle: 'Haltbarkeit A–Z',
@@ -1142,8 +1143,8 @@ export const messages = {
     empty: 'Noch kein Abzeichen. Das erste kommt mit deiner ersten Rettung.',
   },
   more: {
-    /** The three groups of «Mehr» (ADR-0076). */
-    groups: { daily: 'Im Alltag', balance: 'Bilanz', household: 'Haushalt' },
+    /** The two groups of «Mehr» (ADR-0076, ADR-0098). */
+    groups: { daily: 'Im Alltag', balance: 'Bilanz' },
     install: 'Rettich als App',
     installIos:
       'In Safari unten auf «Teilen» tippen, dann «Zum Home-Bildschirm». Danach startet Rettich wie eine App, auch offline.',
@@ -1169,6 +1170,12 @@ export const messages = {
     vacationDetail: 'Was bis zu deiner Rückkehr abläuft',
     /** «Funktionen» (ADR-0095): which set this device shows. */
     extrasDetail: { basis: 'Basis', extended: 'Erweitert', custom: 'Eigene Auswahl' },
+  },
+  /** «Einstellungen» behind the gear at the top right of every tab (ADR-0098). */
+  settings: {
+    open: 'Einstellungen',
+    household: 'Haushalt',
+    device: 'Auf diesem Gerät',
   },
   /** «Funktionen» (ADR-0095): «Basis» first, every extra group switchable. */
   extras: {

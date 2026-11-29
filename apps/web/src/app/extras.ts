@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 /**
  * Rettich starts with «Basis», the essentials; everything else is an extra a person switches on
- * under «Mehr › Funktionen», as a whole («Erweitert») or group by group (ADR-0095). Hiding an extra hides
+ * under «Einstellungen › Funktionen», as a whole («Erweitert») or group by group (ADR-0095). Hiding an extra hides
  * its entry points only: its data stays, in the database and in the backup.
  */
 export const EXTRA_GROUPS = [
