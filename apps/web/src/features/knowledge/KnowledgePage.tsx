@@ -11,6 +11,7 @@ import { CookToday, OwnRecipes } from '../recipes/RecipeIdeas';
 import { factFor } from './food-facts';
 import { describeDays, shelfGuide, type GuideEntry } from './shelf-guide';
 import { FoodIcon } from '../../ui/FoodIcon';
+import { SettingsButton } from '../../ui/SettingsButton';
 import { TextWithMarks } from '../../ui/TextWithMarks';
 
 const t = messages.knowledge;
@@ -89,7 +90,10 @@ export function KnowledgePage() {
   return (
     <div className="space-y-6 pb-8">
       <div>
-        <h1 className="large-title">{messages.pages.knowledge}</h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="large-title">{messages.pages.knowledge}</h1>
+          <SettingsButton />
+        </div>
         <p className="mt-1 text-ink-muted">{t.intro}</p>
       </div>
 

@@ -114,7 +114,7 @@ export function PeoplePage() {
   return (
     <div className="space-y-6 pb-8">
       <div>
-        <BackLink to="/more" label={messages.pages.more} />
+        <BackLink to="/settings" label={messages.pages.settings} />
         <h1 className="large-title">{messages.pages.people}</h1>
       </div>
 

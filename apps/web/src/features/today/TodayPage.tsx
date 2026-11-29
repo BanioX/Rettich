@@ -25,6 +25,7 @@ import { MenuList, type MenuEntry } from '../../ui/MenuList';
 import { InventoryItemRow } from '../inventory/InventoryItemRow';
 import { useAttention } from '../inventory/use-attention';
 import { SWIPE_HINT_ID, useSwipeOutcome } from '../inventory/swipe-outcome';
+import { SettingsButton } from '../../ui/SettingsButton';
 import { SwipeAction } from '../../ui/SwipeAction';
 import { RecentAchievements } from '../achievements/RecentAchievements';
 import { ClimateCard } from '../climate/ClimateCard';
@@ -126,7 +127,7 @@ export function TodayPage() {
     ...(showBackup
       ? [
           {
-            to: '/more/data',
+            to: '/settings/data',
             icon: HardDriveDownload,
             title: t.backup.title,
             detail:
@@ -138,7 +139,10 @@ export function TodayPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="large-title">{messages.pages.start}</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="large-title">{messages.pages.start}</h1>
+        <SettingsButton />
+      </div>
 
       {all.length === 0 ? <StartIntro /> : null}
 

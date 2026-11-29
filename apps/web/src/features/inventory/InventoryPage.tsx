@@ -22,6 +22,7 @@ import { expiryBadge } from '../../ui/expiry-badge';
 import { closedItemFrom } from './closed-item';
 import { factFor } from '../knowledge/food-facts';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';
+import { SettingsButton } from '../../ui/SettingsButton';
 import { InventoryItemRow } from './InventoryItemRow';
 import { useAttention } from './use-attention';
 import { useExtra } from '../../app/extras';
@@ -427,15 +428,18 @@ export function InventoryPage() {
     <div className="space-y-5 pb-8">
       <div className="flex items-center justify-between gap-3">
         <h1 className="large-title">{messages.pages.inventory}</h1>
-        {organize ? (
-          <button
-            type="button"
-            onClick={selection.active ? selection.stop : selection.start}
-            className="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 font-semibold text-basil-700 transition-colors hover:bg-surface-muted"
-          >
-            {selection.active ? t.select.done : t.select.enter}
-          </button>
-        ) : null}
+        <div className="flex items-center gap-1">
+          {organize ? (
+            <button
+              type="button"
+              onClick={selection.active ? selection.stop : selection.start}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 font-semibold text-basil-700 transition-colors hover:bg-surface-muted"
+            >
+              {selection.active ? t.select.done : t.select.enter}
+            </button>
+          ) : null}
+          {selection.active ? null : <SettingsButton />}
+        </div>
       </div>
 
       <ClosedNotice />

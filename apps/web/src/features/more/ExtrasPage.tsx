@@ -7,7 +7,7 @@ import { Switch } from '../../ui/Switch';
 const t = messages.extras;
 
 /**
- * «Mehr › Funktionen» (ADR-0095): what «Basis» always shows, one switch for «Erweitert», under it
+ * «Einstellungen › Funktionen» (ADR-0095): what «Basis» always shows, one switch for «Erweitert», under it
  * every group of extras on its own, like the iOS settings. The choice belongs to this device and changes no data.
  */
 export function ExtrasPage() {
@@ -16,7 +16,7 @@ export function ExtrasPage() {
   return (
     <div className="space-y-6">
       <div>
-        <BackLink to="/more" label={messages.pages.more} />
+        <BackLink to="/settings" label={messages.pages.settings} />
         <h1 className="large-title">{messages.pages.extras}</h1>
       </div>
       <p className="text-ink-muted">{t.intro}</p>

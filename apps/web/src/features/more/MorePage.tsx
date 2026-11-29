@@ -7,18 +7,16 @@ import {
   Leaf,
   MapPin,
   Plane,
-  ShieldCheck,
   ShoppingBasket,
-  SlidersHorizontal,
   Smartphone,
-  Users,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { extrasLevel, isShown, useExtras, type ExtraGroup } from '../../app/extras';
+import { isShown, useExtras, type ExtraGroup } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
 import { Card } from '../../ui/Card';
 import { MenuList, type MenuEntry } from '../../ui/MenuList';
+import { SettingsButton } from '../../ui/SettingsButton';
 import { readLastCheck } from '../check/check-state';
 
 const t = messages.more;
@@ -37,14 +35,14 @@ function isInstalled(): boolean {
 const isIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
 
 /**
- * «Mehr» (ADR-0031): everything that is not the daily fridge – reports, Nachkaufen, the person's
- * data and privacy, the install hint – as one menu, so the tab bar keeps four clear places.
+ * «Mehr» (ADR-0031): everything that is not the daily fridge – Nachkaufen, the balance, reports,
+ * the install hint – as one menu. Settings and the person's data sit behind the gear (ADR-0098).
  */
 export function MorePage() {
   const { today } = useAppData();
   const [lastCheck] = useState(readLastCheck);
   const extras = useExtras();
-  /** Three groups as in the iOS settings (ADR-0076): what you use each week comes first. */
+  /** Two groups as in the iOS settings (ADR-0076): what you use each week comes first. */
   const groups: { id: string; title: string; entries: (MenuEntry & { extra?: ExtraGroup })[] }[] = [
     {
       id: 'daily',
@@ -112,26 +110,6 @@ export function MorePage() {
         },
       ],
     },
-    {
-      id: 'household',
-      title: t.groups.household,
-      entries: [
-        {
-          to: '/more/people',
-          icon: Users,
-          title: messages.pages.people,
-          detail: t.peopleDetail,
-          extra: 'household',
-        },
-        { to: '/more/data', icon: ShieldCheck, title: messages.pages.data, detail: t.dataDetail },
-        {
-          to: '/more/extras',
-          icon: SlidersHorizontal,
-          title: messages.pages.extras,
-          detail: t.extrasDetail[extrasLevel(extras)],
-        },
-      ],
-    },
   ];
   // Extras the person has not switched on stay out of the menu (ADR-0095); their pages still open.
   const shown = groups.map((group) => ({
@@ -142,7 +120,10 @@ export function MorePage() {
   }));
   return (
     <div className="space-y-6">
-      <h1 className="large-title">{messages.pages.more}</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="large-title">{messages.pages.more}</h1>
+        <SettingsButton />
+      </div>
 
       {isInstalled() ? null : (
         <Card variant="tip">

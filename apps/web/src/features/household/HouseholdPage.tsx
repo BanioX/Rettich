@@ -161,7 +161,7 @@ export function HouseholdPage() {
   return (
     <div className="space-y-6">
       <div>
-        <BackLink to="/more" label={messages.pages.more} />
+        <BackLink to="/settings" label={messages.pages.settings} />
         <h1 className="large-title">{messages.pages.data}</h1>
       </div>
 

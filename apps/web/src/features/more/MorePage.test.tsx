@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto';
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { addDays } from '@fridgeai/core';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -42,18 +42,16 @@ describe('«Mehr»: Kühlschrank-Check', () => {
     expect((await row()).textContent).toContain('Zuletzt vor 5 Tagen');
   });
 
-  it('puts Nachkaufen first, in three groups', async () => {
+  it('puts Nachkaufen first, in two groups, and leaves the settings to the gear', async () => {
     renderMore();
     const daily = await screen.findByRole('region', { name: messages.more.groups.daily });
     expect(within(daily).getAllByRole('link')[0]?.getAttribute('href')).toBe('/shopping');
     const balance = screen.getByRole('region', { name: messages.more.groups.balance });
     expect(within(balance).getByRole('link', { name: /^Journal/ })).toBeDefined();
-    const household = screen.getByRole('region', { name: messages.more.groups.household });
-    expect(
-      within(household)
-        .getAllByRole('link')
-        .map((link) => link.getAttribute('href')),
-    ).toEqual(['/more/people', '/more/data', '/more/extras']);
+    expect(screen.queryByRole('link', { name: /^Deine Daten/ })).toBeNull();
+    expect(screen.getByRole('link', { name: messages.settings.open }).getAttribute('href')).toBe(
+      '/settings',
+    );
   });
 
   it('shows the essentials only, while «Erweitert» is off (ADR-0095)', async () => {
@@ -67,17 +65,6 @@ describe('«Mehr»: Kühlschrank-Check', () => {
     ).toEqual(['/shopping']);
     const balance = screen.getByRole('region', { name: messages.more.groups.balance });
     expect(within(balance).getAllByRole('link')).toHaveLength(1);
-    expect(screen.getByRole('link', { name: /^Funktionen.*Basis/ })).toBeDefined();
-  });
-
-  it('names the set: Basis, Erweitert or an own choice', async () => {
-    writeExtras({ on: true, groups: { ...ESSENTIALS.groups, nutrition: false } });
-    renderMore();
-    expect(await screen.findByRole('link', { name: /^Funktionen.*Eigene Auswahl/ })).toBeDefined();
-    act(() => {
-      writeExtras({ ...ESSENTIALS, on: true });
-    });
-    expect(await screen.findByRole('link', { name: /^Funktionen.*Erweitert/ })).toBeDefined();
   });
 
   it('words today and yesterday', () => {

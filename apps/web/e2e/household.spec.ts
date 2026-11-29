@@ -12,6 +12,9 @@ test('exports the data, deletes everything after asking and imports the export a
   await expect(page.getByRole('heading', { level: 1, name: 'Mehr' })).toBeVisible();
   await expect(page.getByText('Schnittstelle')).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole('link', { name: 'Einstellungen' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Einstellungen' })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.getByRole('link', { name: /^Deine Daten/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Deine Daten' })).toBeVisible();
   await expect(page.getByText('Kein Konto, kein Tracking, keine Werbung.')).toBeVisible();
@@ -50,7 +53,7 @@ test('exports the data, deletes everything after asking and imports the export a
   await expect(page.getByText('Hier liegt noch nichts.')).toBeVisible();
 
   // On a new device or web address: bring the export back.
-  await page.goto('/more/data');
+  await page.goto('/settings/data');
   const picker = page.getByLabel('Exportdatei wählen');
   await picker.setInputFiles({
     name: 'notiz.json',
@@ -85,7 +88,7 @@ test('protects the backup with a password and opens it again only with that pass
   await page.getByRole('button', { name: 'Speichern', exact: true }).click();
   // Saved once the form is gone; a reload before that loses the write.
   await expect(page).not.toHaveURL(/\/inventory\/new$/);
-  await page.goto('/more/data');
+  await page.goto('/settings/data');
 
   await page.getByLabel('Mit Passwort schützen').check();
   const password = page.getByLabel('Passwort', { exact: true });
@@ -114,7 +117,7 @@ test('protects the backup with a password and opens it again only with that pass
   await page.getByRole('button', { name: 'Ja, alles löschen' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Start' })).toBeVisible();
 
-  await page.goto('/more/data');
+  await page.goto('/settings/data');
   await page.getByLabel('Exportdatei wählen').setInputFiles({
     name: file.suggestedFilename(),
     mimeType: 'application/json',
@@ -132,4 +135,18 @@ test('protects the backup with a password and opens it again only with that pass
   await expect(page.getByRole('heading', { level: 1, name: 'Start' })).toBeVisible();
   await page.goto('/inventory');
   await expect(page.getByText('Quark')).toBeVisible();
+});
+
+test('old addresses under «Mehr» open the same pages under «Einstellungen» (ADR-0098)', async ({
+  page,
+}) => {
+  await page.goto('/more/data');
+  await expect(page).toHaveURL(/\/settings\/data$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Deine Daten' })).toBeVisible();
+  // The gear sits at the top right of every tab and leads back to where it was tapped.
+  await page.goto('/inventory');
+  await page.getByRole('link', { name: 'Einstellungen' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Einstellungen' })).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: 'Vorrat' }).click();
+  await expect(page).toHaveURL(/\/inventory$/);
 });

@@ -19,7 +19,7 @@ test.describe('a new person', () => {
     await page.waitForTimeout(1500);
     expect(asked).toEqual([]);
 
-    await page.goto('/more/data');
+    await page.goto('/settings/data');
     const off = page.getByRole('switch', { name: 'Produktdaten aus dem Netz' });
     await expect(off).toHaveAttribute('aria-checked', 'false');
     await expect(page.getByText(/^Aus: Nichts geht hinaus/)).toBeVisible();
