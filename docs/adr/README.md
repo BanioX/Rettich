@@ -22,7 +22,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0012](0012-bring-your-own-ai.md) | KI-Erkennung über die KI der Nutzer:innen («Bring your own AI») | teilweise abgelöst: Stufe 1 entfernt, Stufe 2 offen | 2026-11-06 |
 | [0013](0013-preview-deployments-cloudflare.md) | Vorschau-Deployments auf Cloudflare Workers | angenommen | 2026-11-06 |
 | [0014](0014-barcode-scanning.md) | Barcode- und QR-Scan im Browser (ZXing als WebAssembly, selbst gehostet) | angenommen | 2026-11-06 |
-| [0015](0015-licensing.md) | Lizenz proprietär | angenommen | 2026-11-06 |
+| [0015](0015-licensing.md) | Lizenz proprietär | abgelöst durch [0102](0102-agpl-3-license.md) | 2026-11-06 |
 | [0016](0016-open-food-facts.md) | Produktdaten zum Barcode – zuerst lokal, dann Open Food Facts | angenommen | 2026-11-06 |
 | [0017](0017-release-and-maintenance-rhythm.md) | Releases und Pflege-Rhythmus – automatisch, durch Claude | angenommen | 2026-11-06 |
 | [0018](0018-number-format.md) | Zahlen mit Dezimalpunkt, wie bei Franken | angenommen | 2026-11-06 |
@@ -108,3 +108,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0098](0098-settings-gear-and-heuristics.md) | Einstellungen hinter dem Zahnrad, Nielsens zehn Heuristiken | angenommen | 2026-11-29 |
 | [0099](0099-simple-level.md) | Stufe «Einfach» für neue Personen | angenommen | 2026-11-30 |
 | [0100](0100-live-on-github-pages.md) | Die Live-App kommt nach jedem grünen Lauf auf GitHub Pages | angenommen | 2026-11-30 |
+| [0102](0102-agpl-3-license.md) | Open-Source-Lizenz GNU AGPLv3 (`AGPL-3.0-only`) | angenommen | 2026-11-30 |

@@ -41,22 +41,28 @@ function licenses(production) {
   return Object.entries(JSON.parse(output));
 }
 
+const thirdParty = (packages) =>
+  packages.filter((item) => item.name !== 'fridgeai' && !item.name.startsWith('@fridgeai/'));
 const names = (packages) => packages.map((item) => item.name).join(', ');
 const problems = [];
 
 for (const [licence, packages] of licenses(true)) {
-  if (!permissive(licence)) {
-    problems.push(`runtime  ${licence}: ${names(packages)}`);
+  const external = thirdParty(packages);
+  if (external.length > 0 && !permissive(licence)) {
+    problems.push(`runtime  ${licence}: ${names(external)}`);
   }
 }
 for (const [licence, packages] of licenses(false)) {
-  if (STRONG_COPYLEFT.test(licence) && !permissive(licence)) {
-    problems.push(`tooling  ${licence}: ${names(packages)}`);
+  const external = thirdParty(packages);
+  if (external.length > 0 && STRONG_COPYLEFT.test(licence) && !permissive(licence)) {
+    problems.push(`tooling  ${licence}: ${names(external)}`);
   }
 }
 
 if (problems.length > 0) {
-  console.error(`Licences that could limit commercial use (ADR-0015):\n${problems.join('\n')}`);
+  console.error(
+    `Third-party licences that could limit dual-licensing (ADR-0102):\n${problems.join('\n')}`,
+  );
   process.exit(1);
 }
-process.stdout.write('Licences OK: runtime permissive, no strong copyleft anywhere.\n');
+process.stdout.write('Licences OK: third-party runtime permissive, no third-party copyleft.\n');

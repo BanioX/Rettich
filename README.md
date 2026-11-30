@@ -10,7 +10,7 @@ Bis 7.11.2026 hiess die App «FridgeAI». Das Repo heisst seit 14.11.2026 `Banio
 
 Local-first PWA für Schweizer Haushalte (WGs, Paare, Familien). Rettich zeigt dir, was mit deinen Lebensmitteln passiert: was du verwertest, was du entsorgst und was es kostet ([ADR-0046](docs/adr/0046-awareness-verwertet-entsorgt.md)). Alles läuft offline auf dem Gerät: Quittungen, Barcodes und Nährwerttabellen liest Rettich selbst, ohne Cloud-KI und ohne Konto.
 
-**Product Owner:** Alban Hyseni · **Stand:** Version 0.23.0 ([Releases](https://github.com/BanioX/Rettich/releases), [Änderungen](CHANGELOG.md)), im Pilot ([`docs/pilot.md`](docs/pilot.md)); Teilen im Haushalt folgt · **Lizenz:** proprietär, alle Rechte vorbehalten
+**Product Owner:** Alban Hyseni · **Stand:** Version 0.23.0 ([Releases](https://github.com/BanioX/Rettich/releases), [Änderungen](CHANGELOG.md)), im Pilot ([`docs/pilot.md`](docs/pilot.md)); Teilen im Haushalt folgt · **Lizenz:** [GNU AGPLv3](LICENSE) ([`NOTICE`](NOTICE))
 
 ---
 
@@ -179,6 +179,6 @@ CLAUDE.md            Arbeitsregeln für die KI-Entwicklung
 
 ## Lizenz
 
-**Proprietär – alle Rechte vorbehalten** ([`LICENSE`](LICENSE), [ADR-0015](docs/adr/0015-licensing.md)). Das Repo ist öffentlich einsehbar, frei verwenden darf den Code trotzdem niemand.
+**GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE), [ADR-0102](docs/adr/0102-agpl-3-license.md); löst [ADR-0015](docs/adr/0015-licensing.md) ab). Urheberrecht: Copyright (C) 2026 Alban Hyseni. Jede Kopie, Änderung und jeder Betrieb über ein Netzwerk muss Lizenz und Urheberhinweis beibehalten und den vollständigen Quelltext unter `AGPL-3.0-only` zugänglich machen.
 
-Verwendete Bibliotheken stehen unter permissiven Lizenzen (MIT, Apache-2.0, ISC, BSD, OFL für Schriften); `pnpm licenses:check` und die CI verhindern Copyleft-Abhängigkeiten im ausgelieferten Code. Produktdaten von [Open Food Facts](https://world.openfoodfacts.org) stehen unter der ODbL und werden in der App genannt.
+Verwendete Dritt-Bibliotheken stehen unter permissiven Lizenzen (MIT, Apache-2.0, ISC, BSD, OFL für Schriften); `pnpm licenses:check` und die CI verhindern fremde Copyleft-Abhängigkeiten im ausgelieferten Code. Produktdaten von [Open Food Facts](https://world.openfoodfacts.org) stehen unter der ODbL und werden in der App genannt.
