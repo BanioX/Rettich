@@ -94,9 +94,18 @@ export function createProductSearchHandler({ db, search, localSearch }: HandlerC
       ),
     );
     const shipped =
-      localSearch === undefined ? [] : await localSearch.searchByName(input.query, input.limit);
+      localSearch === undefined
+        ? []
+        : await localSearch.searchByName(input.query, Math.max(input.limit * 5, 50));
     const fromCatalog =
-      shipped === 'unavailable' ? [] : toFound(shipped, 'catalog', seenGtins, seenNames);
+      shipped === 'unavailable'
+        ? []
+        : toFound(
+            shipped.filter((hit) => matchesAllWords(input.query, `${hit.name} ${hit.brand ?? ''}`)),
+            'catalog',
+            seenGtins,
+            seenNames,
+          );
     const localPlusOwn = [...own, ...fromCatalog].slice(0, input.limit);
     if (search === undefined || localPlusOwn.length >= input.limit) {
       return {

@@ -97,6 +97,16 @@ describe('localCatalogSearch', () => {
     ]);
     expect(await search.searchByName('Kirschen', 5)).toEqual([]);
   });
+
+  it('finds a product from the start of a word with three letters or more', async () => {
+    const names = async (query: string) => {
+      const hits = await search.searchByName(query, 5);
+      return hits === 'unavailable' ? hits : hits.map((hit) => hit.name);
+    };
+    expect(await names('Vollm')).toEqual(['Vollmilch UHT']);
+    expect(await names('Jog erd')).toEqual(['Joghurt Erdbeer']);
+    expect(await names('Vo')).toEqual([]);
+  });
 });
 
 describe('receipts.matchLine with the shipped catalog', () => {

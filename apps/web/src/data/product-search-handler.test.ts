@@ -34,10 +34,12 @@ beforeEach(async () => {
 describe('products.search', () => {
   it('finds own products first, then the shipped catalog, then Open Food Facts', async () => {
     const localSearch: ProductSearch = {
-      searchByName: () =>
+      searchByName: vi.fn<ProductSearch['searchByName']>(() =>
         Promise.resolve([
           { name: 'Apfelschorle', brand: 'FLIRT', packSize: '1.5 l', hints: ['Schorle'] },
+          { name: 'Weggli Butter', brand: 'Coop', packSize: '6 × 40 g', hints: ['Brot'] },
         ]),
+      ),
     };
     const searchByName = vi.fn<ProductSearch['searchByName']>(() =>
       Promise.resolve([
@@ -61,10 +63,10 @@ describe('products.search', () => {
     expect(result.products).toEqual([
       expect.objectContaining({ name: 'Coop Weggli', gtin: weggli, source: 'household' }),
       expect.objectContaining({
-        name: 'Apfelschorle',
-        brand: 'FLIRT',
-        packSize: '1.5 l',
-        categoryId: 'drinks-juice',
+        name: 'Weggli Butter',
+        brand: 'Coop',
+        packSize: '6 × 40 g',
+        categoryId: expect.any(String) as string,
         source: 'catalog',
       }),
       expect.objectContaining({

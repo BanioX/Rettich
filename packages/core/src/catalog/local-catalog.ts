@@ -130,10 +130,15 @@ export function parseCatalogFile(json: unknown): CatalogProduct[] {
   });
 }
 
-/** A word of the query found in the product: the same word, or a compound that ends with it. */
+/** A word of the query found in the product: the same word, a prefix, or a compound that ends with it. */
 const fits = (word: string, text: string, words: readonly string[]) =>
   text.includes(word) &&
-  words.some((candidate) => candidate === word || (word.length >= 4 && candidate.endsWith(word)));
+  words.some(
+    (candidate) =>
+      candidate === word ||
+      (word.length >= 3 && candidate.startsWith(word)) ||
+      (word.length >= 4 && candidate.endsWith(word)),
+  );
 
 /**
  * Name search in the shipped catalog, on the device (ADR-0045): nothing leaves the phone. Indexes
