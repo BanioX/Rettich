@@ -155,6 +155,7 @@ export function ReceiptReview({
       review.receipt.lines.flatMap((line, index) =>
         review.chosen.has(index) && isPacked(line) ? [{ index, name: line.name }] : [],
       ),
+      review.receipt.retailer,
     );
     // Once per receipt: later ticks change what is taken, not what is asked.
     // eslint-disable-next-line react-hooks/exhaustive-deps

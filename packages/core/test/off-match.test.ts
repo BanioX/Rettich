@@ -225,3 +225,37 @@ describe('receipts.matchLine', () => {
     });
   });
 });
+
+describe('shop boost and German receipt names (TD-14, ADR-0104)', () => {
+  it('breaks ties in favour of the receipt retailer', () => {
+    const migrosHit: ProductSearchHit = {
+      gtin: gtin('7613404169025'),
+      name: 'Joghurt Erdbeer',
+      packSize: '180 g',
+      shops: ['migros'],
+    };
+    const dennerHit: ProductSearchHit = {
+      gtin: gtin('7610200000019'),
+      name: 'Joghurt Erdbeer',
+      packSize: '180 g',
+      shops: ['denner'],
+    };
+    const result = rankReceiptHits('Joghurt Erdbeer 180g', [dennerHit, migrosHit], {
+      retailer: 'migros',
+    });
+    expect(result).toMatchObject({ hit: { gtin: '7613404169025' }, confidence: 'sure' });
+  });
+
+  it('keeps the German receipt name when Open Food Facts has only a French name', async () => {
+    const { preferGermanReceiptName } = await import('../src');
+    expect(preferGermanReceiptName('M-Classic Trockenfleisch 100g', 'Viande séchée')).toBe(
+      'M-Classic Trockenfleisch',
+    );
+    expect(preferGermanReceiptName('6 Schweizer Eier 318g', '6 oeufs suisse')).toBe(
+      'Schweizer Eier',
+    );
+    expect(preferGermanReceiptName('Naturaplan Bio Vollmilch 1L', 'Bio Vollmilch')).toBe(
+      'Bio Vollmilch',
+    );
+  });
+});

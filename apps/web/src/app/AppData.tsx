@@ -89,20 +89,20 @@ export function AppDataProvider({ children, db }: { children: ReactNode; db?: Fr
           clock: browserClock,
           ids: browserIds,
           actor: profile.member.id,
-          // Open Food Facts only while its switch is on (ADR-0096), the cache answers either way;
-          // then the shipped catalog, on the device and outside the cache.
-          catalog: chainCatalogs([
-            cachedCatalog(
-              database,
+          // Open Food Facts only while its switch is on (ADR-0096); the shipped catalog answers
+          // offline with full facts too, and cachedCatalog stores them for inventory.addItem.
+          catalog: cachedCatalog(
+            database,
+            chainCatalogs([
               gatedCatalog(openFoodFactsCatalog(), openFoodFactsAllowed),
-              browserClock,
-              {
-                image: (url) =>
-                  openFoodFactsAllowed() ? fetchProductImage(url) : Promise.resolve(null),
-              },
-            ),
-            shipped.lookup,
-          ]),
+              shipped.lookup,
+            ]),
+            browserClock,
+            {
+              image: (url) =>
+                openFoodFactsAllowed() ? fetchProductImage(url) : Promise.resolve(null),
+            },
+          ),
           search: gatedSearch(rateLimitedSearch(openFoodFactsSearch()), openFoodFactsAllowed),
           localSearch: shipped.search,
         };

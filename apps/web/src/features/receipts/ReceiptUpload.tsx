@@ -1,4 +1,9 @@
-import { IsoDateTimeSchema, parseReceiptText, type ParsedReceipt } from '@fridgeai/core';
+import {
+  IsoDateTimeSchema,
+  parseReceiptText,
+  preferGermanReceiptName,
+  type ParsedReceipt,
+} from '@fridgeai/core';
 import { Camera, FileText, ListChecks } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -236,7 +241,12 @@ export function ReceiptUpload() {
                       : { expiresOn: chosenExpiry(current, index) }),
                   }
                 : {}),
-              ...(found === undefined ? {} : { gtin: found.gtin, productName: found.name }),
+              ...(found === undefined
+                ? {}
+                : {
+                    ...(found.gtin === undefined ? {} : { gtin: found.gtin }),
+                    productName: preferGermanReceiptName(line.name, found.name),
+                  }),
             };
           }),
         });

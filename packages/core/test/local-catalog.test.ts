@@ -14,16 +14,31 @@ import {
 const file = {
   built: '2026-11-08',
   products: [
-    ['7613404169025', 'Joghurt Erdbeer', 'Migros', '180 g', ['yogurts'], ['migros']],
-    ['7610200000019', 'Vollmilch UHT', 'M-Budget', '1 l', ['milks'], ['migros']],
-    ['aldi:000000000000106896', 'Holländischer Gouda', 'MILSANI', '450 g', [], ['aldi']],
+    [
+      '7613404169025',
+      'Joghurt Erdbeer',
+      'Migros',
+      '180 g',
+      ['yogurts'],
+      ['migros'],
+      {
+        n: 'c',
+        r: true,
+        a: ['milk'],
+        u: [94, 2.8, 1.8, 13.2, 12.1, null, 3.8, 0.1],
+        i: '761/340/416/9025/front_de.1.200.jpg',
+        s: 42,
+      },
+    ],
+    ['7610200000019', 'Vollmilch UHT', 'M-Budget', '1 l', ['milks'], ['migros'], { s: 120 }],
+    ['aldi:000000000000106896', 'Holländischer Gouda', 'MILSANI', '450 g', ['cheeses'], ['aldi']],
     ['not-a-row'],
     ['123', '', null, null, [], []],
   ],
 };
 
-describe('parseCatalogFile (ADR-0045)', () => {
-  it('reads valid rows, keeps barcodes only where they are valid and skips broken rows', () => {
+describe('parseCatalogFile (ADR-0045, ADR-0104)', () => {
+  it('reads valid rows with optional nutrition and metadata, and skips broken rows', () => {
     const products = parseCatalogFile(file);
     expect(products).toHaveLength(3);
     expect(products[0]).toEqual({
@@ -33,6 +48,23 @@ describe('parseCatalogFile (ADR-0045)', () => {
       packSize: '180 g',
       hints: ['yogurts'],
       shops: ['migros'],
+      nutriScore: 'c',
+      readyMade: true,
+      allergens: ['milk'],
+      nutrition: {
+        basis: '100g',
+        energyKcal: 94,
+        fat: 2.8,
+        saturatedFat: 1.8,
+        carbohydrates: 13.2,
+        sugars: 12.1,
+        protein: 3.8,
+        salt: 0.1,
+        source: 'off',
+      },
+      imageUrl:
+        'https://images.openfoodfacts.org/images/products/761/340/416/9025/front_de.1.200.jpg',
+      scans: 42,
     });
     expect(products[2]?.gtin).toBeUndefined();
     expect(parseCatalogFile(null)).toEqual([]);
@@ -43,15 +75,26 @@ describe('parseCatalogFile (ADR-0045)', () => {
 describe('localCatalogSearch', () => {
   const search = localCatalogSearch(parseCatalogFile(file));
 
-  it('finds products with a barcode by their words, the best first', async () => {
+  it('finds barcode and shop-website products by their words, popularity and match count first', async () => {
     expect(await search.searchByName('Vollmilch UHT', 5)).toEqual([
-      { gtin: '7610200000019', name: 'Vollmilch UHT', brand: 'M-Budget', packSize: '1 l' },
+      {
+        gtin: '7610200000019',
+        name: 'Vollmilch UHT',
+        brand: 'M-Budget',
+        packSize: '1 l',
+        hints: ['milks'],
+        shops: ['migros'],
+      },
     ]);
-    expect(await search.searchByName('Joghurt', 5)).toHaveLength(1);
-  });
-
-  it('leaves out products without a barcode and finds nothing for unknown words', async () => {
-    expect(await search.searchByName('Gouda', 5)).toEqual([]);
+    expect(await search.searchByName('Gouda', 5)).toEqual([
+      {
+        name: 'Holländischer Gouda',
+        brand: 'MILSANI',
+        packSize: '450 g',
+        hints: ['cheeses'],
+        shops: ['aldi'],
+      },
+    ]);
     expect(await search.searchByName('Kirschen', 5)).toEqual([]);
   });
 });

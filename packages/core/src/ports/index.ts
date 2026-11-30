@@ -77,12 +77,14 @@ export interface ProductCatalog {
   lookupByGtin: (gtin: Gtin) => Promise<ProductInfo | null>;
 }
 
-/** A product found by name in an open database (barcode, name, brand, pack size as printed). */
+/** A product found by name in a local or open database (barcode when known, name, brand, size). */
 export interface ProductSearchHit {
-  gtin: Gtin;
+  gtin?: Gtin;
   name: string;
   brand?: string;
   packSize?: string;
+  hints?: readonly string[];
+  shops?: readonly string[];
 }
 
 /**

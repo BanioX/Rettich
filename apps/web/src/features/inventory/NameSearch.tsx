@@ -97,7 +97,9 @@ export function NameSearch({
 
   const online = words.length >= MIN_LETTERS_ONLINE;
   const shown = known ?? (latest !== null && related(latest, words) ? results[latest] : undefined);
-  const more = online ? (shown?.products.filter((product) => product.source === 'off') ?? []) : [];
+  const more = online
+    ? (shown?.products.filter((product) => product.source !== 'household') ?? [])
+    : [];
   const ownCount = used?.length ?? 0;
   const all = openFor === words;
   const firstUsed = all ? (used ?? []) : (used ?? []).slice(0, FIRST_HITS);
