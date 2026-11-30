@@ -74,7 +74,7 @@ test.describe('a new person under «Wissen»', () => {
     await expect(page.getByText('Klimabilanz', { exact: true })).toHaveCount(0);
 
     await page.goto('/settings/extras');
-    await page.getByRole('switch', { name: 'Erweitert' }).click();
+    await page.getByRole('radio', { name: /^Erweitert/ }).check();
     await page.goto('/knowledge');
     await expect(page.getByRole('heading', { level: 2, name: 'Rezepte' })).toBeVisible();
     await expect(page.getByText('Klimabilanz', { exact: true })).toBeVisible();
@@ -108,7 +108,7 @@ test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
     await expect(page.getByRole('link', { name: /Reste erfassen/ })).toHaveCount(0);
 
     await page.goto('/settings/extras');
-    await page.getByRole('switch', { name: 'Erweitert' }).click();
+    await page.getByRole('radio', { name: /^Erweitert/ }).check();
     await page.goto('/add');
     await expect(page.getByRole('link', { name: /Reste erfassen/ })).toBeVisible();
     await page.goto('/inventory');
