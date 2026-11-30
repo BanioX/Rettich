@@ -71,16 +71,17 @@ export function ReportCard() {
       const { loadPdfPictures } = await import('./pdf-assets');
       const pictures = await loadPdfPictures();
       const options = { household: householdName, createdOn: today, pictures };
+      const climate = footprint === undefined ? {} : { footprint };
       let blob: Blob;
       if (kind === 'full') {
         const { reportPdf } = await import('./report-pdf');
-        blob = await reportPdf(report, { ...options, period: detail, money, footprint });
+        blob = await reportPdf(report, { ...options, period: detail, money, ...climate });
       } else {
         const [{ receiptPdf }, { receiptSpec }] = await Promise.all([
           import('./receipt-pdf'),
           import('./receipt-spec'),
         ]);
-        blob = await receiptPdf(receiptSpec(report, kind, { money, days, footprint }), {
+        blob = await receiptPdf(receiptSpec(report, kind, { money, days, ...climate }), {
           ...options,
           detail,
         });
