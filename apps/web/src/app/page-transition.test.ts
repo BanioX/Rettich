@@ -54,7 +54,7 @@ describe('withPageTransitions', () => {
 
   /** The router's own navigate stays reachable as `spy` after the wrapper replaces it. */
   function fakeRouter() {
-    const spy = vi.fn((_to: unknown, _options?: unknown) => Promise.resolve());
+    const spy = vi.fn<(to: unknown, options?: unknown) => Promise<void>>(() => Promise.resolve());
     return { spy, navigate: spy, subscribe: vi.fn(() => () => undefined) };
   }
 
