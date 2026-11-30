@@ -1,6 +1,6 @@
 import { GtinSchema } from '@fridgeai/core';
 import { describe, expect, it, vi } from 'vitest';
-import { shippedCatalog, shippedCatalogSearch } from './local-catalog';
+import { CATALOG_URLS, shippedCatalog, shippedCatalogSearch } from './local-catalog';
 
 const offFile = {
   products: [
@@ -29,15 +29,23 @@ const retailFile = {
 };
 
 describe('shippedCatalogSearch (ADR-0045, ADR-0104)', () => {
-  it('loads both catalog files once and searches barcode and shop-website products', async () => {
+  it('loads all catalog shards and retail-ch.json once and searches barcode and shop products', async () => {
     const load = vi.fn((url: string) =>
-      Promise.resolve(Response.json(url.includes('retail') ? retailFile : offFile)),
+      Promise.resolve(
+        Response.json(
+          url.includes('retail')
+            ? retailFile
+            : url.endsWith('off-ch-1.json')
+              ? offFile
+              : { products: [] },
+        ),
+      ),
     );
     const search = shippedCatalogSearch(load);
     expect(load).not.toHaveBeenCalled();
     expect(await search.searchByName('Vollmilch', 5)).toHaveLength(1);
     expect(await search.searchByName('Apfelschorle', 5)).toHaveLength(1);
-    expect(load).toHaveBeenCalledTimes(2);
+    expect(load).toHaveBeenCalledTimes(CATALOG_URLS.length);
   });
 
   it('says unavailable when no file can be loaded and tries again next time', async () => {

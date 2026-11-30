@@ -1,53 +1,18 @@
-import { z } from 'zod';
 import {
-  NovaGroupSchema,
-  NutritionSchema,
-  ProductLabelSchema,
+  PRODUCT_LABELS,
   type NovaGroup,
   type Nutrition,
   type ProductLabel,
 } from '../model/inventory';
-import { GtinSchema, type Gtin } from '../model/primitives';
+import { isValidGtin, type Gtin } from '../model/primitives';
 import type { ProductSearch, ProductSearchHit } from '../ports';
 import { normalizeFoodText } from './match';
 
-const Num = z.number().nullable();
+const SAFE_IMAGE_PATH = /^[0-9a-z/_.-]{1,180}\.(?:jpe?g|png|webp)$/i;
+const VALID_GRADES = new Set(['a', 'b', 'c', 'd', 'e']);
+const VALID_LABELS = new Set<string>(PRODUCT_LABELS);
+const LIQUID_SIZE = /\d\s*(ml|cl|dl|l)\b/i;
 
-/**
- * Optional facts in a catalog row (`[id, name, brand, size, hints, shops, meta?]`), so a scan or
- * name search knows full nutrition, Nutri-Score, NOVA group, labels, ready-made status, allergens,
- * image path and scan popularity offline without asking the network.
- */
-const MetaSchema = z.object({
-  n: z.enum(['a', 'b', 'c', 'd', 'e']).optional(),
-  v: NovaGroupSchema.optional(),
-  r: z.literal(true).optional(),
-  l: z.array(ProductLabelSchema).optional(),
-  a: z.array(z.string()).optional(),
-  /** `[energyKcal, fat, saturatedFat, carbohydrates, sugars, fiber, protein, salt]` per 100 g/ml. */
-  u: z.tuple([Num, Num, Num, Num, Num, Num, Num, Num]).optional(),
-  /** Relative path under `https://images.openfoodfacts.org/images/products/`. */
-  i: z.string().max(180).optional(),
-  /** Real scan popularity in Open Food Facts, for tie-breaking common everyday products first. */
-  s: z.int().min(0).optional(),
-});
-
-/**
- * One product of a catalog file the app ships (ADR-0045): `[id, name, brand, size, hints, shops, meta?]`.
- * The id is a barcode for Open Food Facts rows, a shop number (`aldi:…`, `spar:…`) for shop websites.
- */
-const BaseCells = [
-  z.string(),
-  z.string().min(1).max(120),
-  z.string().max(80).nullable(),
-  z.string().max(30).nullable(),
-  z.array(z.string()),
-  z.array(z.string()),
-] as const;
-const RowSchema = z.union([z.tuple([...BaseCells]), z.tuple([...BaseCells, MetaSchema])]);
-const FileSchema = z.object({ products: z.array(z.unknown()) });
-
-const SAFE_IMAGE_PATH = /^(?!.*\.\.)[0-9a-z/_.-]{1,180}\.(?:jpe?g|png|webp)$/i;
 const NUTRITION_KEYS = [
   'energyKcal',
   'fat',
@@ -59,30 +24,51 @@ const NUTRITION_KEYS = [
   'salt',
 ] as const;
 
-function parseCatalogNutrition(
-  tuple: readonly (number | null)[] | undefined,
-  size: string | null,
-): Nutrition | undefined {
-  if (tuple === undefined) {
-    return undefined;
+function isArray(value: unknown): value is unknown[] {
+  return Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  if (!isArray(value)) {
+    return false;
   }
-  const fields: Record<string, number> = {};
-  NUTRITION_KEYS.forEach((key, index) => {
-    const value = tuple[index];
-    if (typeof value === 'number') {
-      fields[key] = value;
+  for (const item of value) {
+    if (typeof item !== 'string') {
+      return false;
     }
-  });
-  if (Object.keys(fields).length === 0) {
+  }
+  return true;
+}
+
+function parseCatalogNutrition(tuple: unknown, size: string | null): Nutrition | undefined {
+  if (!isArray(tuple) || tuple.length !== 8) {
     return undefined;
   }
-  const liquid = /\d\s*(ml|cl|dl|l)\b/i.test(size ?? '');
-  const parsed = NutritionSchema.safeParse({
-    basis: liquid ? '100ml' : '100g',
+  const fields: Partial<Record<(typeof NUTRITION_KEYS)[number], number>> = {};
+  let hasAny = false;
+  for (let index = 0; index < 8; index += 1) {
+    const value: unknown = tuple[index];
+    if (value === null) {
+      continue;
+    }
+    const max = index === 0 ? 1000 : 100;
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > max) {
+      return undefined;
+    }
+    const key = NUTRITION_KEYS[index];
+    if (key !== undefined) {
+      fields[key] = value;
+      hasAny = true;
+    }
+  }
+  if (!hasAny) {
+    return undefined;
+  }
+  return {
+    basis: size !== null && LIQUID_SIZE.test(size) ? '100ml' : '100g',
     ...fields,
     source: 'off',
-  });
-  return parsed.success ? parsed.data : undefined;
+  };
 }
 
 export interface CatalogProduct {
@@ -104,48 +90,115 @@ export interface CatalogProduct {
   scans?: number;
 }
 
-/** Reads a catalog file defensively: a broken file is an empty catalog, a broken row is skipped. */
+/**
+ * Reads a catalog file (`[id, name, brand, size, hints, shops, meta?]`, ADR-0045) defensively and
+ * without per-row Zod allocations so 145k Swiss rows load in < 100 ms on a phone.
+ */
 export function parseCatalogFile(json: unknown): CatalogProduct[] {
-  const file = FileSchema.safeParse(json);
-  if (!file.success) {
+  if (typeof json !== 'object' || json === null || !('products' in json)) {
     return [];
   }
-  return file.data.products.flatMap((raw) => {
-    const row = RowSchema.safeParse(raw);
-    if (!row.success) {
-      return [];
+  const rawProducts = json.products;
+  if (!isArray(rawProducts)) {
+    return [];
+  }
+  const out: CatalogProduct[] = [];
+  for (const raw of rawProducts) {
+    if (!isArray(raw) || (raw.length !== 6 && raw.length !== 7)) {
+      continue;
     }
-    const [id, name, brand, size, hints, shops, meta] = row.data;
-    const gtin = GtinSchema.safeParse(id);
-    const nutrition = parseCatalogNutrition(meta?.u, size);
+    const [id, name, brand, size, hints, shops, rawMeta] = raw;
+    if (
+      typeof id !== 'string' ||
+      typeof name !== 'string' ||
+      name.length < 1 ||
+      name.length > 120 ||
+      (brand !== null && (typeof brand !== 'string' || brand.length > 80)) ||
+      (size !== null && (typeof size !== 'string' || size.length > 30)) ||
+      !isStringArray(hints) ||
+      !isStringArray(shops)
+    ) {
+      continue;
+    }
+    const brandValue: string | null = brand;
+    const sizeValue: string | null = size;
+    if (
+      rawMeta !== undefined &&
+      (typeof rawMeta !== 'object' || rawMeta === null || isArray(rawMeta))
+    ) {
+      continue;
+    }
+    const meta = rawMeta as Record<string, unknown> | undefined;
+    if (meta !== undefined) {
+      if (meta.n !== undefined && (typeof meta.n !== 'string' || !VALID_GRADES.has(meta.n))) {
+        continue;
+      }
+      if (meta.v !== undefined && meta.v !== 1 && meta.v !== 2 && meta.v !== 3 && meta.v !== 4) {
+        continue;
+      }
+      if (meta.r !== undefined && meta.r !== true) {
+        continue;
+      }
+      if (
+        meta.l !== undefined &&
+        (!isStringArray(meta.l) || meta.l.some((label) => !VALID_LABELS.has(label)))
+      ) {
+        continue;
+      }
+      if (meta.a !== undefined && !isStringArray(meta.a)) {
+        continue;
+      }
+      if (meta.i !== undefined && (typeof meta.i !== 'string' || meta.i.length > 180)) {
+        continue;
+      }
+      if (
+        meta.s !== undefined &&
+        (typeof meta.s !== 'number' || !Number.isInteger(meta.s) || meta.s < 0)
+      ) {
+        continue;
+      }
+    }
+    const nutrition = meta?.u === undefined ? undefined : parseCatalogNutrition(meta.u, sizeValue);
+    if (meta?.u !== undefined && nutrition === undefined && isArray(meta.u)) {
+      // Skip broken u tuple when values violated bounds; an all-null tuple simply yields no nutrition.
+      const anyNonNull = meta.u.some((item) => item !== null);
+      if (anyNonNull) {
+        continue;
+      }
+    } else if (meta?.u !== undefined && !isArray(meta.u)) {
+      continue;
+    }
     const imageUrl =
-      meta?.i !== undefined && SAFE_IMAGE_PATH.test(meta.i)
+      typeof meta?.i === 'string' && !meta.i.includes('..') && SAFE_IMAGE_PATH.test(meta.i)
         ? `https://images.openfoodfacts.org/images/products/${meta.i}`
         : undefined;
-    return [
-      {
-        ...(gtin.success ? { gtin: gtin.data } : {}),
-        name,
-        ...(brand === null ? {} : { brand }),
-        ...(size === null ? {} : { packSize: size }),
-        hints,
-        shops,
-        ...(meta?.n === undefined ? {} : { nutriScore: meta.n }),
-        ...(meta?.v === undefined ? {} : { novaGroup: meta.v }),
-        ...(meta?.r === undefined ? {} : { readyMade: meta.r }),
-        ...(meta?.l === undefined || meta.l.length === 0 ? {} : { labels: meta.l }),
-        ...(meta?.a === undefined || meta.a.length === 0 ? {} : { allergens: meta.a }),
-        ...(nutrition === undefined ? {} : { nutrition }),
-        ...(imageUrl === undefined ? {} : { imageUrl }),
-        ...(meta?.s === undefined || meta.s === 0 ? {} : { scans: meta.s }),
-      },
-    ];
-  });
+    const nutriScore = meta?.n as CatalogProduct['nutriScore'];
+    const novaGroup = meta?.v as NovaGroup | undefined;
+    const labels = meta?.l as ProductLabel[] | undefined;
+    const allergens = meta?.a as string[] | undefined;
+    const scans = meta?.s as number | undefined;
+    out.push({
+      ...(isValidGtin(id) ? { gtin: id as Gtin } : {}),
+      name,
+      ...(brandValue === null ? {} : { brand: brandValue }),
+      ...(sizeValue === null ? {} : { packSize: sizeValue }),
+      hints,
+      shops,
+      ...(nutriScore === undefined ? {} : { nutriScore }),
+      ...(novaGroup === undefined ? {} : { novaGroup }),
+      ...(meta?.r === true ? { readyMade: true } : {}),
+      ...(labels === undefined || labels.length === 0 ? {} : { labels }),
+      ...(allergens === undefined || allergens.length === 0 ? {} : { allergens }),
+      ...(nutrition === undefined ? {} : { nutrition }),
+      ...(imageUrl === undefined ? {} : { imageUrl }),
+      ...(scans === undefined || scans === 0 ? {} : { scans }),
+    });
+  }
+  return out;
 }
 
 /** A word of the query found in the product: the same word, a prefix, or a compound that ends with it. */
-const fits = (word: string, text: string, words: readonly string[]) =>
-  text.includes(word) &&
+const fits = (word: string, words: readonly string[]) =>
   words.some(
     (candidate) =>
       candidate === word ||
@@ -153,29 +206,30 @@ const fits = (word: string, text: string, words: readonly string[]) =>
       (word.length >= 4 && candidate.endsWith(word)),
   );
 
+function toHit(product: CatalogProduct): ProductSearchHit {
+  return {
+    ...(product.gtin === undefined ? {} : { gtin: product.gtin }),
+    name: product.name,
+    ...(product.brand === undefined ? {} : { brand: product.brand }),
+    ...(product.packSize === undefined ? {} : { packSize: product.packSize }),
+    ...(product.hints.length === 0 ? {} : { hints: product.hints }),
+    ...(product.shops.length === 0 ? {} : { shops: product.shops }),
+  };
+}
+
+interface IndexedEntry {
+  product: CatalogProduct;
+  text: string;
+  words?: readonly string[];
+}
+
 /**
  * Name search in the shipped catalog, on the device (ADR-0045): nothing leaves the phone. Indexes
- * both barcode rows (`off-ch*.json`) and shop-website rows (`retail-ch.json`), and ranks by shared
- * words, everyday scan popularity and concise product names.
+ * lazily on first search, splits words only on substring candidates, and allocates result objects
+ * only for the returned top hits.
  */
 export function localCatalogSearch(products: readonly CatalogProduct[]): ProductSearch {
-  const indexed = products.map((product) => {
-    const text = normalizeFoodText(`${product.name} ${product.brand ?? ''}`);
-    const words = text.split(' ').filter((word) => word !== '');
-    return {
-      hit: {
-        ...(product.gtin === undefined ? {} : { gtin: product.gtin }),
-        name: product.name,
-        ...(product.brand === undefined ? {} : { brand: product.brand }),
-        ...(product.packSize === undefined ? {} : { packSize: product.packSize }),
-        ...(product.hints.length === 0 ? {} : { hints: product.hints }),
-        ...(product.shops.length === 0 ? {} : { shops: product.shops }),
-      } satisfies ProductSearchHit,
-      text,
-      words,
-      scans: product.scans ?? 0,
-    };
-  });
+  let indexed: IndexedEntry[] | undefined;
   return {
     searchByName(query, limit) {
       const wanted = normalizeFoodText(query)
@@ -184,21 +238,36 @@ export function localCatalogSearch(products: readonly CatalogProduct[]): Product
       if (wanted.length === 0) {
         return Promise.resolve([]);
       }
-      const hits: { hit: ProductSearchHit; shared: number; scans: number; wordsCount: number }[] =
-        [];
+      indexed ??= products.map((product) => ({
+        product,
+        text: normalizeFoodText(
+          product.brand === undefined ? product.name : `${product.name} ${product.brand}`,
+        ),
+      }));
+      const hits: {
+        product: CatalogProduct;
+        shared: number;
+        scans: number;
+        wordsCount: number;
+      }[] = [];
       for (const entry of indexed) {
         let shared = 0;
+        let words = entry.words;
         for (const word of wanted) {
-          if (fits(word, entry.text, entry.words)) {
+          if (!entry.text.includes(word)) {
+            continue;
+          }
+          words ??= entry.words = entry.text === '' ? [] : entry.text.split(' ');
+          if (fits(word, words)) {
             shared += 1;
           }
         }
-        if (shared > 0) {
+        if (shared > 0 && words !== undefined) {
           hits.push({
-            hit: entry.hit,
+            product: entry.product,
             shared,
-            scans: entry.scans,
-            wordsCount: entry.words.length,
+            scans: entry.product.scans ?? 0,
+            wordsCount: words.length,
           });
         }
       }
@@ -206,10 +275,10 @@ export function localCatalogSearch(products: readonly CatalogProduct[]): Product
         (a, b) =>
           b.shared - a.shared ||
           b.scans - a.scans ||
-          (b.hit.gtin !== undefined ? 1 : 0) - (a.hit.gtin !== undefined ? 1 : 0) ||
+          (b.product.gtin !== undefined ? 1 : 0) - (a.product.gtin !== undefined ? 1 : 0) ||
           a.wordsCount - b.wordsCount,
       );
-      return Promise.resolve(hits.slice(0, limit).map((entry) => entry.hit));
+      return Promise.resolve(hits.slice(0, limit).map((entry) => toHit(entry.product)));
     },
   };
 }

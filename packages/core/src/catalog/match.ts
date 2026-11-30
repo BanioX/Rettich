@@ -19,13 +19,18 @@ export function fallbackCategory(): Category {
   return category;
 }
 
+const NON_ASCII = /[\u0080-\uffff]/;
+
 /**
  * Lower case, umlauts as ae/oe/ue, accents removed, everything else becomes a space. OCR often
  * reads «Bio» as «Bıo» with a dotless i; it counts as an i.
  */
 export function normalizeFoodText(text: string): string {
-  return text
-    .toLowerCase()
+  const lower = text.toLowerCase();
+  if (!NON_ASCII.test(lower)) {
+    return lower.replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  return lower
     .replace(/ı/g, 'i')
     .replace(/ä/g, 'ae')
     .replace(/ö/g, 'oe')
