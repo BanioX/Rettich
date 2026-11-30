@@ -16,8 +16,10 @@ import {
 import {
   InventoryItemSchema,
   ItemOriginSchema,
+  NovaGroupSchema,
   NutritionSchema,
   OutcomeEventSchema,
+  ProductLabelSchema,
   ProductSchema,
   ProductSourceSchema,
   OutcomeSchema,
@@ -282,6 +284,8 @@ export const InventoryItemViewSchema = z.object({
    */
   nutritionFood: z.string().optional(),
   nutriScore: z.enum(['a', 'b', 'c', 'd', 'e']).optional(),
+  novaGroup: NovaGroupSchema.optional(),
+  labels: z.array(ProductLabelSchema).optional(),
   allergens: z.array(z.string()).optional(),
   /** Where the product facts come from, for the attribution. */
   productSource: ProductSourceSchema.optional(),
@@ -308,6 +312,8 @@ export const ProductLookupSchema = z.object({
   categoryId: CategoryIdSchema,
   nutrition: NutritionSchema.optional(),
   nutriScore: z.enum(['a', 'b', 'c', 'd', 'e']).optional(),
+  novaGroup: NovaGroupSchema.optional(),
+  labels: z.array(ProductLabelSchema).optional(),
   allergens: z.array(z.string()).optional(),
   /** The database calls it ready to eat (NOVA 4, desserts, meals): the add form presets it. */
   readyMade: z.boolean().optional(),

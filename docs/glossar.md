@@ -6,6 +6,8 @@ Damit Mensch und Maschine dasselbe meinen: Wort in der App (de-CH), Name im Code
 
 | App (de-CH) | Code | Bedeutung | Andere Regionen |
 | --- | --- | --- | --- |
+| **NOVA-Gruppe** 1–4 (30.11.2026) | `novaGroup`, `NovaGroupSchema` | Verarbeitungsstufe eines Lebensmittels nach NOVA (1 unverarbeitet bis 4 stark verarbeitet), in der Produktkarte auf der Artikelseite (ADR-0105) | en: NOVA group |
+| **Nährwert-Ampel** (wenig, mittel, viel; 30.11.2026) | `nutrientLevels`, `NutrientLevel` | Einordnung von Fett, gesättigten Fettsäuren, Zucker und Salz pro 100 g oder 100 ml mit Punkt und Wort, nie über Farbe allein (ADR-0105) | en: nutrient levels |
 | **Deine Woche** (13.11.2026) | `WeekReview`, `previousWeek`, `fridgeai:week-review-seen` | Rückblick auf Start von Montag bis Mittwoch: Verwertet und Entsorgt der Kalenderwoche davor (ADR-0090) | – |
 | **Eine Frage** («Deine Rückmeldungen», 13.11.2026) | `FeedbackQuestion`, `feedback.save`, `shouldAskFeedback` | Nach einer Woche fragt Start, was gestört hat; die Antwort bleibt auf dem Gerät und kommt nur mit dem Export mit (ADR-0089) | – |
 | **Im Kalender erinnern** (13.11.2026) | `CalendarReminder`, `calendarReminderFile` | Kalenderdatei mit einem Termin am Abend vor dem Datum um 18 Uhr, auf dem Gerät erstellt (ADR-0090) | – |

@@ -60,6 +60,7 @@ export * from './recipes/recipes.de-CH';
 export * from './receipt/parse-receipt';
 export * from './nutrition/fresh-nutrition';
 export * from './nutrition/label';
+export * from './nutrition/nutrient-levels';
 export * from './receipt/pdf-lines';
 export * from './receipt/off-match';
 export * from './prices/price-memory';

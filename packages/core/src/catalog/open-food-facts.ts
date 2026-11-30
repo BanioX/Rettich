@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { NutritionSchema, type Nutrition } from '../model/inventory';
+import {
+  NutritionSchema,
+  PRODUCT_LABELS,
+  type NovaGroup,
+  type Nutrition,
+  type ProductLabel,
+} from '../model/inventory';
 import { GtinSchema, type Gtin } from '../model/primitives';
 import type { ProductInfo, ProductSearchHit } from '../ports';
 
@@ -15,6 +21,7 @@ export const OFF_FIELDS = [
   'brands',
   'quantity',
   'categories_tags',
+  'labels_tags',
   'nova_group',
   'nutriments',
   'nutriscore_grade',
@@ -35,6 +42,7 @@ const OffResponseSchema = z.object({
       brands: z.string().optional(),
       quantity: z.string().optional(),
       categories_tags: z.array(z.string()).optional(),
+      labels_tags: z.array(z.string()).optional(),
       nova_group: z.union([z.number(), z.string()]).optional(),
       nutriments: z.record(z.string(), z.unknown()).optional(),
       nutriscore_grade: z.string().optional(),
@@ -70,6 +78,45 @@ const OFF_IMAGE_URL =
 
 /** `en:milk` → `milk`, `de:schweiz` → `schweiz`. */
 const untag = (tag: string) => tag.replace(/^[a-z]{2}:/, '');
+
+function parseNovaGroup(raw: number | string | undefined): NovaGroup | undefined {
+  const value = Number(raw);
+  return value === 1 || value === 2 || value === 3 || value === 4 ? value : undefined;
+}
+
+/** Normalises Open Food Facts `labels_tags` into plain dietary and organic labels (ADR-0105). */
+export function parseOffLabels(tags: readonly string[] | undefined): ProductLabel[] {
+  if (tags === undefined || tags.length === 0) {
+    return [];
+  }
+  const found = new Set<ProductLabel>();
+  for (const raw of tags) {
+    const tag = untag(raw.trim().toLowerCase());
+    if (
+      tag === 'organic' ||
+      tag === 'eu-organic' ||
+      tag === 'bio' ||
+      tag === 'bio-suisse' ||
+      /^ch-bio-\d+$/.test(tag) ||
+      tag === 'ab-agriculture-biologique'
+    ) {
+      found.add('bio');
+    } else if (
+      tag === 'vegan' ||
+      tag === 'european-vegetarian-union-vegan' ||
+      tag === 'the-vegan-society'
+    ) {
+      found.add('vegan');
+    } else if (tag === 'vegetarian' || tag === 'european-vegetarian-union-vegetarian') {
+      found.add('vegetarian');
+    } else if (tag === 'no-gluten' || tag === 'gluten-free') {
+      found.add('gluten-free');
+    } else if (tag === 'no-lactose' || tag === 'lactose-free') {
+      found.add('lactose-free');
+    }
+  }
+  return PRODUCT_LABELS.filter((label) => found.has(label));
+}
 
 function nutritionOf(
   nutriments: Record<string, unknown> | undefined,
@@ -142,6 +189,8 @@ export function parseOffProduct(json: unknown, gtin: Gtin): ProductInfo | null {
   const nutrition = nutritionOf(product.nutriments, product.quantity);
   const grade = product.nutriscore_grade?.toLowerCase();
   const nutriScore = z.enum(['a', 'b', 'c', 'd', 'e']).safeParse(grade).data;
+  const novaGroup = parseNovaGroup(product.nova_group);
+  const labels = parseOffLabels(product.labels_tags);
   const allergens = (product.allergens_tags ?? [])
     .map(untag)
     .filter((tag) => /^[a-z][a-z0-9-]{1,40}$/.test(tag))
@@ -159,6 +208,8 @@ export function parseOffProduct(json: unknown, gtin: Gtin): ProductInfo | null {
     ...(readyMade ? { readyMade } : {}),
     ...(nutrition === undefined ? {} : { nutrition }),
     ...(nutriScore === undefined ? {} : { nutriScore }),
+    ...(novaGroup === undefined ? {} : { novaGroup }),
+    ...(labels.length === 0 ? {} : { labels }),
     ...(allergens.length === 0 ? {} : { allergens }),
     ...(imageUrl !== undefined && OFF_IMAGE_URL.test(imageUrl) ? { imageUrl } : {}),
   };
