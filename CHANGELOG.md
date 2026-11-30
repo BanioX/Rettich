@@ -2,6 +2,31 @@
 
 Alle Änderungen an Rettich (bis 7.11.2026 FridgeAI), neueste zuerst. Wird mit `pnpm release` erzeugt (ADR-0017).
 
+## [0.24.0] – 2026-11-30
+
+### Neu
+
+- calm three modes and one-step receipt import with Undo in Einfach (ADR-0106) ([#368](https://github.com/BanioX/Rettich/pull/368))
+- ship all 144k Swiss Open Food Facts products in 6 shards plus Spar facts ([#367](https://github.com/BanioX/Rettich/pull/367))
+- show Open Food Facts mobile product card with Nutri-Score scale, NOVA, labels and traffic light (ADR-0105) ([#366](https://github.com/BanioX/Rettich/pull/366))
+- use full Swiss catalog offline across search, scan, label and receipt (ADR-0104) ([#362](https://github.com/BanioX/Rettich/pull/362))
+- support Volg, Spar, Landi, Manor and Alnatura (ADR-0103) ([#361](https://github.com/BanioX/Rettich/pull/361))
+- park achievements, the rescue ritual and the climate balance; short Wissen in Einfach ([#358](https://github.com/BanioX/Rettich/pull/358))
+- «Einfach» level for new persons, three levels under Funktionen ([#356](https://github.com/BanioX/Rettich/pull/356))
+- settings behind a gear at the top right of every tab ([#354](https://github.com/BanioX/Rettich/pull/354))
+- calmer undo toasts and a quiet hint on the Vorrat selection ([#350](https://github.com/BanioX/Rettich/pull/350))
+- a «Löschen» pot removes wrong entries in the Vorrat selection ([#349](https://github.com/BanioX/Rettich/pull/349))
+- the shopping-list hint follows the pots, the check and processing ([#348](https://github.com/BanioX/Rettich/pull/348))
+
+### Dokumentation
+
+- relicense repository under GNU AGPLv3 (ADR-0102) ([#359](https://github.com/BanioX/Rettich/pull/359))
+
+### Wartung
+
+- publish the live app to GitHub Pages after every green CI run on main ([#357](https://github.com/BanioX/Rettich/pull/357))
+- sync five vendored skills from the SWELPER ([#355](https://github.com/BanioX/Rettich/pull/355))
+
 ## [0.23.0] – 2026-11-15
 
 ### Neu

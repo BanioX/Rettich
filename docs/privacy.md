@@ -1,6 +1,6 @@
 # Datenschutz bei Rettich (Entwurf)
 
-> **Entwurf, keine Rechtsberatung.** Stand: v0.23.0, 15. November 2026. Vor einem öffentlichen Start prüfen Alban und eine Fachperson diesen Text (Plan 12d). Massstab: Schweizer Datenschutzgesetz (DSG), für Nutzer:innen in der EU die DSGVO.
+> **Entwurf, keine Rechtsberatung.** Stand: v0.24.0, 30. November 2026. Vor einem öffentlichen Start prüfen Alban und eine Fachperson diesen Text (Plan 12d). Massstab: Schweizer Datenschutzgesetz (DSG), für Nutzer:innen in der EU die DSGVO.
 
 ## Kurz gesagt
 
@@ -29,7 +29,7 @@ Alles liegt im Speicher deines Browsers auf diesem Gerät (IndexedDB). Ohne dein
 | Gelesene Quittungen: Laden, Datum, Total und pro Zeile Name, Menge, Preis, Rabatt (nie Foto, PDF oder Karten- und Kundennummern) | Echte Preise im Vorrat, später dein Preisgedächtnis |
 | Produkte, die du schon erfasst hast, und «Schnell erfassen» | Damit der nächste Scan oder Tipp schneller geht |
 | Antworten von Open Food Facts und Packungsbilder | Damit derselbe Barcode auch offline erkannt wird (30 Tage) |
-| Der mitgelieferte Produktkatalog (rund 7'000 Schweizer Produkte, Datei der App, im Cache des Browsers) | Damit Quittungszeilen auf dem Gerät erkannt werden, auch offline. Er enthält keine Daten von dir |
+| Der mitgelieferte Produktkatalog (rund 146'000 Schweizer Produkte aus Open Food Facts sowie von Aldi und Spar, Dateien der App, im Cache des Browsers) | Damit Quittungszeilen auf dem Gerät erkannt werden, auch offline. Er enthält keine Daten von dir |
 | Deine Antworten auf die Frage nach einer Woche: nur Text und Zeitpunkt; gelöscht ohne Text | Damit du und Alban im Pilot lernen, was stört; sie verlassen das Gerät nur mit deinem Export (ADR-0089) |
 | Verlauf der Änderungen (Ereignisse) | Rückgängig, Export, später der Abgleich zwischen Geräten |
 

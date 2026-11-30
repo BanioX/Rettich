@@ -1,13 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const executablePath = process.env.PW_CHROMIUM_EXECUTABLE;
+const port = process.env.E2E_PORT ?? '4173';
+const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: 'e2e',
   retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL,
     trace: 'off',
     // Taps during a page transition do not reach the page (ADR-0088), so the specs run with
     // «Bewegung reduzieren»; e2e/page-transitions.spec.ts covers the motion itself.
@@ -25,8 +27,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm build && pnpm preview --port 4173 --strictPort',
-    url: 'http://localhost:4173',
+    command: `pnpm build && pnpm preview --port ${port} --strictPort`,
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
 });

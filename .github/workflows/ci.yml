@@ -73,6 +73,10 @@ jobs:
         if: steps.changes.outputs.code == 'true'
         run: pnpm build
 
+      - name: Bundle budget (TD-18)
+        if: steps.changes.outputs.code == 'true'
+        run: pnpm bundle:check
+
       # Demo data and the style guide must never ship in production builds (routes.tsx).
       - name: Check production build has no dev tools
         if: steps.changes.outputs.code == 'true'
