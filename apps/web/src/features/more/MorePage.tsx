@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
 import { isShown, useExtras, type ExtraGroup } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
+import { isParked, type Parked } from '../../app/parked';
 import { Card } from '../../ui/Card';
 import { MenuList, type MenuEntry } from '../../ui/MenuList';
 import { SettingsButton } from '../../ui/SettingsButton';
@@ -43,7 +44,11 @@ export function MorePage() {
   const [lastCheck] = useState(readLastCheck);
   const extras = useExtras();
   /** Two groups as in the iOS settings (ADR-0076): what you use each week comes first. */
-  const groups: { id: string; title: string; entries: (MenuEntry & { extra?: ExtraGroup })[] }[] = [
+  const groups: {
+    id: string;
+    title: string;
+    entries: (MenuEntry & { extra?: ExtraGroup; parked?: Parked })[];
+  }[] = [
     {
       id: 'daily',
       title: t.groups.daily,
@@ -88,6 +93,7 @@ export function MorePage() {
           detail: t.historyDetail,
         },
         {
+          parked: 'climate' as const,
           to: '/more/climate',
           icon: Leaf,
           title: messages.pages.climate,
@@ -95,6 +101,7 @@ export function MorePage() {
           extra: 'insights',
         },
         {
+          parked: 'achievements' as const,
           to: '/more/achievements',
           icon: Award,
           title: messages.pages.achievements,
@@ -115,7 +122,9 @@ export function MorePage() {
   const shown = groups.map((group) => ({
     ...group,
     entries: group.entries.filter(
-      (entry) => entry.extra === undefined || isShown(extras, entry.extra),
+      (entry) =>
+        (entry.extra === undefined || isShown(extras, entry.extra)) &&
+        (entry.parked === undefined || !isParked(entry.parked)),
     ),
   }));
   return (

@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { isShown, useExtras, type ExtraGroup } from '../../app/extras';
+import { isParked, type Parked } from '../../app/parked';
 import { messages } from '../../app/messages.de-CH';
 import { Card } from '../../ui/Card';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';
@@ -60,6 +61,12 @@ function Entry({ entry }: { entry: GuideEntry }) {
  * «Wissen» (ADR-0041): short explanations of the dates and of storing food, and «Haltbarkeit
  * A–Z» from the catalog with the shelf score, the days open and frozen, and the tips.
  */
+/** Entries that explain a parked function (ADR-0101): out while it is parked. */
+const EVERYDAY_PARKED: Readonly<Partial<Record<string, Parked>>> = {
+  Abzeichen: 'achievements',
+  Klimabilanz: 'climate',
+};
+
 /** Which extra group an entry of «Rettich im Alltag» explains; the rest are essentials. */
 export const EVERYDAY_EXTRA: Readonly<Partial<Record<string, ExtraGroup>>> = {
   'Verarbeiten und Reste': 'cooking',
@@ -83,6 +90,8 @@ export function KnowledgePage() {
   const cooking = isShown(extras, 'cooking');
   // «Rettich im Alltag» explains only what this device shows (ADR-0095).
   const everyday = t.everyday.filter((item) => {
+    const parked = EVERYDAY_PARKED[item.title];
+    if (parked !== undefined && isParked(parked)) return false;
     const group = EVERYDAY_EXTRA[item.title];
     return group === undefined || isShown(extras, group);
   });
@@ -133,64 +142,69 @@ export function KnowledgePage() {
       ) : null}
 
       {/* One food fact a day (ADR-0042), the same as after a rescue on that seed. */}
-      <Card variant="tip">
-        <p>
-          <strong>{t.didYouKnow}</strong> {factFor(today)}
-        </p>
-      </Card>
+      {/* «Einfach» (ADR-0099, ADR-0101): only «Haltbarkeit A–Z». */}
+      {extras.simple ? null : (
+        <>
+          <Card variant="tip">
+            <p>
+              <strong>{t.didYouKnow}</strong> {factFor(today)}
+            </p>
+          </Card>
 
-      {/* From 1024 px the two short lists stand side by side (ADR-0092). */}
-      <div className="space-y-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
-        <section aria-labelledby={`${searchId}-explain`} className="space-y-3">
-          <h2 id={`${searchId}-explain`} className="font-display text-xl font-semibold">
-            {t.explainTitle}
-          </h2>
-          <GroupedList>
-            {t.explain.map((item) => (
-              <GroupedListItem key={item.title} inset="text">
-                <details className="group">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-basil-600 [&::-webkit-details-marker]:hidden">
-                    <span className="flex-1">{item.title}</span>
-                    <ChevronDown
-                      size={18}
-                      aria-hidden="true"
-                      className="shrink-0 text-ink-muted transition-transform group-open:rotate-180"
-                    />
-                  </summary>
-                  <p className="px-4 pb-4 text-ink-muted">
-                    <TextWithMarks text={item.text} />
-                  </p>
-                </details>
-              </GroupedListItem>
-            ))}
-          </GroupedList>
-        </section>
+          {/* From 1024 px the two short lists stand side by side (ADR-0092). */}
+          <div className="space-y-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6 lg:space-y-0">
+            <section aria-labelledby={`${searchId}-explain`} className="space-y-3">
+              <h2 id={`${searchId}-explain`} className="font-display text-xl font-semibold">
+                {t.explainTitle}
+              </h2>
+              <GroupedList>
+                {t.explain.map((item) => (
+                  <GroupedListItem key={item.title} inset="text">
+                    <details className="group">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-basil-600 [&::-webkit-details-marker]:hidden">
+                        <span className="flex-1">{item.title}</span>
+                        <ChevronDown
+                          size={18}
+                          aria-hidden="true"
+                          className="shrink-0 text-ink-muted transition-transform group-open:rotate-180"
+                        />
+                      </summary>
+                      <p className="px-4 pb-4 text-ink-muted">
+                        <TextWithMarks text={item.text} />
+                      </p>
+                    </details>
+                  </GroupedListItem>
+                ))}
+              </GroupedList>
+            </section>
 
-        <section aria-labelledby={`${searchId}-everyday`} className="space-y-3">
-          <h2 id={`${searchId}-everyday`} className="font-display text-xl font-semibold">
-            {t.everydayTitle}
-          </h2>
-          <GroupedList>
-            {everyday.map((item) => (
-              <GroupedListItem key={item.title} inset="text">
-                <details className="group">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-basil-600 [&::-webkit-details-marker]:hidden">
-                    <span className="flex-1">{item.title}</span>
-                    <ChevronDown
-                      size={18}
-                      aria-hidden="true"
-                      className="shrink-0 text-ink-muted transition-transform group-open:rotate-180"
-                    />
-                  </summary>
-                  <p className="px-4 pb-4 text-ink-muted">
-                    <TextWithMarks text={item.text} />
-                  </p>
-                </details>
-              </GroupedListItem>
-            ))}
-          </GroupedList>
-        </section>
-      </div>
+            <section aria-labelledby={`${searchId}-everyday`} className="space-y-3">
+              <h2 id={`${searchId}-everyday`} className="font-display text-xl font-semibold">
+                {t.everydayTitle}
+              </h2>
+              <GroupedList>
+                {everyday.map((item) => (
+                  <GroupedListItem key={item.title} inset="text">
+                    <details className="group">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-basil-600 [&::-webkit-details-marker]:hidden">
+                        <span className="flex-1">{item.title}</span>
+                        <ChevronDown
+                          size={18}
+                          aria-hidden="true"
+                          className="shrink-0 text-ink-muted transition-transform group-open:rotate-180"
+                        />
+                      </summary>
+                      <p className="px-4 pb-4 text-ink-muted">
+                        <TextWithMarks text={item.text} />
+                      </p>
+                    </details>
+                  </GroupedListItem>
+                ))}
+              </GroupedList>
+            </section>
+          </div>
+        </>
+      )}
 
       <section aria-labelledby={`${searchId}-guide`} className="space-y-3">
         <h2 id={`${searchId}-guide`} className="font-display text-xl font-semibold">

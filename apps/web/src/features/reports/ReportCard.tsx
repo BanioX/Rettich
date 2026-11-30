@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { useMoney } from '../../app/money';
 import { messages } from '../../app/messages.de-CH';
+import { isParked } from '../../app/parked';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { ChoiceChips } from '../../ui/ChoiceChips';
@@ -62,9 +63,10 @@ export function ReportCard() {
     setStatus(t.creating);
     try {
       const period = { householdId, from: chosen.period.from, to: chosen.period.to };
+      // The climate block is parked (ADR-0101): without a footprint the PDFs leave it out.
       const [report, footprint] = await Promise.all([
         inventory['reports.build'](period),
-        inventory['stats.footprint'](period),
+        isParked('climate') ? undefined : inventory['stats.footprint'](period),
       ]);
       const { loadPdfPictures } = await import('./pdf-assets');
       const pictures = await loadPdfPictures();

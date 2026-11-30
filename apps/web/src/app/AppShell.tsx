@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import { AchievementToast } from '../features/achievements/AchievementToast';
 import { useAppBadge } from './app-badge';
+import { isParked } from './parked';
 import { messages } from './messages.de-CH';
 import { useEdgeSwipeBack } from './use-edge-swipe-back';
 
@@ -61,7 +62,7 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <AchievementToast />
+      {isParked('achievements') ? null : <AchievementToast />}
 
       <nav
         aria-label={messages.navLabel}

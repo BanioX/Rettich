@@ -15,6 +15,7 @@ import { Camera, ClipboardCheck, HardDriveDownload, Snowflake } from 'lucide-rea
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
+import { isParked } from '../../app/parked';
 import { useExtras, isShown } from '../../app/extras';
 import { useMoney } from '../../app/money';
 import { messages } from '../../app/messages.de-CH';
@@ -51,8 +52,9 @@ const MORE_LINK =
 export function TodayPage() {
   const { householdId, inventory, today } = useAppData();
   const money = useMoney();
-  // The ritual (ADR-0084) only here: in the Vorrat people sort quickly.
-  const swipe = useSwipeOutcome({ ritual: true });
+  // The ritual (ADR-0084) only here: in the Vorrat people sort quickly. Parked (ADR-0101).
+  const ritual = !isParked('ritual');
+  const swipe = useSwipeOutcome({ ritual });
   const attentionOf = useAttention();
   const extras = useExtras();
   // Read once per visit; a finished check writes it before coming back here.
@@ -70,7 +72,7 @@ export function TodayPage() {
   // Hold a row of «Heute retten» and drag it into the basket or the bin (ADR-0084).
   const held = useRef<InventoryItemView | null>(null);
   const drag = useDragToLocation({
-    enabled: true,
+    enabled: ritual,
     selecting: false,
     from: 'fridge',
     begin: (id) => {
@@ -259,9 +261,9 @@ export function TodayPage() {
           {routines ? <WeekReview /> : null}
           <ImpactCard from={startOfMonth(today)} to={today} />
           {insights ? <ImpactSince /> : null}
-          {insights ? <ClimateCard /> : null}
+          {insights && !isParked('climate') ? <ClimateCard /> : null}
           <FeedbackQuestion />
-          {insights ? <RecentAchievements /> : null}
+          {insights && !isParked('achievements') ? <RecentAchievements /> : null}
         </>
       )}
       {drag.dragging ? <RitualTargets over={drag.over} /> : null}

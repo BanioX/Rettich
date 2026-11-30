@@ -67,6 +67,13 @@ test.describe('a new person under «Wissen»', () => {
   test.use({ newPerson: true });
 
   test('reads only about the essentials, recipes appear with «Kochen»', async ({ page }) => {
+    // «Einfach» (ADR-0101): only «Haltbarkeit A–Z».
+    await page.goto('/knowledge');
+    await expect(page.getByRole('heading', { level: 2, name: 'Haltbarkeit A–Z' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Rettich im Alltag' })).toHaveCount(0);
+
+    await page.goto('/settings/extras');
+    await page.getByRole('radio', { name: /^Normal/ }).check();
     await page.goto('/knowledge');
     await expect(page.getByRole('heading', { level: 2, name: 'Rettich im Alltag' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Rezepte' })).toHaveCount(0);
@@ -77,7 +84,8 @@ test.describe('a new person under «Wissen»', () => {
     await page.getByRole('radio', { name: /^Erweitert/ }).check();
     await page.goto('/knowledge');
     await expect(page.getByRole('heading', { level: 2, name: 'Rezepte' })).toBeVisible();
-    await expect(page.getByText('Klimabilanz', { exact: true })).toBeVisible();
+    // The climate balance is parked (ADR-0101), also with «Erweitert».
+    await expect(page.getByText('Klimabilanz', { exact: true })).toHaveCount(0);
   });
 });
 
