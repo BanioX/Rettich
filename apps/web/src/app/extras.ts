@@ -38,7 +38,7 @@ export const ALL_EXTRAS: ExtrasState = { simple: false, on: true, groups: allGro
 /** «Normal», the essentials (named «Basis» until ADR-0099). «Erweitert» then shows every group. */
 export const ESSENTIALS: ExtrasState = { simple: false, on: false, groups: allGroups(true) };
 
-/** A new person: «Einfach», the bare minimum (ADR-0099). */
+/** «Einfach», the bare minimum (ADR-0099); chosen under «Funktionen». */
 export const SIMPLE: ExtrasState = { ...ESSENTIALS, simple: true };
 
 function storage(): Storage | undefined {
@@ -105,11 +105,14 @@ export function writeExtras(state: ExtrasState): void {
   window.dispatchEvent(new Event(CHANGE));
 }
 
-/** A household was just created on this device: start with «Einfach», once (ADR-0099). */
+/**
+ * A household was just created on this device: start with «Erweitert», once (ADR-0108; until then
+ * «Einfach», ADR-0099). «Einfach» and «Normal» stay one tap away under «Funktionen».
+ */
 export function startWithEssentials(): void {
   try {
     if (storage()?.getItem(KEY) === null) {
-      writeExtras(SIMPLE);
+      writeExtras(ALL_EXTRAS);
     }
   } catch {
     // Without storage Rettich shows everything, as before.
