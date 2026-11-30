@@ -1220,7 +1220,7 @@ export const messages = {
       },
       cooking: { title: 'Kochen', detail: 'Rezepte, Verarbeiten und Reste' },
       nutrition: { title: 'Nährwerte', detail: 'Nährwerte und Allergene, Nährwert-Foto' },
-      insights: { title: 'Auswertung', detail: 'Klimabilanz, Auszüge als PDF, Abzeichen' },
+      insights: { title: 'Auswertung', detail: 'Auszüge als PDF und deine Wirkung seit Beginn' },
       routines: {
         title: 'Routinen',
         detail: 'Kühlschrank-Check, Ferien-Check, Deine Woche, Kalender',

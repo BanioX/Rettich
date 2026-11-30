@@ -108,4 +108,5 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0098](0098-settings-gear-and-heuristics.md) | Einstellungen hinter dem Zahnrad, Nielsens zehn Heuristiken | angenommen | 2026-11-29 |
 | [0099](0099-simple-level.md) | Stufe «Einfach» für neue Personen | angenommen | 2026-11-30 |
 | [0100](0100-live-on-github-pages.md) | Die Live-App kommt nach jedem grünen Lauf auf GitHub Pages | angenommen | 2026-11-30 |
+| [0101](0101-parked-functions.md) | Abzeichen, Ritual und Klimabilanz geparkt; «Wissen» kurz in «Einfach» | angenommen | 2026-11-30 |
 | [0102](0102-agpl-3-license.md) | Open-Source-Lizenz GNU AGPLv3 (`AGPL-3.0-only`) | angenommen | 2026-11-30 |

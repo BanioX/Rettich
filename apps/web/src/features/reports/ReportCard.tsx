@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { useMoney } from '../../app/money';
 import { messages } from '../../app/messages.de-CH';
+import { isParked } from '../../app/parked';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { ChoiceChips } from '../../ui/ChoiceChips';
@@ -62,23 +63,25 @@ export function ReportCard() {
     setStatus(t.creating);
     try {
       const period = { householdId, from: chosen.period.from, to: chosen.period.to };
+      // The climate block is parked (ADR-0101): without a footprint the PDFs leave it out.
       const [report, footprint] = await Promise.all([
         inventory['reports.build'](period),
-        inventory['stats.footprint'](period),
+        isParked('climate') ? undefined : inventory['stats.footprint'](period),
       ]);
       const { loadPdfPictures } = await import('./pdf-assets');
       const pictures = await loadPdfPictures();
       const options = { household: householdName, createdOn: today, pictures };
+      const climate = footprint === undefined ? {} : { footprint };
       let blob: Blob;
       if (kind === 'full') {
         const { reportPdf } = await import('./report-pdf');
-        blob = await reportPdf(report, { ...options, period: detail, money, footprint });
+        blob = await reportPdf(report, { ...options, period: detail, money, ...climate });
       } else {
         const [{ receiptPdf }, { receiptSpec }] = await Promise.all([
           import('./receipt-pdf'),
           import('./receipt-spec'),
         ]);
-        blob = await receiptPdf(receiptSpec(report, kind, { money, days, footprint }), {
+        blob = await receiptPdf(receiptSpec(report, kind, { money, days, ...climate }), {
           ...options,
           detail,
         });
