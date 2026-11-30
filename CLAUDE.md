@@ -41,8 +41,8 @@ Karte für alle KI-Werkzeuge: [`AGENTS.md`](AGENTS.md) · SWELP (Darf, Tut, Lern
 - Contract-first: Die UI ruft nur Commands/Queries der Schnittstelle (Zod-Schemas, im Code `contract`) auf, Änderungen erzeugen Domain Events. So bleiben REST-API und MCP-Server später ohne Umbau möglich (Plan, Abschnitt 2).
 - Partner- oder KI-Zugriff auf Haushaltsdaten nur mit ausdrücklicher, widerrufbarer Einwilligung pro Haushalt. Kein Verkauf von Einzeldaten.
 - Bilder von Quittungen werden nach der Auswertung nicht gespeichert (ausser expliziter Opt-in). Assets (OCR-Modelle, Worker) selbst hosten, kein CDN.
-- TypeScript `strict`, kein `any`. Neue Dependencies nur kostenlos, gut gepflegt und schlank, im PR begründen; im ausgelieferten Code nur permissive Lizenzen (MIT, Apache-2.0, ISC, BSD, OFL), nirgends GPL/AGPL (`pnpm licenses:check`, ADR-0015).
-- Lizenz: proprietär, alle Rechte bei Alban (`LICENSE`). Das Repo ist öffentlich einsehbar, frei verwenden darf den Code trotzdem niemand. Keine fremden Code-Schnipsel mit unklarer Lizenz übernehmen.
+- TypeScript `strict`, kein `any`. Neue Dependencies nur kostenlos, gut gepflegt und schlank, im PR begründen; bei Dritt-Paketen im ausgelieferten Code nur permissive Lizenzen (MIT, Apache-2.0, ISC, BSD, OFL), keine fremden GPL/AGPL-Pakete (`pnpm licenses:check`, ADR-0102).
+- Lizenz: GNU AGPLv3 (`AGPL-3.0-only`, `LICENSE`, `NOTICE`, ADR-0102), Urheberrecht bei Alban Hyseni. Keine fremden Code-Schnipsel mit unklarer Lizenz übernehmen.
 - **Ideen, Strategie und Vergleiche mit anderen Apps nie ins Repo** (Arbeitsweise 6, ADR-0065), auch nicht in Commits, Branch-Namen, PR-Titeln und PR-Texten. Ein Test prüft die Dateien, den Rest prüft, wer schreibt.
 - **Keine Adresse der App im Repo** und die App nie in Suchmaschinen (Alban, 11.11.2026; ADR-0049): `X-Robots-Tag` und `meta robots` stehen auf `noindex`.
 - Kamera nur nach Nutzeraktion, alle Berechtigungszustände und Fallbacks (Foto-Upload, manuell) behandeln.

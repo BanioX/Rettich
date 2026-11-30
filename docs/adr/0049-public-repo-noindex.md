@@ -13,7 +13,7 @@ Alban hat das Repo `BanioX/FridgeAI` am 11.11.2026 öffentlich gemacht: «Ist je
 1. **CI läuft wieder für jeden PR,** gemergt wird nur bei grüner CI. Lokal wird trotzdem vor jedem Push alles geprüft (CLAUDE.md, Regel 8).
 2. **Die Adresse der App steht nicht im Repo.** README, Pilot-Anleitung und ADRs nennen nur das Muster `fridgeai.<konto>.workers.dev`. Der Crawler nennt im User-Agent das Repo statt der App (ADR-0045).
 3. **Die App sagt Suchmaschinen «noindex, nofollow»**, als Kopfzeile `X-Robots-Tag` für jede Antwort (auch Vorschau-Links) und als `meta robots` im HTML. Eine `robots.txt` mit `Disallow` gibt es bewusst nicht: Sie würde Google das Lesen von «noindex» verbieten.
-4. **Die Lizenz bleibt proprietär.** Öffentlich einsehbar heisst nicht frei verwendbar (`LICENSE`, ADR-0015).
+4. **Die Lizenz blieb zunächst proprietär** (`LICENSE`, ADR-0015; abgelöst durch `AGPL-3.0-only` in [ADR-0102](0102-agpl-3-license.md)).
 
 ## Folgen
 

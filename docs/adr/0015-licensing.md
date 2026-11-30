@@ -1,6 +1,6 @@
 # ADR-0015: Lizenz proprietär
 
-- **Status:** angenommen
+- **Status:** abgelöst durch [ADR-0102](0102-agpl-3-license.md)
 - **Datum:** 2026-11-06
 
 ## Kontext
