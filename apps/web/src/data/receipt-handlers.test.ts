@@ -158,4 +158,34 @@ describe('receipts.import (ADR-0028)', () => {
     expect(exported.receipts).toHaveLength(1);
     expect(exported.receiptLines.map((line) => line.name)).toContain('Papiertasche');
   });
+
+  it('undoes a receipt import so items disappear and the receipt can be imported again (ADR-0106)', async () => {
+    const imported = await inventory['receipts.import'](receipt());
+    expect((await inventory['inventory.list']({ householdId })).items).toHaveLength(2);
+
+    const undone = await inventory['receipts.undoImport']({
+      commandId: ids.next(),
+      householdId,
+      receiptId: imported.receiptId,
+    });
+    expect(undone).toEqual({ undone: true, itemCount: 2 });
+    expect((await inventory['inventory.list']({ householdId })).items).toHaveLength(0);
+    expect(await inventory['receipts.known']({ householdId, hashes: ['a'.repeat(64)] })).toEqual({
+      known: [],
+    });
+
+    // Undoing an already undone receipt is a calm no-op.
+    const twice = await inventory['receipts.undoImport']({
+      commandId: ids.next(),
+      householdId,
+      receiptId: imported.receiptId,
+    });
+    expect(twice).toEqual({ undone: false, itemCount: 0 });
+
+    // Re-importing the same receipt now works cleanly.
+    const reimported = await inventory['receipts.import'](receipt());
+    expect(reimported.duplicate).toBe(false);
+    expect(reimported.itemIds).toHaveLength(2);
+    expect(await db.events.where('type').equals('receipt.undone').count()).toBe(1);
+  });
 });

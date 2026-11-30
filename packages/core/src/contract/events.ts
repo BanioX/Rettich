@@ -123,6 +123,13 @@ export const DomainEventSchema = z.discriminatedUnion('type', [
     }),
   ),
   envelope(
+    'receipt.undone',
+    z.object({
+      receiptId: IdSchema,
+      itemCount: z.int().min(0),
+    }),
+  ),
+  envelope(
     'item.processed',
     z.object({
       /** The items that went in; may be empty for «Reste erfassen». */

@@ -70,7 +70,9 @@ function ClosedNotice() {
       ? entry.itemId
       : entry.kind === 'processed'
         ? (entry.resultItemId ?? entry.outcomeIds[0])
-        : entry.eventId;
+        : entry.kind === 'receipts'
+          ? entry.receiptIds[0]
+          : entry.eventId;
   const month = useLiveQuery(
     () =>
       rescuedRappen === undefined
@@ -87,7 +89,13 @@ function ClosedNotice() {
   const note = rebuyNote !== null && rebuyNote.id === closedId ? rebuyNote : null;
 
   const rebuy = async () => {
-    if (closed === null || closed.kind === 'deleted' || closed.kind === 'processed' || busy) {
+    if (
+      closed === null ||
+      closed.kind === 'deleted' ||
+      closed.kind === 'processed' ||
+      closed.kind === 'receipts' ||
+      busy
+    ) {
       return;
     }
     setBusy(true);
@@ -115,6 +123,20 @@ function ClosedNotice() {
     }
     setBusy(true);
     try {
+      if (closed.kind === 'receipts') {
+        let removed = 0;
+        for (const receiptId of closed.receiptIds) {
+          const result = await inventory['receipts.undoImport']({
+            commandId: ids.next(),
+            householdId,
+            receiptId,
+          });
+          removed += result.itemCount;
+        }
+        setMessage(t.receiptUndone(removed));
+        void navigate(`${location.pathname}${location.search}`, { replace: true, state: null });
+        return;
+      }
       if (closed.kind === 'processed') {
         // The ingredients come back, then the new item goes (ADR-0052).
         for (const eventId of closed.outcomeIds) {
@@ -158,21 +180,23 @@ function ClosedNotice() {
       ? message
       : note !== null
         ? note.text
-        : closed.kind === 'deleted'
-          ? t.deleted(closed.name)
-          : closed.kind === 'processed'
-            ? t.processed(
-                closed.name === '' ? null : closed.name,
-                t.select.in[closed.location],
-                closed.outcomeIds.length,
-              )
-            : closed.rescuedRappen !== undefined
-              ? t.rescued(
-                  closed.name,
-                  money.format(rappen(closed.rescuedRappen)),
-                  closed.estimated === true,
+        : closed.kind === 'receipts'
+          ? t.receiptImported(closed.itemCount)
+          : closed.kind === 'deleted'
+            ? t.deleted(closed.name)
+            : closed.kind === 'processed'
+              ? t.processed(
+                  closed.name === '' ? null : closed.name,
+                  t.select.in[closed.location],
+                  closed.outcomeIds.length,
                 )
-              : t.closed[closed.outcome](closed.name);
+              : closed.rescuedRappen !== undefined
+                ? t.rescued(
+                    closed.name,
+                    money.format(rappen(closed.rescuedRappen)),
+                    closed.estimated === true,
+                  )
+                : t.closed[closed.outcome](closed.name);
   if (text === '') {
     return null;
   }
@@ -204,6 +228,7 @@ function ClosedNotice() {
         <div className="flex flex-wrap gap-1">
           {closed.kind === 'deleted' ||
           closed.kind === 'processed' ||
+          closed.kind === 'receipts' ||
           // Already on «Nachkaufen» through the minimum stock (ADR-0059): no second offer.
           closed.addedToList === true ||
           note?.done === true ? null : (
@@ -268,8 +293,16 @@ export function InventoryPage() {
     }
   };
 
+  const countOf = (location: StorageLocation) =>
+    items?.filter((item) => item.location === location).length ?? 0;
+  // Without «Ordnen», an empty «Notvorrat» stays hidden until something is stored there (ADR-0106).
+  const shownLocations = locationOrder.filter(
+    (location) =>
+      organize || location !== 'reserve' || selected === 'reserve' || countOf('reserve') > 0,
+  );
+
   const onKeyDown = (event: KeyboardEvent, index: number) => {
-    const last = locationOrder.length - 1;
+    const last = shownLocations.length - 1;
     const targets: Record<string, number> = {
       ArrowRight: index === last ? 0 : index + 1,
       ArrowLeft: index === 0 ? last : index - 1,
@@ -277,15 +310,13 @@ export function InventoryPage() {
       End: last,
     };
     const target = targets[event.key];
-    const location = target === undefined ? undefined : locationOrder[target];
+    const location = target === undefined ? undefined : shownLocations[target];
     if (location !== undefined) {
       event.preventDefault();
       select(location, true);
     }
   };
 
-  const countOf = (location: StorageLocation) =>
-    items?.filter((item) => item.location === location).length ?? 0;
   const visible = items?.filter((item) => item.location === selected) ?? [];
   const t = messages.inventory;
   // Only what is listed counts: an item that left the tab cannot stay selected.
@@ -460,9 +491,9 @@ export function InventoryPage() {
         <div
           role="tablist"
           aria-label={t.tabsLabel}
-          className="grid grid-cols-4 gap-0.5 rounded-xl bg-surface-muted p-0.5"
+          className={`grid ${shownLocations.length === 3 ? 'grid-cols-3' : 'grid-cols-4'} gap-0.5 rounded-xl bg-surface-muted p-0.5`}
         >
-          {locationOrder.map((location, index) => {
+          {shownLocations.map((location, index) => {
             const active = location === selected;
             return (
               <button

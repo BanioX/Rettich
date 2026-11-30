@@ -60,6 +60,7 @@ describe('contract v1', () => {
       'reports.build',
       'rescue.offer',
       'receipts.import',
+      'receipts.undoImport',
       'receipts.matchLine',
       'products.fromLabel',
       'receipts.known',

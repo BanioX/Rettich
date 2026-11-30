@@ -313,6 +313,12 @@ export const messages = {
       count === 0
         ? 'Rückgängig gemacht.'
         : `Rückgängig gemacht. ${count === 1 ? 'Die Zutat ist' : `${String(count)} Zutaten sind`} wieder im Vorrat.`,
+    receiptImported: (count: number) =>
+      `${count === 1 ? '1 Artikel' : `${String(count)} Artikel`} aus deiner Quittung übernommen.`,
+    receiptUndone: (count: number) =>
+      count === 0
+        ? 'Quittung rückgängig gemacht.'
+        : `Quittung rückgängig gemacht: ${count === 1 ? '1 Artikel' : `${String(count)} Artikel`} wieder entfernt.`,
     undone: (name: string) => `${name} ist wieder im Vorrat.`,
     undoFailed: 'Rückgängig hat nicht geklappt. Bitte versuch es nochmals.',
     /** Select mode like iOS «Auswählen» (Alban, 8.11.2026): pick several items and move them. */
@@ -1211,6 +1217,8 @@ export const messages = {
       extended: 'Erweitert',
       custom: 'Eigene Auswahl',
     },
+    moreFunctionsBefore: 'Weitere Werkzeuge wie Ferien-Check oder Auszüge: ',
+    moreFunctionsLink: 'Mehr Funktionen einschalten',
   },
   /** «Einstellungen» behind the gear at the top right of every tab (ADR-0098). */
   settings: {

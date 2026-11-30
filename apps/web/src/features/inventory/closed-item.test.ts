@@ -74,4 +74,11 @@ describe('closedItemFrom «Verarbeiten»', () => {
     expect(closedItemFrom({ closed: { ...closed, outcomeIds: ['x'] } })).toBeNull();
     expect(closedItemFrom({ closed: { ...closed, location: 'moon' } })).toBeNull();
   });
+
+  it('reads a one-step receipt import entry for Undo (ADR-0106)', () => {
+    const closed = { kind: 'receipts', name: '', receiptIds: [id], itemCount: 2 };
+    expect(closedItemFrom({ closed })).toEqual(closed);
+    expect(closedItemFrom({ closed: { ...closed, receiptIds: [] } })).toBeNull();
+    expect(closedItemFrom({ closed: { ...closed, itemCount: -1 } })).toBeNull();
+  });
 });

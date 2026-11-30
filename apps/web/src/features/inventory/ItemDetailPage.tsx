@@ -457,7 +457,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
               {t.boughtAt(messages.receiptUpload.retailers[item.retailer])}
             </p>
           )}
-          <PriceMemoryNote name={item.name} />
+          {simple ? null : <PriceMemoryNote name={item.name} />}
           {image === undefined ? null : (
             <a
               href="https://world.openfoodfacts.org"
@@ -551,7 +551,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
         {outcome === 'wasted' ? (
           <ChoiceChips legend={t.why} options={reasonOptions} value={reason} onChange={setReason} />
         ) : null}
-        {rescuable ? (
+        {!simple && rescuable ? (
           <ChoiceChips
             legend={t.rescueQuestion}
             options={rescueOptions}
@@ -658,17 +658,19 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
           </div>
           <StatusChip tone={badge.tone}>{badge.label}</StatusChip>
         </div>
-        <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
-          <ScoreRing score={score} label={t.scoreLabel(score, t.perishability[level])} />
-          <div>
-            <p className="font-semibold">
-              {t.score(score)} · {t.perishability[level]}
-            </p>
-            {item.openedOn === undefined && category.afterOpeningDays !== undefined ? (
-              <p className="text-sm text-ink-muted">{t.keepsOpen(category.afterOpeningDays)}</p>
-            ) : null}
+        {simple ? null : (
+          <div className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+            <ScoreRing score={score} label={t.scoreLabel(score, t.perishability[level])} />
+            <div>
+              <p className="font-semibold">
+                {t.score(score)} · {t.perishability[level]}
+              </p>
+              {item.openedOn === undefined && category.afterOpeningDays !== undefined ? (
+                <p className="text-sm text-ink-muted">{t.keepsOpen(category.afterOpeningDays)}</p>
+              ) : null}
+            </div>
           </div>
-        </div>
+        )}
         {pack === undefined ? null : (
           <PackControl
             pack={pack.pack}

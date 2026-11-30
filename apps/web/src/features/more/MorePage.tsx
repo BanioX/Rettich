@@ -11,8 +11,9 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { isShown, useExtras, type ExtraGroup } from '../../app/extras';
+import { extrasLevel, isShown, useExtras, type ExtraGroup } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
 import { isParked, type Parked } from '../../app/parked';
 import { Card } from '../../ui/Card';
@@ -155,6 +156,18 @@ export function MorePage() {
           <MenuList entries={group.entries} />
         </section>
       ))}
+
+      {extrasLevel(extras) === 'extended' ? null : (
+        <p className="px-4 text-sm text-ink-muted">
+          {t.moreFunctionsBefore}
+          <Link
+            to="/settings/extras"
+            className="font-semibold text-basil-700 underline underline-offset-2"
+          >
+            {t.moreFunctionsLink}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

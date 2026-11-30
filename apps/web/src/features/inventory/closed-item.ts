@@ -37,6 +37,12 @@ export type ClosedItem =
       location: StorageLocation;
       /** How many ingredients the minimum stock put on «Nachkaufen» (ADR-0059). */
       addedToListCount?: number;
+    }
+  | {
+      kind: 'receipts';
+      name: string;
+      receiptIds: Id[];
+      itemCount: number;
     };
 
 /** Router state survives reloads in the browser history: read it defensively. */
@@ -52,6 +58,21 @@ export function closedItemFrom(state: unknown): ClosedItem | null {
   const name = typeof fields.name === 'string' ? fields.name.slice(0, 120) : null;
   if (name === null) {
     return null;
+  }
+  if (fields.kind === 'receipts') {
+    const parsed = Array.isArray(fields.receiptIds)
+      ? fields.receiptIds.map((value) => IdSchema.safeParse(value))
+      : [];
+    const receiptIds = parsed.flatMap((entry) => (entry.success ? [entry.data] : []));
+    const itemCount =
+      typeof fields.itemCount === 'number' &&
+      Number.isSafeInteger(fields.itemCount) &&
+      fields.itemCount >= 0
+        ? fields.itemCount
+        : null;
+    return receiptIds.length > 0 && receiptIds.length === parsed.length && itemCount !== null
+      ? { kind: 'receipts', name, receiptIds: receiptIds.slice(0, 20), itemCount }
+      : null;
   }
   if (fields.kind === 'processed') {
     const parsed = Array.isArray(fields.outcomeIds)

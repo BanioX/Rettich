@@ -31,7 +31,7 @@ import { useAppData } from '../../app/AppData';
 import { useMoney } from '../../app/money';
 import { messages } from '../../app/messages.de-CH';
 import { openFoodFactsAllowed } from '../../app/open-food-facts-setting';
-import { useExtra } from '../../app/extras';
+import { useExtra, useSimple } from '../../app/extras';
 import { BackLink } from '../../ui/BackLink';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -77,6 +77,7 @@ export function AddItemPage() {
   const money = useMoney();
   const example = money.format(rappen(395), { currency: false });
   const navigate = useNavigate();
+  const simple = useSimple();
   const [params] = useSearchParams();
   // What «Foto aufnehmen» read from a label (ADR-0068): suggestions until the person decides.
   const routerState: unknown = useLocation().state;
@@ -501,7 +502,7 @@ export function AddItemPage() {
           />
         </div>
 
-        {habit === undefined ? null : (
+        {simple || habit === undefined ? null : (
           <Card variant="tip" className="flex items-start gap-3">
             <Lightbulb className="mt-0.5 shrink-0 text-basil-600" size={22} aria-hidden="true" />
             <p>
@@ -511,7 +512,7 @@ export function AddItemPage() {
           </Card>
         )}
 
-        {looseDays === undefined ? null : (
+        {simple || looseDays === undefined ? null : (
           <div className="space-y-2">
             <ChoiceChips
               legend={t.bought}
@@ -687,28 +688,30 @@ export function AddItemPage() {
               </div>
             ) : null}
 
-            <div className="space-y-1.5">
-              <label htmlFor={`${id}-price`} className="font-semibold">
-                {t.price(money.symbol)}
-              </label>
-              <input
-                id={`${id}-price`}
-                value={priceText}
-                onChange={(event) => {
-                  setPriceText(event.target.value);
-                }}
-                inputMode="decimal"
-                autoComplete="off"
-                placeholder={t.pricePlaceholder(example)}
-                aria-invalid={shown(errors.price) !== null}
-                aria-describedby={`${id}-price-error`}
-                className={`${fieldClass(shown(errors.price) !== null)} tabular-nums`}
-              />
-              <p id={`${id}-price-error`} className="text-sm text-today">
-                {shown(errors.price)}
-              </p>
-              <PriceMemoryNote name={name} />
-            </div>
+            {simple ? null : (
+              <div className="space-y-1.5">
+                <label htmlFor={`${id}-price`} className="font-semibold">
+                  {t.price(money.symbol)}
+                </label>
+                <input
+                  id={`${id}-price`}
+                  value={priceText}
+                  onChange={(event) => {
+                    setPriceText(event.target.value);
+                  }}
+                  inputMode="decimal"
+                  autoComplete="off"
+                  placeholder={t.pricePlaceholder(example)}
+                  aria-invalid={shown(errors.price) !== null}
+                  aria-describedby={`${id}-price-error`}
+                  className={`${fieldClass(shown(errors.price) !== null)} tabular-nums`}
+                />
+                <p id={`${id}-price-error`} className="text-sm text-today">
+                  {shown(errors.price)}
+                </p>
+                <PriceMemoryNote name={name} />
+              </div>
+            )}
 
             {askOwner ? (
               <OwnerChoice members={members} value={ownerChoice} onChange={setOwnerChoice} />
