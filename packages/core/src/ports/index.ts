@@ -5,7 +5,7 @@
  */
 import type { Id } from '../ids';
 import type { Rappen } from '../money';
-import type { Nutrition } from '../model/inventory';
+import type { NovaGroup, Nutrition, ProductLabel } from '../model/inventory';
 import type { CategoryId, Gtin, IsoDateTime, LocalDate, Retailer } from '../model/primitives';
 import type { Recipe } from '../recipes/recipe';
 
@@ -67,6 +67,8 @@ export interface ProductInfo {
   readyMade?: boolean;
   nutrition?: Nutrition;
   nutriScore?: 'a' | 'b' | 'c' | 'd' | 'e';
+  novaGroup?: NovaGroup;
+  labels?: ProductLabel[];
   allergens?: string[];
   /** Front picture of the pack (Open Food Facts: CC BY-SA), downloaded once and kept locally. */
   imageUrl?: string;

@@ -23,7 +23,9 @@ const file = {
       ['migros'],
       {
         n: 'c',
+        v: 4,
         r: true,
+        l: ['bio', 'lactose-free'],
         a: ['milk'],
         u: [94, 2.8, 1.8, 13.2, 12.1, null, 3.8, 0.1],
         i: '761/340/416/9025/front_de.1.200.jpg',
@@ -49,6 +51,8 @@ describe('parseCatalogFile (ADR-0045, ADR-0104)', () => {
       hints: ['yogurts'],
       shops: ['migros'],
       nutriScore: 'c',
+      novaGroup: 4,
+      labels: ['bio', 'lactose-free'],
       readyMade: true,
       allergens: ['milk'],
       nutrition: {

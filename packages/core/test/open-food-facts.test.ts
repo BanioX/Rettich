@@ -37,7 +37,7 @@ const milk = {
 describe('Open Food Facts', () => {
   it('asks only for the fields rettich uses', () => {
     expect(offProductUrl(gtin)).toBe(
-      'https://world.openfoodfacts.org/api/v2/product/7610000000004.json?fields=product_name,product_name_de,generic_name_de,brands,quantity,categories_tags,nova_group,nutriments,nutriscore_grade,allergens_tags,image_front_small_url',
+      'https://world.openfoodfacts.org/api/v2/product/7610000000004.json?fields=product_name,product_name_de,generic_name_de,brands,quantity,categories_tags,labels_tags,nova_group,nutriments,nutriscore_grade,allergens_tags,image_front_small_url',
     );
   });
 
@@ -63,6 +63,30 @@ describe('Open Food Facts', () => {
       nutriScore: 'b',
       allergens: ['milk'],
     });
+  });
+
+  it('parses NOVA groups 1–4 and normalises organic and dietary labels in canonical order', () => {
+    expect(
+      parseOffProduct(
+        {
+          product: {
+            product_name_de: 'Haferdrink',
+            nova_group: '3',
+            labels_tags: ['en:no-lactose', 'en:vegan', 'en:ch-bio-006', 'en:fsc'],
+          },
+        },
+        gtin,
+      ),
+    ).toEqual({
+      gtin,
+      name: 'Haferdrink',
+      source: 'off',
+      novaGroup: 3,
+      labels: ['bio', 'vegan', 'lactose-free'],
+    });
+    expect(
+      parseOffProduct({ product: { product_name: 'Wasser', nova_group: 9 } }, gtin)?.novaGroup,
+    ).toBeUndefined();
   });
 
   it('falls back to the international name and leaves out what is missing', () => {

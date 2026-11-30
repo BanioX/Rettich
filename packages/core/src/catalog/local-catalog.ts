@@ -1,5 +1,12 @@
 import { z } from 'zod';
-import { NutritionSchema, type Nutrition } from '../model/inventory';
+import {
+  NovaGroupSchema,
+  NutritionSchema,
+  ProductLabelSchema,
+  type NovaGroup,
+  type Nutrition,
+  type ProductLabel,
+} from '../model/inventory';
 import { GtinSchema, type Gtin } from '../model/primitives';
 import type { ProductSearch, ProductSearchHit } from '../ports';
 import { normalizeFoodText } from './match';
@@ -8,12 +15,14 @@ const Num = z.number().nullable();
 
 /**
  * Optional facts in a catalog row (`[id, name, brand, size, hints, shops, meta?]`), so a scan or
- * name search knows full nutrition, Nutri-Score, ready-made status, allergens, image path and
- * scan popularity offline without asking the network.
+ * name search knows full nutrition, Nutri-Score, NOVA group, labels, ready-made status, allergens,
+ * image path and scan popularity offline without asking the network.
  */
 const MetaSchema = z.object({
   n: z.enum(['a', 'b', 'c', 'd', 'e']).optional(),
+  v: NovaGroupSchema.optional(),
   r: z.literal(true).optional(),
+  l: z.array(ProductLabelSchema).optional(),
   a: z.array(z.string()).optional(),
   /** `[energyKcal, fat, saturatedFat, carbohydrates, sugars, fiber, protein, salt]` per 100 g/ml. */
   u: z.tuple([Num, Num, Num, Num, Num, Num, Num, Num]).optional(),
@@ -86,6 +95,8 @@ export interface CatalogProduct {
   /** Shops that sell it («migros», «coop», «aldi» …). */
   shops: readonly string[];
   nutriScore?: 'a' | 'b' | 'c' | 'd' | 'e';
+  novaGroup?: NovaGroup;
+  labels?: readonly ProductLabel[];
   readyMade?: true;
   allergens?: readonly string[];
   nutrition?: Nutrition;
@@ -120,7 +131,9 @@ export function parseCatalogFile(json: unknown): CatalogProduct[] {
         hints,
         shops,
         ...(meta?.n === undefined ? {} : { nutriScore: meta.n }),
+        ...(meta?.v === undefined ? {} : { novaGroup: meta.v }),
         ...(meta?.r === undefined ? {} : { readyMade: meta.r }),
+        ...(meta?.l === undefined || meta.l.length === 0 ? {} : { labels: meta.l }),
         ...(meta?.a === undefined || meta.a.length === 0 ? {} : { allergens: meta.a }),
         ...(nutrition === undefined ? {} : { nutrition }),
         ...(imageUrl === undefined ? {} : { imageUrl }),

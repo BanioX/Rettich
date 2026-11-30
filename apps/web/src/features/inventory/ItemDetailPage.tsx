@@ -35,7 +35,7 @@ import {
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { useShownGroups } from '../../app/extras';
+import { useShownGroups, useSimple } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
 import { PriceMemoryNote } from '../receipts/PriceMemoryNote';
 import { Button } from '../../ui/Button';
@@ -61,7 +61,7 @@ import { ItemOwner } from '../people/ItemOwner';
 import { MinStockRow } from './MinStockRow';
 import { PackControl, type PackOutcome } from './PackControl';
 import { OtherPacks } from './OtherPacks';
-import { ProductFacts } from './ProductFacts';
+import { hasRealProductFacts, ProductFacts } from './ProductFacts';
 import { useInventoryItem } from './use-item';
 import { useProductImage } from './use-product-image';
 import { SpotSheet } from '../spots/SpotSheet';
@@ -107,7 +107,8 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
   const navigate = useNavigate();
   const item = useInventoryItem(itemId);
   const image = useProductImage(item?.gtin);
-  // Which extra sections this device shows (ADR-0095).
+  // Which extra sections this device shows (ADR-0095, ADR-0105).
+  const simple = useSimple();
   const extras = useShownGroups();
   const [outcome, setOutcome] = useState<Outcome>('eaten');
   const [portion, setPortion] = useState<string | null>(null);
@@ -708,7 +709,9 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
 
       <OtherPacks item={item} />
 
-      {extras.nutrition ? <ProductFacts item={item} /> : null}
+      {!simple && (extras.nutrition || hasRealProductFacts(item)) ? (
+        <ProductFacts item={item} />
+      ) : null}
 
       <section aria-labelledby="more-title" className="space-y-3">
         <h2 id="more-title" className="font-display text-xl font-semibold">

@@ -11,7 +11,7 @@ const offFile = {
       '1 l',
       ['milks'],
       ['migros'],
-      { n: 'b', a: ['milk'], u: [64, 3.5, 2.3, 4.8, 4.8, null, 3.2, 0.1] },
+      { n: 'b', v: 1, l: ['bio'], a: ['milk'], u: [64, 3.5, 2.3, 4.8, 4.8, null, 3.2, 0.1] },
     ],
   ],
 };
@@ -55,7 +55,7 @@ describe('shippedCatalogSearch (ADR-0045, ADR-0104)', () => {
 });
 
 describe('shippedCatalog lookup (ADR-0096, ADR-0104)', () => {
-  it('knows barcode, Nutri-Score, allergens and nutrition offline, sharing one load', async () => {
+  it('knows barcode, Nutri-Score, NOVA, labels, allergens and nutrition offline, sharing one load', async () => {
     const load = vi.fn(() => Promise.resolve(Response.json(offFile)));
     const catalog = shippedCatalog(load, ['/catalog/off-ch.json']);
     const gtin = GtinSchema.parse('7610200000019');
@@ -66,6 +66,8 @@ describe('shippedCatalog lookup (ADR-0096, ADR-0104)', () => {
       packSize: '1 l',
       categoryHints: ['milks'],
       nutriScore: 'b',
+      novaGroup: 1,
+      labels: ['bio'],
       allergens: ['milk'],
       nutrition: { basis: '100ml', energyKcal: 64, protein: 3.2, source: 'off' },
     });

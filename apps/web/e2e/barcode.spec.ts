@@ -151,6 +151,8 @@ test('fills in the product from Open Food Facts and knows it offline next time',
           product_name_de: 'Vollmilch',
           brands: 'Alpenhof',
           quantity: '1 l',
+          labels_tags: ['en:organic'],
+          nova_group: 1,
           nutriments: { 'energy-kcal_100g': 64, fat_100g: 3.5, proteins_100g: 3.3 },
           nutriscore_grade: 'b',
           allergens_tags: ['en:milk'],
@@ -208,9 +210,16 @@ test('fills in the product from Open Food Facts and knows it offline next time',
   expect(pictures).toBe(1);
   await page.getByText('Nährwerte und Allergene').click();
   await expect(page.getByText('Nutri-Score B')).toBeVisible();
+  await expect(page.getByText('NOVA 1')).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Eigenschaften' }).getByText('Bio')).toBeVisible();
+  await expect(page.getByText('3.5 g · mittel')).toBeVisible();
   await expect(page.getByRole('rowheader', { name: 'Eiweiss' })).toBeVisible();
-  await expect(page.getByText('3.3 g')).toBeVisible();
-  await expect(page.locator('p', { hasText: 'Enthält:' })).toHaveText('Enthält: Milch');
+  await expect(page.getByText('3.3 g', { exact: true })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Enthält' }).getByText('Milch')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Daten: Open Food Facts (ODbL)' })).toHaveAttribute(
+    'href',
+    'https://world.openfoodfacts.org/product/7610000000004',
+  );
   const facts = await new AxeBuilder({ page }).analyze();
   expect(facts.violations).toEqual([]);
 });

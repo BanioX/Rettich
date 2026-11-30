@@ -38,6 +38,20 @@ export const NutritionSchema = z.object({
 });
 export type Nutrition = z.infer<typeof NutritionSchema>;
 
+/** NOVA food-processing group (1 unprocessed … 4 ultra-processed, ADR-0105). */
+export const NovaGroupSchema = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]);
+export type NovaGroup = z.infer<typeof NovaGroupSchema>;
+
+export const PRODUCT_LABELS = [
+  'bio',
+  'vegan',
+  'vegetarian',
+  'gluten-free',
+  'lactose-free',
+] as const;
+export const ProductLabelSchema = z.enum(PRODUCT_LABELS);
+export type ProductLabel = z.infer<typeof ProductLabelSchema>;
+
 /** Master data of a product, shared within the household (cached from Open Food Facts or learned). */
 export const ProductSchema = z.object({
   ...syncFields,
@@ -53,6 +67,8 @@ export const ProductSchema = z.object({
   packSize: z.string().trim().max(30).optional(),
   nutrition: NutritionSchema.optional(),
   nutriScore: z.enum(['a', 'b', 'c', 'd', 'e']).optional(),
+  novaGroup: NovaGroupSchema.optional(),
+  labels: z.array(ProductLabelSchema).max(5).optional(),
   /** Normalised allergen tags, e.g. `milk`, `gluten`, `nuts`. */
   allergens: z
     .array(z.string().regex(/^[a-z][a-z0-9-]{1,40}$/))

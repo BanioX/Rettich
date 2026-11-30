@@ -92,6 +92,8 @@ export function shippedCatalog(
               categoryHints: [...product.hints],
               ...(product.nutrition === undefined ? {} : { nutrition: product.nutrition }),
               ...(product.nutriScore === undefined ? {} : { nutriScore: product.nutriScore }),
+              ...(product.novaGroup === undefined ? {} : { novaGroup: product.novaGroup }),
+              ...(product.labels === undefined ? {} : { labels: [...product.labels] }),
               ...(product.readyMade === undefined ? {} : { readyMade: product.readyMade }),
               ...(product.allergens === undefined ? {} : { allergens: [...product.allergens] }),
               ...(product.imageUrl === undefined ? {} : { imageUrl: product.imageUrl }),

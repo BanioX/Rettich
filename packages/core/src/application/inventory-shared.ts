@@ -16,7 +16,7 @@ export function categoryOf(product: Product | undefined): Category {
 
 export type ProductFacts = Pick<
   Product,
-  'brand' | 'packSize' | 'nutrition' | 'nutriScore' | 'allergens'
+  'brand' | 'packSize' | 'nutrition' | 'nutriScore' | 'novaGroup' | 'labels' | 'allergens'
 >;
 
 /** Only the facts that are there (exactOptionalPropertyTypes: no `undefined` values). */
@@ -26,6 +26,8 @@ export function factsOf(source: ProductFacts | undefined): ProductFacts {
     ...(source?.packSize === undefined ? {} : { packSize: source.packSize }),
     ...(source?.nutrition === undefined ? {} : { nutrition: source.nutrition }),
     ...(source?.nutriScore === undefined ? {} : { nutriScore: source.nutriScore }),
+    ...(source?.novaGroup === undefined ? {} : { novaGroup: source.novaGroup }),
+    ...(source?.labels === undefined ? {} : { labels: source.labels }),
     ...(source?.allergens === undefined ? {} : { allergens: source.allergens }),
   };
 }
