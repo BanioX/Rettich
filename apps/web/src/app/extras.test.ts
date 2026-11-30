@@ -9,6 +9,7 @@ import {
   parseExtras,
   readExtras,
   shownGroups,
+  SIMPLE,
   startWithEssentials,
   useExtra,
   writeExtras,
@@ -40,7 +41,7 @@ describe('isShown', () => {
   it('needs «Erweitert» and the group', () => {
     expect(isShown(ALL_EXTRAS, 'spots')).toBe(true);
     expect(isShown(ESSENTIALS, 'spots')).toBe(false);
-    const noSpots = { on: true, groups: { ...ALL_EXTRAS.groups, spots: false } };
+    const noSpots = { simple: false, on: true, groups: { ...ALL_EXTRAS.groups, spots: false } };
     expect(isShown(noSpots, 'spots')).toBe(false);
     expect(isShown(noSpots, 'cooking')).toBe(true);
   });
@@ -50,18 +51,22 @@ describe('extrasLevel', () => {
   it('names Basis, Erweitert and an own choice', () => {
     expect(extrasLevel(ESSENTIALS)).toBe('basis');
     expect(extrasLevel(ALL_EXTRAS)).toBe('extended');
-    expect(extrasLevel({ on: true, groups: { ...ALL_EXTRAS.groups, spots: false } })).toBe(
-      'custom',
-    );
+    expect(
+      extrasLevel({ simple: false, on: true, groups: { ...ALL_EXTRAS.groups, spots: false } }),
+    ).toBe('custom');
     const nothing = Object.fromEntries(EXTRA_GROUPS.map((group) => [group, false]));
-    expect(extrasLevel({ on: true, groups: { ...ALL_EXTRAS.groups, ...nothing } })).toBe('basis');
+    expect(
+      extrasLevel({ simple: false, on: true, groups: { ...ALL_EXTRAS.groups, ...nothing } }),
+    ).toBe('basis');
   });
 });
 
 describe('shownGroups', () => {
   it('answers for every group at once', () => {
     expect(Object.values(shownGroups(ESSENTIALS)).every((shown) => !shown)).toBe(true);
-    expect(shownGroups({ on: true, groups: { ...ALL_EXTRAS.groups, nutrition: false } })).toEqual({
+    expect(
+      shownGroups({ simple: false, on: true, groups: { ...ALL_EXTRAS.groups, nutrition: false } }),
+    ).toEqual({
       ...ALL_EXTRAS.groups,
       nutrition: false,
     });
@@ -69,10 +74,12 @@ describe('shownGroups', () => {
 });
 
 describe('startWithEssentials', () => {
-  it('sets the essentials for a new person, once', () => {
+  it('starts a new person with «Einfach», once (ADR-0099)', () => {
     window.localStorage.removeItem(KEY);
     startWithEssentials();
-    expect(readExtras()).toEqual(ESSENTIALS);
+    expect(readExtras()).toEqual(SIMPLE);
+    expect(extrasLevel(SIMPLE)).toBe('simple');
+    expect(isShown(SIMPLE, 'insights')).toBe(false);
     writeExtras(ALL_EXTRAS);
     startWithEssentials();
     expect(readExtras()).toEqual(ALL_EXTRAS);
