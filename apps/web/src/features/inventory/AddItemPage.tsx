@@ -277,6 +277,11 @@ export function AddItemPage() {
     const picked = messages.nameSearch.picked(product.name);
     setName(product.name);
     setCategoryChoice(product.categoryId);
+    const pack = product.packSize === undefined ? null : parsePackSize(product.packSize);
+    if (pack !== null) {
+      setAmountText(formatAmount(pack.amount));
+      setUnitChoice(pack.unit);
+    }
     setFromOpenFoodFacts(false);
     setReadyHint(false);
     if (product.gtin === undefined) {

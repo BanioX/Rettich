@@ -6,28 +6,60 @@ import {
   type ProductSearch,
 } from '@fridgeai/core';
 
-/** The catalog file built from Open Food Facts (ADR-0045), served with the app, never a CDN. */
-export const CATALOG_URL = `${import.meta.env.BASE_URL}catalog/off-ch.json`;
+/**
+ * The catalog files shipped with the app (ADR-0045), never a CDN: Open Food Facts with barcodes
+ * (`off-ch.json`) and facts from Swiss shop websites (`retail-ch.json`, TD-16).
+ */
+export const CATALOG_URLS = [
+  `${import.meta.env.BASE_URL}catalog/off-ch.json`,
+  `${import.meta.env.BASE_URL}catalog/retail-ch.json`,
+] as const;
 
-type Load = () => Promise<Response>;
+export const CATALOG_URL = CATALOG_URLS[0];
+
+type Load = (url: string) => Promise<Response>;
+
+async function loadOne(load: Load, url: string): Promise<CatalogProduct[] | null> {
+  try {
+    const response = await load(url);
+    return response.ok ? parseCatalogFile(await response.json()) : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
- * The shipped catalog on the device: a name search and a barcode lookup over the same file. The
- * file (about 210 kB packed) is fetched on first use only and then kept in memory; the service
- * worker keeps it for offline use. When it cannot be loaded, the search says `unavailable`, the
- * lookup knows nothing, and both try again next time.
+ * The shipped catalog on the device: a name search and a barcode lookup over the catalog files.
+ * Loaded on first use only and kept in memory; the service worker keeps them for offline use.
+ * When none of the files can be loaded, the search says `unavailable`, the lookup knows nothing,
+ * and both try again next time.
  */
-export function shippedCatalog(load: Load = () => fetch(CATALOG_URL, { credentials: 'omit' })): {
+export function shippedCatalog(
+  load: Load = (url) => fetch(url, { credentials: 'omit' }),
+  urls: readonly string[] = CATALOG_URLS,
+): {
   search: ProductSearch;
   lookup: ProductCatalog;
 } {
-  let ready: Promise<CatalogProduct[] | null> | undefined;
+  let ready:
+    | Promise<{ all: CatalogProduct[]; byGtin: ReadonlyMap<string, CatalogProduct> } | null>
+    | undefined;
   let search: ProductSearch | undefined;
-  async function products() {
-    ready ??= load()
-      .then((response) => (response.ok ? response.json() : null))
-      .then((json: unknown) => (json === null ? null : parseCatalogFile(json)))
-      .catch(() => null);
+  async function loaded() {
+    ready ??= Promise.all(urls.map((url) => loadOne(load, url))).then((parts) => {
+      const ok = parts.filter((part): part is CatalogProduct[] => part !== null);
+      if (ok.length === 0) {
+        return null;
+      }
+      const all = ok.flat();
+      const byGtin = new Map<string, CatalogProduct>();
+      for (const entry of all) {
+        if (entry.gtin !== undefined && !byGtin.has(entry.gtin)) {
+          byGtin.set(entry.gtin, entry);
+        }
+      }
+      return { all, byGtin };
+    });
     const found = await ready;
     if (found === null) {
       ready = undefined;
@@ -37,18 +69,19 @@ export function shippedCatalog(load: Load = () => fetch(CATALOG_URL, { credentia
   return {
     search: {
       async searchByName(query, limit) {
-        const all = await products();
-        if (all === null) {
+        const state = await loaded();
+        if (state === null) {
           return 'unavailable';
         }
-        search ??= localCatalogSearch(all);
+        search ??= localCatalogSearch(state.all);
         return search.searchByName(query, limit);
       },
     },
-    // A scan finds Swiss products without Open Food Facts too (ADR-0096).
+    // A scan finds Swiss products without Open Food Facts too (ADR-0096), including Nutri-Score,
+    // ready-made status and allergens when present in the catalog.
     lookup: {
       async lookupByGtin(gtin) {
-        const product = (await products())?.find((entry) => entry.gtin === gtin);
+        const product = (await loaded())?.byGtin.get(gtin);
         return product === undefined
           ? null
           : {
@@ -57,6 +90,11 @@ export function shippedCatalog(load: Load = () => fetch(CATALOG_URL, { credentia
               ...(product.brand === undefined ? {} : { brand: product.brand }),
               ...(product.packSize === undefined ? {} : { packSize: product.packSize }),
               categoryHints: [...product.hints],
+              ...(product.nutrition === undefined ? {} : { nutrition: product.nutrition }),
+              ...(product.nutriScore === undefined ? {} : { nutriScore: product.nutriScore }),
+              ...(product.readyMade === undefined ? {} : { readyMade: product.readyMade }),
+              ...(product.allergens === undefined ? {} : { allergens: [...product.allergens] }),
+              ...(product.imageUrl === undefined ? {} : { imageUrl: product.imageUrl }),
               source: 'off',
             };
       },
@@ -65,6 +103,6 @@ export function shippedCatalog(load: Load = () => fetch(CATALOG_URL, { credentia
 }
 
 /** The name search alone, as before. */
-export function shippedCatalogSearch(load?: Load): ProductSearch {
-  return shippedCatalog(load).search;
+export function shippedCatalogSearch(load?: Load, urls?: readonly string[]): ProductSearch {
+  return shippedCatalog(load, urls).search;
 }

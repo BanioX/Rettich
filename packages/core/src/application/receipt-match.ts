@@ -66,22 +66,38 @@ export function createReceiptMatchUseCases({ storage, search, localSearch }: App
     if (plan === null) {
       return { openDatabase: 'none' };
     }
+    const rankOptions = input.retailer === undefined ? undefined : { retailer: input.retailer };
     const shipped = localSearch === undefined ? 'unavailable' : await hitsFor(localSearch, plan);
-    const local = shipped === 'unavailable' ? null : rankReceiptHits(input.name, shipped);
+    const local =
+      shipped === 'unavailable' ? null : rankReceiptHits(input.name, shipped, rankOptions);
     const fromCatalog =
       local === null
         ? undefined
-        : ({ ...local.hit, source: 'catalog', confidence: local.confidence } satisfies Match);
+        : ({
+            ...(local.hit.gtin === undefined ? {} : { gtin: local.hit.gtin }),
+            name: local.hit.name,
+            ...(local.hit.brand === undefined ? {} : { brand: local.hit.brand }),
+            ...(local.hit.packSize === undefined ? {} : { packSize: local.hit.packSize }),
+            source: 'catalog',
+            confidence: local.confidence,
+          } satisfies Match);
     // A sure hit on the device: no product name has to leave it.
     if (fromCatalog?.confidence === 'sure' || search === undefined) {
       return { ...(fromCatalog === undefined ? {} : { match: fromCatalog }), openDatabase: 'none' };
     }
     const hits = await hitsFor(search, plan);
-    const best = hits === 'unavailable' ? null : rankReceiptHits(input.name, hits);
+    const best = hits === 'unavailable' ? null : rankReceiptHits(input.name, hits, rankOptions);
     const openDatabase = hits === 'unavailable' ? 'unavailable' : 'searched';
     if (best !== null) {
       return {
-        match: { ...best.hit, source: 'off', confidence: best.confidence },
+        match: {
+          ...(best.hit.gtin === undefined ? {} : { gtin: best.hit.gtin }),
+          name: best.hit.name,
+          ...(best.hit.brand === undefined ? {} : { brand: best.hit.brand }),
+          ...(best.hit.packSize === undefined ? {} : { packSize: best.hit.packSize }),
+          source: 'off',
+          confidence: best.confidence,
+        },
         openDatabase,
       };
     }

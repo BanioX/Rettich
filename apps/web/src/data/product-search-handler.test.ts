@@ -12,7 +12,7 @@ const weggli = GtinSchema.parse('96385074');
 let db: FridgeDb;
 let householdId: Id;
 let ids: ReturnType<typeof sequentialIds>;
-let handlers: (search?: ProductSearch) => InventoryHandlers;
+let handlers: (search?: ProductSearch, localSearch?: ProductSearch) => InventoryHandlers;
 
 beforeEach(async () => {
   db = testDb();
@@ -20,25 +20,34 @@ beforeEach(async () => {
   const clock = fixedClock('2026-11-06T09:00:00.000Z', '2026-11-06');
   const profile = await ensureLocalHousehold(db, clock, ids, { household: 'WG', member: 'Lena' });
   householdId = profile.household.id;
-  handlers = (search) =>
+  handlers = (search, localSearch) =>
     createInventoryHandlers({
       db,
       clock,
       ids,
       actor: profile.member.id,
       ...(search === undefined ? {} : { search }),
+      ...(localSearch === undefined ? {} : { localSearch }),
     });
 });
 
 describe('products.search', () => {
-  it('finds own products first, then Swiss products from the open database', async () => {
+  it('finds own products first, then the shipped catalog, then Open Food Facts', async () => {
+    const localSearch: ProductSearch = {
+      searchByName: vi.fn<ProductSearch['searchByName']>(() =>
+        Promise.resolve([
+          { name: 'Apfelschorle', brand: 'FLIRT', packSize: '1.5 l', hints: ['Schorle'] },
+          { name: 'Weggli Butter', brand: 'Coop', packSize: '6 × 40 g', hints: ['Brot'] },
+        ]),
+      ),
+    };
     const searchByName = vi.fn<ProductSearch['searchByName']>(() =>
       Promise.resolve([
         { gtin: gipfeli, name: 'Gipfeli', brand: 'Coop', packSize: '4 × 45 g' },
         { gtin: weggli, name: 'Weggli', brand: 'Coop' },
       ]),
     );
-    const inventory = handlers({ searchByName });
+    const inventory = handlers({ searchByName }, localSearch);
     await inventory['inventory.addItem']({
       commandId: ids.next(),
       householdId,
@@ -53,6 +62,13 @@ describe('products.search', () => {
     expect(result.openDatabase).toBe('searched');
     expect(result.products).toEqual([
       expect.objectContaining({ name: 'Coop Weggli', gtin: weggli, source: 'household' }),
+      expect.objectContaining({
+        name: 'Weggli Butter',
+        brand: 'Coop',
+        packSize: '6 × 40 g',
+        categoryId: expect.any(String) as string,
+        source: 'catalog',
+      }),
       expect.objectContaining({
         name: 'Gipfeli',
         gtin: gipfeli,

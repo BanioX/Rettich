@@ -49,7 +49,7 @@ export default defineConfig({
           {
             urlPattern: ({ url }) => url.pathname.includes('/catalog/'),
             handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'catalog', expiration: { maxEntries: 4 } },
+            options: { cacheName: 'catalog', expiration: { maxEntries: 12 } },
           },
         ],
       },

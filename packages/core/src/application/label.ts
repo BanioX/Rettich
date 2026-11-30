@@ -27,7 +27,15 @@ export function createLabelUseCases({ clock, localSearch }: AppContext) {
           }),
       ...(reading.amount === undefined ? {} : { amount: reading.amount }),
       ...(reading.categoryId === undefined ? {} : { categoryId: reading.categoryId }),
-      suggestions: hits === 'unavailable' ? [] : rankLabelHits(reading.query, hits),
+      suggestions:
+        hits === 'unavailable'
+          ? []
+          : rankLabelHits(reading.query, hits).map(({ gtin, name, brand, packSize }) => ({
+              ...(gtin === undefined ? {} : { gtin }),
+              name,
+              ...(brand === undefined ? {} : { brand }),
+              ...(packSize === undefined ? {} : { packSize }),
+            })),
     };
   };
 

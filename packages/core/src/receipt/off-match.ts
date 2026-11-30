@@ -146,7 +146,7 @@ function productTokens(text: string): string[] {
   return tokens(text).filter((token) => !HOUSE_BRANDS.has(token));
 }
 
-function score(name: string, hit: ProductSearchHit): number {
+function score(name: string, hit: ProductSearchHit, retailer?: string): number {
   const wanted = new Set(productTokens(name));
   const offered = new Set(productTokens(`${hit.name} ${hit.brand ?? ''}`));
   if (wanted.size === 0 || offered.size === 0) {
@@ -168,6 +168,9 @@ function score(name: string, hit: ProductSearchHit): number {
   if (printed !== null && packed !== null) {
     result += otherPack(name, hit) ? -0.15 : 0.2;
   }
+  if (retailer !== undefined && retailer !== 'other' && hit.shops?.includes(retailer) === true) {
+    result += 0.1;
+  }
   return result;
 }
 
@@ -178,9 +181,10 @@ function score(name: string, hit: ProductSearchHit): number {
 export function rankReceiptHits(
   name: string,
   hits: readonly ProductSearchHit[],
+  options?: { retailer?: string },
 ): { hit: ProductSearchHit; confidence: MatchConfidence } | null {
   const ranked = hits
-    .map((hit) => ({ hit, score: score(name, hit) }))
+    .map((hit) => ({ hit, score: score(name, hit, options?.retailer) }))
     .sort((a, b) => b.score - a.score);
   const [best, second] = ranked;
   if (best === undefined || best.score < 0.45) {
@@ -189,4 +193,27 @@ export function rankReceiptHits(
   const clear = second === undefined || best.score - second.score >= 0.1;
   const sure = best.score >= 0.75 && clear && !otherPack(name, best.hit);
   return { hit: best.hit, confidence: sure ? 'sure' : 'maybe' };
+}
+
+const FRENCH_ONLY =
+  /\b(oeufs?|lait|fromage|viande|sechee?|poulet|beurre|yaourt|yogourt|pain|jambon|saumon|legumes|fraises|framboises|boisson|suisse)\b/;
+
+/**
+ * Open Food Facts lists some Swiss products in French only («Viande séchée», TD-14). When a
+ * receipt printed a clean German name and the matched product name is French without sharing the
+ * German product words, keep the cleaned receipt name while preserving the barcode's facts.
+ */
+export function preferGermanReceiptName(printed: string, matched: string): string {
+  const matchedNorm = normalizeFoodText(matched);
+  const printedNorm = normalizeFoodText(printed);
+  if (!FRENCH_ONLY.test(matchedNorm) || FRENCH_ONLY.test(printedNorm)) {
+    return matched;
+  }
+  const wanted = productTokens(printed);
+  const offered = new Set(productTokens(matched));
+  if (wanted.length === 0 || wanted.some((token) => offered.has(token))) {
+    return matched;
+  }
+  const cleaned = words(printed).join(' ');
+  return cleaned.length >= 3 ? cleaned : matched;
 }

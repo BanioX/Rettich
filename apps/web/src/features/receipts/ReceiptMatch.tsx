@@ -65,14 +65,17 @@ export function useReceiptMatching() {
   );
 
   /** Name, facts and picture for a barcode; caches them for the import (only the number goes out). */
-  async function lookup(gtin: ReceiptMatch['gtin']) {
+  async function lookup(gtin: NonNullable<ReceiptMatch['gtin']>) {
     const found = await inventory['products.lookup']({ householdId, gtin }).catch(() => null);
     const image = (await inventory['products.image']({ householdId, gtin }).catch(() => null))
       ?.image?.dataUrl;
     return { product: found?.product ?? null, image };
   }
 
-  async function start(lines: readonly { index: number; name: string }[]) {
+  async function start(
+    lines: readonly { index: number; name: string }[],
+    retailer?: Parameters<(typeof inventory)['receipts.matchLine']>[0]['retailer'],
+  ) {
     const mine = (run.current += 1);
     const current = () => run.current === mine;
     setState({ ...IDLE, phase: lines.length === 0 ? 'idle' : 'running', total: lines.length });
@@ -81,12 +84,14 @@ export function useReceiptMatching() {
       if (!current()) {
         return;
       }
-      const result = await inventory['receipts.matchLine']({ householdId, name: line.name }).catch(
-        () => ({ openDatabase: 'unavailable' as const, match: undefined }),
-      );
+      const result = await inventory['receipts.matchLine']({
+        householdId,
+        name: line.name,
+        ...(retailer === undefined ? {} : { retailer }),
+      }).catch(() => ({ openDatabase: 'unavailable' as const, match: undefined }));
       unavailable ||= result.openDatabase === 'unavailable';
       const { match } = result;
-      const image = match === undefined ? undefined : (await lookup(match.gtin)).image;
+      const image = match?.gtin === undefined ? undefined : (await lookup(match.gtin)).image;
       if (!current()) {
         return;
       }

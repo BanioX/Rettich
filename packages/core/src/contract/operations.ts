@@ -79,7 +79,7 @@ const ReceiptImportLineSchema = z.object({
 });
 
 const ReceiptMatchSchema = z.object({
-  gtin: GtinSchema,
+  gtin: GtinSchema.optional(),
   name: z.string().min(1).max(120),
   brand: z.string().max(80).optional(),
   packSize: z.string().max(30).optional(),
@@ -840,7 +840,7 @@ export const CONTRACT_V1 = {
           /** As printed, e.g. «4 × 45 g». */
           packSize: z.string().optional(),
           categoryId: CategoryIdSchema,
-          source: z.enum(['household', 'off']),
+          source: z.enum(['household', 'catalog', 'off']),
         }),
       ),
       /** `unavailable`: offline or too many searches; the household's own products still come. */
@@ -1395,8 +1395,12 @@ export const CONTRACT_V1 = {
       en: 'Find the product for a receipt line: earlier receipts first, then Open Food Facts.',
     },
     scopes: ['inventory:read'],
-    /** Only the printed product name; never price, shop, date or quantity. */
-    input: z.object({ ...queryBase, name: z.string().trim().min(1).max(120) }),
+    /** Only the printed product name (and optional shop for on-device ranking); never price or date. */
+    input: z.object({
+      ...queryBase,
+      name: z.string().trim().min(1).max(120),
+      retailer: RetailerSchema.optional(),
+    }),
     output: z.object({
       match: ReceiptMatchSchema.optional(),
       openDatabase: z.enum(['none', 'searched', 'unavailable']),
@@ -1421,7 +1425,7 @@ export const CONTRACT_V1 = {
       /** At most three, best first; the person picks one or none. */
       suggestions: z.array(
         z.object({
-          gtin: GtinSchema,
+          gtin: GtinSchema.optional(),
           name: z.string().min(1).max(120),
           brand: z.string().max(80).optional(),
           packSize: z.string().max(30).optional(),

@@ -3,8 +3,34 @@ import { AxeBuilder, expect, test } from './test';
 // Open Food Facts is never called for real in tests.
 const SEARCH = 'https://world.openfoodfacts.org/cgi/search.pl**';
 const PRODUCT = 'https://world.openfoodfacts.org/api/v2/product/**';
+const SHIPPED = '**/catalog/*.json';
 
-test('finds «Coop Gipfeli» by name and fills in the form like a scan', async ({ page }) => {
+test('finds Swiss products in the shipped catalog without asking the network', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('fridgeai:open-food-facts', 'off');
+  });
+  const network: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('openfoodfacts.org')) {
+      network.push(request.url());
+    }
+  });
+
+  await page.goto('/inventory/new');
+  await page.getByLabel('Was ist es?').fill('Aha Vollmilch');
+  const more = page.getByRole('region', { name: 'Gefundene Produkte' });
+  const hit = more.getByRole('button', { name: /Aha Vollmilch/ }).first();
+  await expect(hit).toBeVisible();
+  await hit.click();
+  await expect(page.getByLabel('Was ist es?')).toHaveValue('Aha Vollmilch');
+  expect(network).toEqual([]);
+});
+
+test('finds «Coop Gipfeli» by name and fills in the form like a scan', async ({
+  context,
+  page,
+}) => {
+  await context.route(SHIPPED, (route) => route.fulfill({ json: { products: [] } }));
   const searches: string[] = [];
   await page.route(SEARCH, (route) => {
     searches.push(route.request().url());
@@ -65,7 +91,8 @@ test('finds «Coop Gipfeli» by name and fills in the form like a scan', async (
   await expect(page.getByRole('region', { name: 'Bereits verwendet' })).toHaveCount(0);
 });
 
-test('shows three hits first, the rest behind «Weitere Treffer»', async ({ page }) => {
+test('shows three hits first, the rest behind «Weitere Treffer»', async ({ context, page }) => {
+  await context.route(SHIPPED, (route) => route.fulfill({ json: { products: [] } }));
   await page.route(SEARCH, (route) =>
     route.fulfill({
       json: {
@@ -91,7 +118,11 @@ test('shows three hits first, the rest behind «Weitere Treffer»', async ({ pag
   await expect(page.getByRole('button', { name: /^Weitere Treffer/ })).toHaveCount(0);
 });
 
-test('says so when the search is unavailable and keeps manual entry open', async ({ page }) => {
+test('says so when the search is unavailable and keeps manual entry open', async ({
+  context,
+  page,
+}) => {
+  await context.route(SHIPPED, (route) => route.fulfill({ status: 503, body: 'Offline' }));
   const searches: string[] = [];
   await page.route(SEARCH, (route) => {
     searches.push(route.request().url());
