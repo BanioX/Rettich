@@ -3,11 +3,20 @@ import type { To } from 'react-router';
 /** How a navigation moves, iOS style (ADR-0088): deeper pages push in, tabs cross-fade. */
 export type TransitionKind = 'forward' | 'back' | 'tab' | 'none';
 
-/** A swipe from the edge already moved the page out; the next step back only fades in (ADR-0091). */
+/** Rettich's own swipe from the edge moved the page out; the page behind slides in after it. */
 let swipedBack = false;
+/** The step back that followed Rettich's own swipe has arrived; the new page may slide in. */
+let arrivedBySwipe = false;
 
 export function markSwipeBack(): void {
   swipedBack = true;
+}
+
+/** True once after the step back of Rettich's own edge swipe: the new page slides in. */
+export function takeSwipeArrival(): boolean {
+  const arrived = arrivedBySwipe;
+  arrivedBySwipe = false;
+  return arrived;
 }
 
 /** The roots of the tab bar (AppShell); `/` is Start. */
@@ -66,46 +75,69 @@ export function canAnimate(win: Window = window): boolean {
   );
 }
 
+/** Where React Router keeps the movements it replays on a step back (`remix-router-transitions`). */
+const REPLAYS_KEY = 'remix-router-transitions';
+
 /**
- * Creates the router with view transitions for every navigation: links, buttons and the history.
- * The kind lands on `<html data-transition>`, where the CSS in index.css picks the animation. The
- * history listener comes first, so the kind is set before the router handles a back or forward.
+ * Creates the router with a view transition for every navigation Rettich starts itself: links and
+ * buttons. A step in the history (the back swipe of iOS, the back button of the browser, Rettich's
+ * own edge swipe) changes the page at once, without any view transition (ADR-0107).
+ *
+ * Why Rettich starts the transition itself instead of the router's `viewTransition` option: the
+ * router remembers every way it animated and replays the movement when the history steps back
+ * along it. On the iPhone the system has already moved the page with the finger; the replay needs
+ * several rounds of React before the new page stands, and in that gap iOS shows the old page once
+ * more. Here the router never hears of a transition, so it renders a step back right away; its
+ * own navigations render inside the transition with `flushSync`.
+ *
+ * The kind lands on `<html data-transition>`, where the CSS in index.css picks the animation.
  */
 export function withPageTransitions<R extends NavigatingRouter>(
   createRouter: () => R,
   win: Window = window,
 ): R {
   const html = win.document.documentElement;
-  const indexOf = (state: unknown): number | null =>
-    typeof state === 'object' && state !== null && 'idx' in state && typeof state.idx === 'number'
-      ? state.idx
-      : null;
-  let index = indexOf(win.history.state) ?? 0;
-  win.addEventListener('popstate', (event) => {
-    const next = indexOf(event.state) ?? index;
-    html.dataset.transition = swipedBack ? 'swipe' : next < index ? 'back' : 'forward';
+  // Movements an older version of Rettich asked the router for would still be replayed.
+  try {
+    win.sessionStorage.removeItem(REPLAYS_KEY);
+  } catch {
+    // Storage blocked: nothing was stored either.
+  }
+  win.addEventListener('popstate', () => {
+    // A step in the history never animates; only Rettich's own swipe lets the next page slide in.
+    delete html.dataset.transition;
+    arrivedBySwipe = swipedBack;
     swipedBack = false;
   });
 
   const router = createRouter();
-  router.subscribe(() => {
-    index = indexOf(win.history.state) ?? index;
-  });
   const navigate = router.navigate.bind(router) as (
     to: To | number | null,
     options?: Record<string, unknown>,
-  ) => unknown;
+  ) => Promise<void>;
   const wrapped = (to: To | number | null, options?: Record<string, unknown>) => {
+    const { viewTransition, ...rest } = options ?? {};
+    const plain = options === undefined ? undefined : rest;
+    if (to === null || typeof to === 'number') {
+      // A step in the history: the router renders it at once (see above).
+      return navigate(to, plain);
+    }
     const from = win.location.pathname;
-    const kind =
-      to === null
-        ? 'none'
-        : transitionKind(from, typeof to === 'number' ? to : targetPath(to, from));
-    if (kind === 'none' || !canAnimate(win)) {
-      return navigate(to, options);
+    const kind = transitionKind(from, targetPath(to, from));
+    if (kind === 'none' || viewTransition === false || !canAnimate(win)) {
+      return navigate(to, plain);
     }
     html.dataset.transition = kind;
-    return navigate(to, { ...options, viewTransition: options?.viewTransition ?? true });
+    let done: Promise<void> = Promise.resolve();
+    const transition = win.document.startViewTransition(() => {
+      // Rendered inside the transition, so the browser takes the new picture after it.
+      done = navigate(to, { ...rest, flushSync: true });
+      return done;
+    });
+    return transition.updateCallbackDone.then(
+      () => done,
+      () => done,
+    );
   };
   (router as { navigate: unknown }).navigate = wrapped;
   return router;
