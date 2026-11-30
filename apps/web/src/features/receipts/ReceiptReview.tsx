@@ -25,8 +25,20 @@ import { MatchPanel, MatchRow, useReceiptMatching, type ReceiptMatching } from '
 
 const t = messages.receiptUpload;
 
-/** The order of the shop tabs: the big Swiss shops first, «Laden» for any other. */
-const SHOPS: readonly Retailer[] = ['coop', 'migros', 'denner', 'aldi', 'lidl', 'other'];
+/** The order of the shop tabs: the Swiss food shops by reach, «Laden» for any other. */
+const SHOPS: readonly Retailer[] = [
+  'coop',
+  'migros',
+  'denner',
+  'aldi',
+  'lidl',
+  'volg',
+  'spar',
+  'landi',
+  'manor',
+  'alnatura',
+  'other',
+];
 
 /** What one line gets besides the default: a place and, when the person picked one, a date. */
 export interface LineOverride {

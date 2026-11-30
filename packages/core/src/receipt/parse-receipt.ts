@@ -40,7 +40,38 @@ export interface ParsedReceipt {
   sumCheck: 'ok' | 'mismatch' | 'no-total';
 }
 
-const RETAILERS: readonly string[] = ['migros', 'coop', 'aldi', 'lidl', 'denner'];
+/**
+ * Order matters: Alnatura and Denner receipts may mention a Migros cooperative in the footer,
+ * so specific chains come before `migros`; Migrolino and VOI map to Migros, Eurospar to Spar.
+ */
+const RETAILER_RULES: readonly (readonly [Retailer, RegExp])[] = [
+  ['alnatura', /\balnatura\b/],
+  ['denner', /\bdenner\b/],
+  ['migros', /\b(migros|migrolino|voi)\b/],
+  ['coop', /\bcoop\b/],
+  ['aldi', /\baldi\b/],
+  ['lidl', /\blidl\b/],
+  ['volg', /\b(volg|prima)\b/],
+  ['spar', /\b(spar|eurospar)\b/],
+  ['landi', /\blandi\b/],
+  ['manor', /\bmanor\b/],
+];
+const RETAILER_WORDS: ReadonlySet<string> = new Set([
+  'migros',
+  'migrolino',
+  'voi',
+  'coop',
+  'aldi',
+  'lidl',
+  'denner',
+  'volg',
+  'prima',
+  'spar',
+  'eurospar',
+  'landi',
+  'manor',
+  'alnatura',
+]);
 
 const KEYWORDS = {
   total: /^(total|summe|gesamttotal|gesamtbetrag|endbetrag|zu bezahlen|dein lidl preis)\b/,
@@ -298,9 +329,9 @@ function detectRetailer(rows: readonly string[]): Retailer {
   const head = rows.slice(0, 8).map(plain).join(' ');
   const all = rows.map(plain).join(' ');
   for (const text of [head, all]) {
-    const found = RETAILERS.find((retailer) => new RegExp(`\\b${retailer}\\b`).test(text));
+    const found = RETAILER_RULES.find(([, pattern]) => pattern.test(text));
     if (found !== undefined) {
-      return found as Retailer;
+      return found[0];
     }
   }
   return 'other';
@@ -330,7 +361,7 @@ function detectStore(rows: readonly string[], retailer: Retailer): string | unde
         /\p{L}{4}/u.test(row) &&
         !/[:+@]|\d{2}\.\d{2}\.\d{2}/.test(row) &&
         !STORE_SKIP.test(row) &&
-        !RETAILERS.includes(plain(row)),
+        !RETAILER_WORDS.has(plain(row)),
     )
     ?.slice(0, 80);
 }

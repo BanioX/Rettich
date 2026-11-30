@@ -113,10 +113,26 @@ describe('parseReceiptText', () => {
     expect(misread.computedTotalRappen - (misread.totalRappen ?? 0)).toBe(300);
   });
 
-  it('copes with Aldi, Lidl and Denner, unknown shops and receipts without a total', () => {
+  it('copes with all ten Swiss food retailers, sub-formats, unknown shops and missing totals', () => {
     expect(parseReceiptText('ALDI SUISSE\nMilch 1.15\nSumme 1.15').retailer).toBe('aldi');
     expect(parseReceiptText('Lidl Schweiz\nBrot 2.49\nZu bezahlen 2.49').sumCheck).toBe('ok');
     expect(parseReceiptText('DENNER\nKaffee 4.95').sumCheck).toBe('no-total');
+    expect(parseReceiptText('Volg\nDorfstrasse 4\nMilch 1.75\nTotal 1.75').retailer).toBe('volg');
+    expect(parseReceiptText('EUROSPAR Musterstadt\nBrot 3.20\nTotal 3.20').retailer).toBe('spar');
+    expect(parseReceiptText('LANDI Musterthal\nApfelsaft 2.95\nTotal 2.95').retailer).toBe('landi');
+    expect(parseReceiptText('Manor Food\nKäse 5.90\nTotal 5.90').retailer).toBe('manor');
+    expect(
+      parseReceiptText(
+        'Alnatura Bio Super Markt\nHafermilch 2.40\nTotal 2.40\nGenossenschaft Migros Zürich',
+      ).retailer,
+    ).toBe('alnatura');
+    expect(parseReceiptText('migrolino Bahnhof\nSandwich 6.50\nTotal 6.50').retailer).toBe(
+      'migros',
+    );
+    expect(parseReceiptText('VOI Migros Partner\nJoghurt 1.20\nTotal 1.20').retailer).toBe(
+      'migros',
+    );
+    expect(parseReceiptText('Coop Pronto\nGipfeli 1.60\nTotal 1.60').retailer).toBe('coop');
     const unknown = parseReceiptText('Hofladen\nEier 6 Stück 5.40\nTotal 5.40');
     expect(unknown.retailer).toBe('other');
     expect(unknown.purchasedOn).toBeUndefined();

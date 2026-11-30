@@ -71,6 +71,56 @@ const SHOPS: Record<Exclude<Retailer, 'other'>, ReactNode> = {
       </text>
     </>
   ),
+  volg: (
+    <>
+      <rect width="28" height="28" rx="7" fill="#ffd200" />
+      <text x="14" y="14.5" fontSize="16" fill="#c8102e" {...FONT}>
+        V
+      </text>
+    </>
+  ),
+  spar: (
+    <>
+      <rect width="28" height="28" rx="7" fill="#007a3d" />
+      <text x="14" y="14.5" fontSize="16" fill="#ffffff" {...FONT}>
+        S
+      </text>
+    </>
+  ),
+  landi: (
+    <>
+      <rect width="28" height="28" rx="7" fill="#00853e" />
+      <rect
+        x="2.5"
+        y="2.5"
+        width="23"
+        height="23"
+        rx="5"
+        fill="none"
+        stroke="#ffdd00"
+        strokeWidth="1.6"
+      />
+      <text x="14" y="14.5" fontSize="15" fill="#ffffff" {...FONT}>
+        L
+      </text>
+    </>
+  ),
+  manor: (
+    <>
+      <rect x="0.5" y="0.5" width="27" height="27" rx="6.5" fill="#ffffff" stroke="#e4e4e7" />
+      <text x="14" y="14.5" fontSize="16" fill="#18181b" {...FONT}>
+        M
+      </text>
+    </>
+  ),
+  alnatura: (
+    <>
+      <rect x="0.5" y="0.5" width="27" height="27" rx="6.5" fill="#faf6ee" stroke="#dce3cf" />
+      <text x="14" y="14.5" fontSize="16" fill="#4d7023" {...FONT}>
+        A
+      </text>
+    </>
+  ),
 };
 
 /** Decorative: the shop's name always stands next to it. */
