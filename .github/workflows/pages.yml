@@ -1,0 +1,69 @@
+name: Live
+
+# After every green CI run on main, the live build (no demo data, no style guide) goes to GitHub
+# Pages. The address is set in the repository settings, never in a file (ADR-0049, ADR-0100).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and publish
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Enable corepack (pnpm version from package.json)
+        run: corepack enable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the live app
+        run: pnpm build
+
+      # GitHub Pages: no dev tools, an app shell for every path, no Jekyll, no indexing.
+      - name: Prepare for Pages
+        working-directory: apps/web/dist
+        run: |
+          if ls assets | grep -E '^(DemoSeedPage|StyleguidePage)-'; then
+            echo "Dev tools found in the live build" >&2
+            exit 1
+          fi
+          rm -f _headers
+          cp index.html 404.html
+          touch .nojekyll
+          printf 'User-agent: *\nDisallow: /\n' > robots.txt
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/web/dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
