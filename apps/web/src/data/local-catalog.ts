@@ -7,15 +7,20 @@ import {
 } from '@fridgeai/core';
 
 /**
- * The catalog files shipped with the app (ADR-0045), never a CDN: Open Food Facts with barcodes
- * (`off-ch.json`) and facts from Swiss shop websites (`retail-ch.json`, TD-16).
+ * The catalog files shipped with the app (ADR-0045, ADR-0104), never a CDN: Open Food Facts in
+ * six shards (`off-ch-1..6.json`, 144k Swiss products) and shop websites (`retail-ch.json`).
  */
-export const CATALOG_URLS = [
-  `${import.meta.env.BASE_URL}catalog/off-ch.json`,
-  `${import.meta.env.BASE_URL}catalog/retail-ch.json`,
-] as const;
+export const OFF_SHARD_COUNT = 6;
 
-export const CATALOG_URL = CATALOG_URLS[0];
+export const CATALOG_URLS = [
+  ...Array.from(
+    { length: OFF_SHARD_COUNT },
+    (_, index) => `${import.meta.env.BASE_URL}catalog/off-ch-${String(index + 1)}.json`,
+  ),
+  `${import.meta.env.BASE_URL}catalog/retail-ch.json`,
+];
+
+export const CATALOG_URL = CATALOG_URLS[0] ?? '/catalog/off-ch-1.json';
 
 type Load = (url: string) => Promise<Response>;
 

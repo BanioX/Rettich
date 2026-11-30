@@ -104,15 +104,21 @@ export const syncFields = {
 
 /** Validates a GTIN-8/12/13/14 (EAN/UPC) including its check digit. */
 export function isValidGtin(value: string): boolean {
-  if (!/^(?:\d{8}|\d{12,14})$/.test(value)) {
+  const len = value.length;
+  if (len !== 8 && len !== 12 && len !== 13 && len !== 14) {
     return false;
   }
-  const digits = Array.from(value, Number);
-  const check = digits.pop();
-  const sum = digits
-    .reverse()
-    .reduce((total, digit, index) => total + digit * (index % 2 === 0 ? 3 : 1), 0);
-  return (10 - (sum % 10)) % 10 === check;
+  for (let i = 0; i < len; i += 1) {
+    const code = value.charCodeAt(i);
+    if (code < 48 || code > 57) {
+      return false;
+    }
+  }
+  let sum = 0;
+  for (let i = len - 2, pos = 0; i >= 0; i -= 1, pos += 1) {
+    sum += (value.charCodeAt(i) - 48) * (pos % 2 === 0 ? 3 : 1);
+  }
+  return (10 - (sum % 10)) % 10 === value.charCodeAt(len - 1) - 48;
 }
 
 export const GtinSchema = z.string().refine(isValidGtin, 'Invalid GTIN/EAN').brand<'Gtin'>();
