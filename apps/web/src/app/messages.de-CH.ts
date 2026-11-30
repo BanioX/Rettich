@@ -105,6 +105,13 @@ export const messages = {
     reserve: 'Notvorrat',
   },
   today: {
+    /** «Einfach» (ADR-0099): the bare minimum on Start. */
+    simple: {
+      empty:
+        'Heute läuft nichts ab. Erfasse deinen nächsten Einkauf, dann sagt Rettich dir, was zuerst dran ist.',
+      shop: 'Einkauf erfassen',
+      shopHint: 'Quittung oder Barcode fotografieren',
+    },
     /** The four tiles on Start, one per storage location (Alban, 12.11.2026). */
     locationTiles: {
       title: 'Lagerorte',
@@ -1002,7 +1009,7 @@ export const messages = {
       },
       {
         title: 'Funktionen',
-        text: 'Rettich zeigt zuerst das Wichtigste. In den Einstellungen (Zahnrad oben rechts) schaltest du unter «Funktionen» mit «Erweitert» weitere Gruppen dazu, jede einzeln. Ausblenden löscht nichts.',
+        text: 'Rettich startet «Einfach»: nur der Einkauf und was du heute retten solltest. In den Einstellungen (Zahnrad oben rechts) wählst du unter «Funktionen» «Normal» oder «Erweitert», dort jede Gruppe einzeln. Ausblenden löscht nichts.',
       },
     ],
     guideTitle: 'Haltbarkeit A–Z',
@@ -1169,7 +1176,12 @@ export const messages = {
     vacationLabel: 'Ferien-Check',
     vacationDetail: 'Was bis zu deiner Rückkehr abläuft',
     /** «Funktionen» (ADR-0095): which set this device shows. */
-    extrasDetail: { basis: 'Basis', extended: 'Erweitert', custom: 'Eigene Auswahl' },
+    extrasDetail: {
+      simple: 'Einfach',
+      basis: 'Normal',
+      extended: 'Erweitert',
+      custom: 'Eigene Auswahl',
+    },
   },
   /** «Einstellungen» behind the gear at the top right of every tab (ADR-0098). */
   settings: {
@@ -1177,16 +1189,27 @@ export const messages = {
     household: 'Haushalt',
     device: 'Auf diesem Gerät',
   },
-  /** «Funktionen» (ADR-0095): «Basis» first, every extra group switchable. */
+  /** «Funktionen» (ADR-0095, ADR-0099): Einfach, Normal, Erweitert; every extra group switchable. */
   extras: {
     intro:
-      'Die Basis zeigt das Wichtigste: erfassen, sehen, was bald abläuft, und eintragen, was du verwertet oder entsorgt hast. Mit «Erweitert» kommt mehr dazu, jede Gruppe einzeln.',
-    basisTitle: 'Immer dabei',
-    basis:
-      'Erfassen, Heute retten, Vorrat, Bilanz, Nachkaufen, Journal, Haltbarkeit A–Z und Deine Daten.',
-    switchLabel: 'Erweitert',
-    switchHint:
-      'Schaltet acht Gruppen dazu, jede einzeln wählbar. Ausblenden löscht nichts: Deine Daten bleiben und sind in der Sicherung.',
+      'Wähle, wie viel Rettich zeigt. Du kannst jederzeit wechseln. Ausblenden löscht nichts: Deine Daten bleiben und sind in der Sicherung.',
+    levelTitle: 'Umfang',
+    levels: {
+      simple: {
+        title: 'Einfach',
+        detail:
+          'Nur das Nötigste: Start zeigt, was du heute retten solltest, und einen Knopf für den Einkauf.',
+      },
+      basis: {
+        title: 'Normal',
+        detail:
+          'Erfassen, Heute retten, Vorrat, Bilanz, Nachkaufen, Journal, Haltbarkeit A–Z und Deine Daten.',
+      },
+      extended: {
+        title: 'Erweitert',
+        detail: 'Normal und dazu acht Gruppen, jede einzeln wählbar.',
+      },
+    },
     groupsTitle: 'Was dazukommt',
     groups: {
       household: { title: 'Haushalt', detail: 'Personen und «Gehört»: wem etwas gehört' },

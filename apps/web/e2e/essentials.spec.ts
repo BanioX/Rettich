@@ -3,7 +3,21 @@ import { AxeBuilder, expect, test } from './test';
 test.describe('a new person', () => {
   test.use({ newPerson: true });
 
-  test('starts with the essentials and switches the extras on, group by group', async ({
+  test('starts with «Einfach»: three things to eat and one button (ADR-0099)', async ({ page }) => {
+    await page.goto('/');
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 2, name: 'Heute retten' })).toBeVisible();
+    await expect(main.getByRole('link', { name: /^Einkauf erfassen/ })).toHaveAttribute(
+      'href',
+      '/add/photo',
+    );
+    await expect(main.getByText('Willkommen bei Rettich')).toHaveCount(0);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    // The five tabs stay.
+    await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(5);
+  });
+
+  test('switches from «Einfach» to «Normal» and to «Erweitert», group by group', async ({
     page,
   }) => {
     await page.goto('/more');
@@ -18,15 +32,16 @@ test.describe('a new person', () => {
     await expect(more.getByRole('link', { name: /^Deine Daten/ })).toBeVisible();
     await expect(more.getByRole('link', { name: /^Personen/ })).toHaveCount(0);
 
-    await more.getByRole('link', { name: /^Funktionen.*Basis/ }).click();
+    await more.getByRole('link', { name: /^Funktionen.*Einfach/ }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Funktionen' })).toBeVisible();
-    await expect(page.getByRole('region', { name: 'Immer dabei' })).toContainText('Heute retten');
-    const extended = page.getByRole('switch', { name: 'Erweitert' });
-    await expect(extended).toHaveAttribute('aria-checked', 'false');
+    await expect(page.getByRole('radio', { name: /^Einfach/ })).toBeChecked();
     await expect(page.getByRole('switch', { name: 'Auswertung' })).toHaveCount(0);
 
-    await extended.click();
-    await expect(extended).toHaveAttribute('aria-checked', 'true');
+    await page.getByRole('radio', { name: /^Normal/ }).check();
+    await expect(page.getByRole('switch', { name: 'Auswertung' })).toHaveCount(0);
+    const extended = page.getByRole('radio', { name: /^Erweitert/ });
+    await extended.check();
+    await expect(extended).toBeChecked();
     const insights = page.getByRole('switch', { name: 'Auswertung' });
     await expect(insights).toHaveAttribute('aria-checked', 'true');
     await insights.click();

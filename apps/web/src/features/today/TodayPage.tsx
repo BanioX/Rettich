@@ -11,7 +11,7 @@ import {
   sumRappen,
 } from '@fridgeai/core';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ClipboardCheck, HardDriveDownload, Snowflake } from 'lucide-react';
+import { Camera, ClipboardCheck, HardDriveDownload, Snowflake } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
@@ -41,6 +41,9 @@ import { StartIntro } from './StartIntro';
 import { URGENT_LIMIT, urgentItems } from './urgent-items';
 import { useDragToLocation } from '../inventory/use-drag-to-location';
 import { RitualTargets } from './RitualTargets';
+
+/** «Einfach» shows at most three things to eat today (ADR-0099). */
+const SIMPLE_LIMIT = 3;
 
 const MORE_LINK =
   'inline-flex min-h-11 items-center font-semibold text-basil-800 underline-offset-4 hover:underline';
@@ -103,6 +106,9 @@ export function TodayPage() {
     );
   const total = sumRappen(fridgeValues.map((value) => value.valueRappen));
   const estimated = fridgeValues.some((value) => value.estimated);
+  const simple = extras.simple;
+  /** «Einfach» (ADR-0099): three things to eat today and one button, nothing else. */
+  const limit = simple ? SIMPLE_LIMIT : URGENT_LIMIT;
   const routines = isShown(extras, 'routines');
   const insights = isShown(extras, 'insights');
   const showCheck = routines && fridgeValues.length > 0 && checkDue(lastCheck, today);
@@ -144,9 +150,22 @@ export function TodayPage() {
         <SettingsButton />
       </div>
 
-      {all.length === 0 ? <StartIntro /> : null}
+      {all.length === 0 && !simple ? <StartIntro /> : null}
 
-      {all.length > 0 ? (
+      {simple ? (
+        <Link
+          to="/add/photo"
+          className="flex min-h-16 items-center gap-4 rounded-2xl bg-basil-700 px-5 py-3 text-white transition-colors hover:bg-basil-800"
+        >
+          <Camera size={28} aria-hidden="true" />
+          <span>
+            <span className="block text-lg font-semibold">{t.simple.shop}</span>
+            <span className="block text-sm text-white/85">{t.simple.shopHint}</span>
+          </span>
+        </Link>
+      ) : null}
+
+      {all.length > 0 && !simple ? (
         <Card
           variant="premium"
           padding="compact"
@@ -162,18 +181,18 @@ export function TodayPage() {
         </Card>
       ) : null}
 
-      {all.length === 0 ? null : (
+      {all.length === 0 && !simple ? null : (
         <section aria-labelledby="expiring-title" className="space-y-3">
           <h2 id="expiring-title" className="font-display text-xl font-semibold">
             {t.expiringTitle}
           </h2>
           {urgent.length === 0 ? (
-            <p className="text-ink-muted">{t.expiringEmpty}</p>
+            <p className="text-ink-muted">{simple ? t.simple.empty : t.expiringEmpty}</p>
           ) : (
             <>
               {swipe.tip}
               <GroupedList>
-                {urgent.slice(0, URGENT_LIMIT).map((item) => (
+                {urgent.slice(0, limit).map((item) => (
                   <GroupedListItem key={item.id}>
                     <div
                       {...drag.rowProps(item.id)}
@@ -221,7 +240,7 @@ export function TodayPage() {
               </GroupedList>
             </>
           )}
-          {urgent.length > URGENT_LIMIT ? (
+          {urgent.length > limit ? (
             <Link to="/inventory" className={MORE_LINK}>
               {t.showAll(urgent.length)}
             </Link>
@@ -229,17 +248,22 @@ export function TodayPage() {
         </section>
       )}
 
-      {todo.length > 0 ? <MenuList entries={todo} /> : null}
+      {/* «Einfach» stops here (ADR-0099); the settings gear leads to «Normal» and more. */}
+      {simple ? null : (
+        <>
+          {todo.length > 0 ? <MenuList entries={todo} /> : null}
 
-      {all.length > 0 ? <LocationTiles counts={locationCounts(all, urgent)} /> : null}
+          {all.length > 0 ? <LocationTiles counts={locationCounts(all, urgent)} /> : null}
 
-      {/* Extras only when switched on (ADR-0095): the monthly balance is an essential. */}
-      {routines ? <WeekReview /> : null}
-      <ImpactCard from={startOfMonth(today)} to={today} />
-      {insights ? <ImpactSince /> : null}
-      {insights ? <ClimateCard /> : null}
-      <FeedbackQuestion />
-      {insights ? <RecentAchievements /> : null}
+          {/* Extras only when switched on (ADR-0095): the monthly balance is an essential. */}
+          {routines ? <WeekReview /> : null}
+          <ImpactCard from={startOfMonth(today)} to={today} />
+          {insights ? <ImpactSince /> : null}
+          {insights ? <ClimateCard /> : null}
+          <FeedbackQuestion />
+          {insights ? <RecentAchievements /> : null}
+        </>
+      )}
       {drag.dragging ? <RitualTargets over={drag.over} /> : null}
       {drag.parcel}
       {swipe.toast}

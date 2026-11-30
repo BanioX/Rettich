@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 /**
- * Rettich starts with «Basis», the essentials; everything else is an extra a person switches on
+ * Rettich starts with «Einfach», the bare minimum (ADR-0099); «Normal» shows the essentials, and everything else is an extra a person switches on
  * under «Einstellungen › Funktionen», as a whole («Erweitert») or group by group (ADR-0095). Hiding an extra hides
  * its entry points only: its data stays, in the database and in the backup.
  */
@@ -19,7 +19,9 @@ export const EXTRA_GROUPS = [
 export type ExtraGroup = (typeof EXTRA_GROUPS)[number];
 
 export interface ExtrasState {
-  /** «Erweitert»: off shows «Basis» only, whatever the groups say. */
+  /** «Einfach» (ADR-0099): Start shows only «Heute essen» and «Einkauf»; no extra is shown. */
+  simple: boolean;
+  /** «Erweitert»: off shows «Normal» only, whatever the groups say. */
   on: boolean;
   groups: Record<ExtraGroup, boolean>;
 }
@@ -31,10 +33,13 @@ const allGroups = (value: boolean) =>
   Object.fromEntries(EXTRA_GROUPS.map((group) => [group, value])) as Record<ExtraGroup, boolean>;
 
 /** Everything shown: how Rettich looked before ADR-0095, and how it stays for people with data. */
-export const ALL_EXTRAS: ExtrasState = { on: true, groups: allGroups(true) };
+export const ALL_EXTRAS: ExtrasState = { simple: false, on: true, groups: allGroups(true) };
 
-/** A new person: «Basis». Switching «Erweitert» on then shows every group. */
-export const ESSENTIALS: ExtrasState = { on: false, groups: allGroups(true) };
+/** «Normal», the essentials (named «Basis» until ADR-0099). «Erweitert» then shows every group. */
+export const ESSENTIALS: ExtrasState = { simple: false, on: false, groups: allGroups(true) };
+
+/** A new person: «Einfach», the bare minimum (ADR-0099). */
+export const SIMPLE: ExtrasState = { ...ESSENTIALS, simple: true };
 
 function storage(): Storage | undefined {
   try {
@@ -54,9 +59,10 @@ export function parseExtras(raw: string | null): ExtrasState {
     if (typeof value !== 'object' || value === null) {
       return ALL_EXTRAS;
     }
-    const { on, groups } = value as { on?: unknown; groups?: unknown };
+    const { simple, on, groups } = value as { simple?: unknown; on?: unknown; groups?: unknown };
     const stored = typeof groups === 'object' && groups !== null ? groups : {};
     return {
+      simple: simple === true,
       on: on !== false,
       groups: Object.fromEntries(
         EXTRA_GROUPS.map((group) => [group, (stored as Record<string, unknown>)[group] !== false]),
@@ -99,11 +105,11 @@ export function writeExtras(state: ExtrasState): void {
   window.dispatchEvent(new Event(CHANGE));
 }
 
-/** A household was just created on this device: start with the essentials, once. */
+/** A household was just created on this device: start with «Einfach», once (ADR-0099). */
 export function startWithEssentials(): void {
   try {
     if (storage()?.getItem(KEY) === null) {
-      writeExtras(ESSENTIALS);
+      writeExtras(SIMPLE);
     }
   } catch {
     // Without storage Rettich shows everything, as before.
@@ -111,16 +117,19 @@ export function startWithEssentials(): void {
 }
 
 export function isShown(state: ExtrasState, group: ExtraGroup): boolean {
-  return state.on && state.groups[group];
+  return !state.simple && state.on && state.groups[group];
 }
 
 /**
- * The name of what this device shows: «Basis» (nothing extra), «Erweitert» (every group) or an
+ * The name of what this device shows: «Einfach» (ADR-0099), «Normal» (nothing extra), «Erweitert» (every group) or an
  * own choice in between.
  */
-export type ExtrasLevel = 'basis' | 'extended' | 'custom';
+export type ExtrasLevel = 'simple' | 'basis' | 'extended' | 'custom';
 
 export function extrasLevel(state: ExtrasState): ExtrasLevel {
+  if (state.simple) {
+    return 'simple';
+  }
   const shown = EXTRA_GROUPS.filter((group) => isShown(state, group)).length;
   if (shown === 0) {
     return 'basis';
@@ -140,6 +149,11 @@ function subscribe(listener: () => void): () => void {
 /** The choice, live: every surface follows a switch at once, also in other tabs. */
 export function useExtras(): ExtrasState {
   return useSyncExternalStore(subscribe, readExtras, readExtras);
+}
+
+/** «Einfach»: the bare minimum on Start (ADR-0099). */
+export function useSimple(): boolean {
+  return useExtras().simple;
 }
 
 /** Whether one group's entry points are shown. */
