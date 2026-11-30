@@ -48,5 +48,6 @@ test('a swipe from the left edge goes back one page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Mehr' })).toBeVisible();
   // Rettich's own swipe, not the browser's: a horizontal swipe elsewhere can trigger Chromium's
   // own history gesture, so the middle of the screen and the tab roots are unit-tested instead.
-  expect(await page.evaluate(() => document.documentElement.dataset.transition)).toBe('swipe');
+  // The step back itself has no view transition (ADR-0107); the page behind slides in by itself.
+  expect(await page.evaluate(() => document.documentElement.dataset.transition)).toBeUndefined();
 });

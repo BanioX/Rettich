@@ -22,9 +22,11 @@ test('pages push in, go back and cross-fade between tabs like on the iPhone', as
   await full.check({ force: true });
   await expect(full).toBeChecked();
 
+  // A step in the history changes the page at once, without replaying the way there: on the
+  // iPhone the system's back swipe has moved the page already (ADR-0107).
   await page.goBack();
   await expect(page.getByRole('heading', { level: 1, name: 'Mehr' })).toBeVisible();
-  expect(await settled(page)).toBe('back');
+  expect(await settled(page)).toBeUndefined();
 
   await page.getByRole('navigation', { name: /./ }).getByRole('link', { name: 'Vorrat' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
@@ -43,4 +45,29 @@ test('«Bewegung reduzieren» keeps every page change still', async ({ browser }
   await expect(page.getByRole('heading', { level: 1, name: 'Journal' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.dataset.transition)).toBeUndefined();
   await context.close();
+});
+
+test('a step back starts no view transition, also not a replayed one (ADR-0107)', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const counter = window as unknown as { transitions: number };
+    counter.transitions = 0;
+    const original = document.startViewTransition.bind(document);
+    document.startViewTransition = ((update?: ViewTransitionUpdateCallback) => {
+      counter.transitions += 1;
+      return original(update);
+    }) as typeof document.startViewTransition;
+  });
+  const transitions = () => (window as unknown as { transitions: number }).transitions;
+  await page.goto('/');
+  await page.getByRole('navigation', { name: /./ }).getByRole('link', { name: 'Vorrat' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
+  expect(await page.evaluate(transitions)).toBe(1);
+
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: 'Start' })).toBeVisible();
+  // Long enough for a replayed transition to start: the router started one within a frame.
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(transitions)).toBe(1);
 });
