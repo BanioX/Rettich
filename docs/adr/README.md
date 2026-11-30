@@ -113,3 +113,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0103](0103-ten-swiss-retailers.md) | Zehn Schweizer Lebensmittelhändler statt fünf | angenommen | 2026-11-30 |
 | [0104](0104-local-catalog-everywhere.md) | Mitgelieferter Schweizer Katalog auf allen Wegen und mit vollen Fakten | angenommen | 2026-11-30 |
 | [0105](0105-off-product-card.md) | Produktkarte im Stil von Open Food Facts auf dem Handy | angenommen | 2026-11-30 |
+| [0106](0106-calm-three-modes.md) | Ruhige Abstufung der drei Stufen «Einfach», «Normal» und «Erweitert» | angenommen | 2026-11-30 |

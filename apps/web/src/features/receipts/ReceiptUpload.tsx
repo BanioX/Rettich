@@ -2,12 +2,14 @@ import {
   IsoDateTimeSchema,
   parseReceiptText,
   preferGermanReceiptName,
+  type Id,
   type ParsedReceipt,
 } from '@fridgeai/core';
 import { Camera, FileText, ListChecks } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAppData } from '../../app/AppData';
+import { useSimple } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -62,6 +64,7 @@ function purchasedAt(receipt: ParsedReceipt) {
 export function ReceiptUpload() {
   const { householdId, ids, inventory, today } = useAppData();
   const navigate = useNavigate();
+  const simple = useSimple();
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [sections, setSections] = useState<readonly Section[]>([]);
@@ -134,6 +137,108 @@ export function ReceiptUpload() {
     }
   }
 
+  /**
+   * «Einfach» (ADR-0099, ADR-0106): when no receipt has a sum mismatch, import the food lines at
+   * once with sure local matches and land on Vorrat with an «Rückgängig» banner.
+   */
+  async function importDirectly(entries: readonly { review: Review }[]): Promise<boolean> {
+    const receiptIds: Id[] = [];
+    let itemCount = 0;
+    try {
+      for (const { review: current } of entries) {
+        if (current.chosen.size === 0) {
+          continue;
+        }
+        const { receipt } = current;
+        const matched = new Map<
+          number,
+          {
+            name: string;
+            gtin?: NonNullable<Parameters<(typeof inventory)['products.lookup']>[0]['gtin']>;
+          }
+        >();
+        for (const index of current.chosen) {
+          const line = receipt.lines[index];
+          if (line === undefined || line.name.trim() === '') {
+            continue;
+          }
+          const found = await inventory['receipts.matchLine']({
+            householdId,
+            name: line.name.slice(0, 120),
+            ...(receipt.retailer === 'other' ? {} : { retailer: receipt.retailer }),
+          }).catch(() => ({ match: undefined }));
+          if (found.match?.confidence === 'sure') {
+            if (found.match.gtin !== undefined) {
+              await inventory['products.lookup']({ householdId, gtin: found.match.gtin }).catch(
+                () => null,
+              );
+            }
+            matched.set(index, {
+              name: found.match.name,
+              ...(found.match.gtin === undefined ? {} : { gtin: found.match.gtin }),
+            });
+          }
+        }
+        const result = await inventory['receipts.import']({
+          commandId: current.commandId,
+          householdId,
+          retailer: receipt.retailer,
+          ...(receipt.storeName === undefined ? {} : { storeName: receipt.storeName }),
+          purchasedAt: purchasedAt(receipt),
+          totalRappen: receipt.totalRappen ?? receipt.computedTotalRappen,
+          source: current.source,
+          hash: current.hash,
+          lines: receipt.lines.map((line, index) => {
+            const hit = matched.get(index);
+            return {
+              name: (line.name.trim() === '' ? t.fallbackNames[line.kind] : line.name).slice(
+                0,
+                120,
+              ),
+              kind: line.kind,
+              quantity: line.quantity,
+              unit: line.unit,
+              ...(line.unitPriceRappen === undefined
+                ? {}
+                : { unitPriceRappen: line.unitPriceRappen }),
+              priceRappen: line.priceRappen,
+              discountRappen: line.discountRappen,
+              isFood: isFood(line),
+              ...(current.chosen.has(index)
+                ? {
+                    location: locationOf(current, index),
+                    ...(chosenExpiry(current, index) === undefined
+                      ? {}
+                      : { expiresOn: chosenExpiry(current, index) }),
+                  }
+                : {}),
+              ...(hit === undefined
+                ? {}
+                : {
+                    ...(hit.gtin === undefined ? {} : { gtin: hit.gtin }),
+                    productName: preferGermanReceiptName(line.name, hit.name),
+                  }),
+            };
+          }),
+        });
+        if (!result.duplicate) {
+          receiptIds.push(result.receiptId);
+          itemCount += result.itemIds.length;
+        }
+      }
+      if (receiptIds.length === 0) {
+        return false;
+      }
+      setBusy(false);
+      void navigate('/inventory', {
+        state: { closed: { kind: 'receipts', name: '', receiptIds, itemCount } },
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   /** Reads all files first, one after the other; then one page shows them all. */
   async function start(files: readonly File[], readBefore?: ReadonlyMap<File, string>) {
     if (files.length === 0) {
@@ -176,6 +281,16 @@ export function ReceiptUpload() {
     }
     const fresh = named.filter((entry) => !known.has(entry.review.hash));
     matchings.current.clear();
+    if (
+      simple &&
+      skipped.length === 0 &&
+      fresh.length > 0 &&
+      fresh.some((entry) => entry.review.chosen.size > 0) &&
+      fresh.every((entry) => entry.review.receipt.sumCheck !== 'mismatch') &&
+      (await importDirectly(fresh))
+    ) {
+      return;
+    }
     setSections(
       orderBySumCheck(fresh).map(({ fileName, review }, position) => ({
         key: `receipt-${String(position)}`,

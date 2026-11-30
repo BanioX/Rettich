@@ -1394,6 +1394,16 @@ export const CONTRACT_V1 = {
     }),
     output: z.object({ receiptId: IdSchema, itemIds: z.array(IdSchema), duplicate: z.boolean() }),
   }),
+  'receipts.undoImport': command({
+    name: 'receipts.undoImport',
+    summary: {
+      de: 'Einen übernommenen Kassenbon samt seinen Vorratsartikeln rückgängig machen.',
+      en: 'Undo an imported receipt together with the inventory items created from it.',
+    },
+    scopes: ['inventory:write'],
+    input: z.object({ ...commandBase, receiptId: IdSchema }),
+    output: z.object({ undone: z.boolean(), itemCount: z.int().min(0) }),
+  }),
   'receipts.matchLine': query({
     name: 'receipts.matchLine',
     summary: {

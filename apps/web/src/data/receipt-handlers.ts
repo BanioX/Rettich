@@ -116,5 +116,50 @@ export function createReceiptHandlers(ctx: HandlerContext, addItem: Handler<'inv
     return { known: [...new Set(stored.map((receipt) => receipt.hash))] };
   };
 
-  return { 'receipts.import': importReceipt, 'receipts.known': knownReceipts };
+  /** Undoes a receipt import (ADR-0106): soft-deletes receipt, lines and created items. */
+  const undoImport: Handler<'receipts.undoImport'> = async (raw) => {
+    const input = CONTRACT_V1['receipts.undoImport'].input.parse(raw);
+    const { householdId, receiptId } = input;
+    return runCommand('receipts.undoImport', input.commandId, async () => {
+      const receipt = await db.receipts.get(receiptId);
+      if (receipt?.householdId !== householdId || receipt.deletedAt !== undefined) {
+        return { undone: false, itemCount: 0 };
+      }
+      const now = clock.now();
+      await db.receipts.update(receiptId, { deletedAt: now, updatedAt: now });
+      const lines = await db.receiptLines.where('receiptId').equals(receiptId).toArray();
+      const lineIds = new Set(lines.map((line) => line.id));
+      for (const line of lines) {
+        if (line.deletedAt === undefined) {
+          await db.receiptLines.update(line.id, { deletedAt: now, updatedAt: now });
+        }
+      }
+      const items =
+        lineIds.size === 0
+          ? []
+          : await db.items
+              .where('householdId')
+              .equals(householdId)
+              .filter(
+                (item) =>
+                  item.deletedAt === undefined &&
+                  item.receiptLineId !== undefined &&
+                  lineIds.has(item.receiptLineId),
+              )
+              .toArray();
+      for (const item of items) {
+        await db.items.update(item.id, { deletedAt: now, updatedAt: now });
+      }
+      await db.events.add(
+        event(householdId, 'receipt.undone', { receiptId, itemCount: items.length }),
+      );
+      return { undone: true, itemCount: items.length };
+    });
+  };
+
+  return {
+    'receipts.import': importReceipt,
+    'receipts.undoImport': undoImport,
+    'receipts.known': knownReceipts,
+  };
 }

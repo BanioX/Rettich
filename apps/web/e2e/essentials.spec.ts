@@ -1,3 +1,4 @@
+import { textPdf } from './pdf';
 import { AxeBuilder, expect, test } from './test';
 
 test.describe('a new person', () => {
@@ -24,6 +25,7 @@ test.describe('a new person', () => {
     const more = page.getByRole('main');
     await expect(more.getByRole('link', { name: /^Journal/ })).toBeVisible();
     await expect(more.getByRole('link', { name: /^Nachkaufen/ })).toBeVisible();
+    await expect(more.getByRole('link', { name: 'Mehr Funktionen einschalten' })).toBeVisible();
     for (const hidden of [/^Klimabilanz/, /^Wo ist was\?/, /^Ferien-Check/]) {
       await expect(more.getByRole('link', { name: hidden })).toHaveCount(0);
     }
@@ -60,6 +62,52 @@ test.describe('a new person', () => {
     await more.getByRole('link', { name: 'Einstellungen' }).click();
     await expect(more.getByRole('link', { name: /^Personen/ })).toBeVisible();
     await expect(more.getByRole('link', { name: /^Funktionen.*Eigene Auswahl/ })).toBeVisible();
+  });
+
+  test('imports a clean receipt in one step with Undo in «Einfach», and reviews a sum mismatch', async ({
+    page,
+  }) => {
+    const cleanReceipt = textPdf([
+      'Musterstadt Zentrum',
+      '05.11.26 18:47 00123 00456789 001 0001234',
+      'Artikel Menge Preis Aktion Total Zusatz',
+      'Semmeli 80G 2.0 0.70 1.40 0 A',
+      'Coop Pouletbrust 2St. ca. 330g 0.307 10.40 8.30 8.30 0 A',
+      'Shampoo Classic 1.0 2.95 2.95 1 A',
+      'Total CHF 12.65',
+      'Mastercard 12.65',
+      'GR MWST% TOTAL MWST',
+      '1 8.10 2.95 0.22',
+      '0 2.60 9.70 0.25',
+    ]);
+    await page.goto('/add/receipt');
+    await page
+      .getByLabel('PDF oder Foto wählen')
+      .setInputFiles({ name: 'bon.pdf', mimeType: 'application/pdf', buffer: cleanReceipt });
+    await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
+    await expect(page.getByText('2 Artikel aus deiner Quittung übernommen.')).toBeVisible();
+    await expect(page.getByRole('link', { name: /Pouletbrust/ })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Rückgängig' }).click();
+    await expect(
+      page.getByText('Quittung rückgängig gemacht: 2 Artikel wieder entfernt.'),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: /Pouletbrust/ })).toHaveCount(0);
+
+    // Sum mismatch: shows the review page instead of importing blindly.
+    const mismatchReceipt = textPdf([
+      'Musterstadt Zentrum',
+      '05.11.26 18:47 00123 00456789 001 0001235',
+      'Artikel Menge Preis Aktion Total Zusatz',
+      'Semmeli 80G 2.0 0.70 1.40 0 A',
+      'Total CHF 19.90',
+      'Mastercard 19.90',
+    ]);
+    await page.goto('/add/receipt');
+    await page
+      .getByLabel('PDF oder Foto wählen')
+      .setInputFiles({ name: 'off.pdf', mimeType: 'application/pdf', buffer: mismatchReceipt });
+    await expect(page.getByRole('button', { name: '1 Artikel übernehmen' }).first()).toBeVisible();
   });
 });
 
@@ -99,12 +147,15 @@ test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Auswählen' })).toHaveCount(0);
     await expect(page.getByRole('radio', { name: /Nach Art/ })).toHaveCount(0);
+    // Empty Notvorrat tab is hidden in Einfach and Normal.
+    await expect(page.getByRole('tab', { name: /Notvorrat/ })).toHaveCount(0);
 
     await page
       .getByRole('link', { name: /Joghurt/ })
       .first()
       .click();
     await expect(page.getByRole('heading', { level: 1, name: 'Joghurt' })).toBeVisible();
+    await expect(page.getByText(/Haltbarkeit.*von 10/)).toHaveCount(0);
     for (const extra of [/Platz festhalten/, /^Verarbeiten$/, /Im Kalender erinnern/]) {
       await expect(
         page.getByRole('button', { name: extra }).or(page.getByRole('link', { name: extra })),
@@ -114,13 +165,16 @@ test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
 
     await page.goto('/add');
     await expect(page.getByRole('link', { name: /Reste erfassen/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Mehrere auf einmal/ })).toHaveCount(0);
 
     await page.goto('/settings/extras');
     await page.getByRole('radio', { name: /^Erweitert/ }).check();
     await page.goto('/add');
     await expect(page.getByRole('link', { name: /Reste erfassen/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Mehrere auf einmal/ })).toBeVisible();
     await page.goto('/inventory');
     await expect(page.getByRole('button', { name: 'Auswählen' })).toBeVisible();
+    await expect(page.getByRole('tab', { name: /Notvorrat/ })).toBeVisible();
     await page
       .getByRole('link', { name: /Joghurt/ })
       .first()
