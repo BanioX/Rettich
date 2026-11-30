@@ -33,9 +33,15 @@ export default defineConfig({
       workbox: {
         // Precache fonts, the barcode reader (wasm) and the PDF reader (mjs worker) too, so the app
         // works offline.
-        // Skip unused font subsets.
+        // Skip unused font subsets, the runtime-cached OCR engine and unused optional jsPDF chunks (TD-15).
         globPatterns: ['**/*.{js,mjs,css,html,svg,woff2,webmanifest,wasm}'],
-        globIgnores: ['**/*vietnamese*', '**/tesseract-core*'],
+        globIgnores: [
+          '**/*vietnamese*',
+          '**/tesseract-core*',
+          '**/html2canvas*',
+          '**/purify.es*',
+          '**/index.es*',
+        ],
         // /.well-known/security.txt is a real file (RFC 9116): never answer it with index.html.
         navigateFallbackDenylist: [/^\/\.well-known\//],
         // The photo reader (about 4 MB) is cached on first use, not at install (ADR-0028).

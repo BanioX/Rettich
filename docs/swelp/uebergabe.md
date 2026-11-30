@@ -1,6 +1,6 @@
 # Übergabe: wo die Arbeit steht
 
-Für die nächste Sitzung (Mensch oder KI). Claude führt diese Datei am Ende jeder längeren Sitzung nach. Sie ersetzt keine Register, sie zeigt nur den Faden. Stand: 15.11.2026. Version 0.23.0 ist die letzte veröffentlichte ([CHANGELOG](../../CHANGELOG.md)).
+Für die nächste Sitzung (Mensch oder KI). Claude führt diese Datei am Ende jeder längeren Sitzung nach. Sie ersetzt keine Register, sie zeigt nur den Faden. Stand: 30.11.2026. Version 0.24.0 ist die letzte veröffentlichte ([CHANGELOG](../../CHANGELOG.md)).
 
 ## Stand
 
@@ -15,7 +15,7 @@ Steht nicht in diesem Repo. Ideen, Reihenfolge und offene Fragen an Alban liegen
 
 ## Offen im Code
 
-Keine offenen Branches: Alles dieser Sitzung ist gemergt, zuletzt die Namen «Basis» und «Erweitert» (#346). Offene Aufträge zu den Flächen (K7, K12, K13) stehen in [`flaechen.md`](../flaechen.md).
+Keine offenen Branches: Alles dieser Sitzung ist gemergt, zuletzt 10 Händler (ADR-0103), der Schweizer Katalog offline (ADR-0104), die Produktkarte (ADR-0105), die drei ruhigen Stufen (ADR-0106) und Release 0.24.0 mit Bundle-Budget. Offene Aufträge zu den Flächen (K7, K12) stehen in [`flaechen.md`](../flaechen.md).
 
 ## Arbeitsweise, die sich bewährt hat
 

@@ -55,6 +55,9 @@ Prüfung aller Funktionen aus ADR-0048 bis ADR-0094 und der Funktionen ohne eige
 | Sicherung mit Passwort (0087) | – | – | – | – | – | – | ja (verpackt die Sicherung) | ja | – | – |
 | Link, Teilen an Rettich, Verknüpfungen (0094) | – (Verknüpfungen öffnen Seiten) | – | – | – | – | – | – (gespeichert erst nach einem Tipp, als normaler Eintrag) | ja | – | – |
 | Packung und Inhalt (0066) | – | ja («1 × 10 Stk.», Wisch = Packung) | ja («1 Packung à 10 Stk.», Ring = Stück) | – | – | – | ja (Feld am Artikel) | ja | – | – |
+| Schweizer Katalog & 10 Händler (0103, 0104) | ja (Katalog-Vorschläge) | ja (Laden-Buchstaben) | ja (Laden, Nährwerte, Marke) | – | – | ja (Laden-Buchstaben) | ja (Produkte) | ja (Katalog) | ja (146k Offline-Suche) | – |
+| Produktkarte Open Food Facts (0105) | – | – | ja (Nutri-Score, NOVA, Ampel, Labels) | – | – | – | – (berechnet/Katalog) | ja | – | – |
+| Drei Stufen Einfach / Normal / Erweitert (0099, 0106) | ja (Einfach: 3 Artikel + Einkauf) | ja (Einfach/Normal: leerer Notvorrat verborgen) | ja (Einfach: schlank ohne Ring/Frage) | ja (Journal immer da) | – | – | – | ja (Einfach: nur Haltbarkeit) | – | – |
 
 Daten gehen keine verloren: Alle Tabellen stehen in der Sicherung und kommen beim Import zurück; Tests mit Hin und Zurück prüfen das seit K3 für jedes Feld.
 
@@ -77,4 +80,7 @@ Daten gehen keine verloren: Alle Tabellen stehen in der Sicherung und kommen bei
 | K13 | «Steht jetzt auf Nachkaufen» auch nach Töpfen, Check und Verarbeiten | erledigt |
 | K14 | «Rettich im Alltag» erklärt App-Sperre, Sicherung mit Passwort und «Teilen an Rettich» mit Verknüpfungen | erledigt |
 | K15 | Basis und Erweitert (ADR-0095): jede Fläche blendet die Gruppen aus, die nicht eingeschaltet sind; «Rettich im Alltag» erklärt nur, was eingeschaltet ist | erledigt |
+| K16 | Schweizer Katalog mit 146'666 Produkten offline und 10 Händler (ADR-0103, ADR-0104) | erledigt |
+| K17 | Produktkarte im Stil von Open Food Facts auf der Artikelseite (ADR-0105) | erledigt |
+| K18 | Drei Stufen Einfach / Normal / Erweitert und Ein-Schritt-Quittung in Einfach (ADR-0099, ADR-0106) | erledigt |
 | später | Bilanz und Klimabilanz pro Person; Abzeichen für Ordnung | wartet auf Konten und Sync |

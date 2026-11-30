@@ -1,13 +1,14 @@
 # Rettich – Produkt- und Lebensmitteldaten: Quellen
 
-> Stand: 12. November 2026.
+> Stand: 30. November 2026.
 > Grundsatz: Nur offizielle, lizenzierte Zugänge. Keine nachgebauten (reverse-engineerten) Schnittstellen.
 
 ## Übersicht
 
 | Quelle | Was | Zugang und Lizenz | Status | Nutzen für Rettich |
 | --- | --- | --- | --- | --- |
-| **Open Food Facts** | Weltweite Produktdatenbank per Barcode (Name, Marke, Kategorie, Nährwerte, Bilder), viele CH-Produkte | Offene API, Daten unter ODbL (Quellenangabe, Share-alike für die Datenbank) | Aktiv | **Umgesetzt:** Barcode → Produkt vorausfüllen |
+| **Open Food Facts** | Weltweite Produktdatenbank per Barcode (Name, Marke, Kategorie, Nährwerte, Bilder) sowie Schweizer Massenabzug (144'310 Lebensmittel in 6 Teilen, lokal mitgeliefert) | Offene API und Massen-Export, Daten unter ODbL (Quellenangabe, Share-alike für die Datenbank) | Aktiv | **Umgesetzt (ADR-0045, ADR-0104, ADR-0105):** 144k Schweizer Produkte offline für Barcode, Namenssuche, Etiketten-Foto und Quittungs-Abgleich mit Nutri-Score, NOVA, Allergenen und Nährwerten; vertraute Produktkarte auf der Artikelseite; optionaler Online-Abruf für Bilder und Live-Ergänzungen |
+| **Schweizer Detailhändler** (Aldi Suisse, Spar CH) | Öffentliche Lebensmittel-Fakten (Name, Marke, Grösse, Preis, Kategorie) | Öffentlich auf den Websites, robots.txt-konformer Fakten-Crawler ohne Bot-Schutz-Umgehung (ADR-0045, ADR-0103) | Aktiv | **Umgesetzt (ADR-0104):** 2'356 Schweizer Lebensmittel offline in `retail-ch.json` für Quittung, Suche und Etikett |
 | **Open Food Repo** (EPFL, Digital Epidemiology Lab) | Barcode-Produkte mit Fokus Schweiz (Name, Zutaten, Nährwerte, Bilder) | Öffentliche, kostenlose API laut Projekt | **Unklar:** Showcase-Seite nennt den Support-Status «Inactive» | **Optional:** zweite Quelle für Schweizer Eigenmarken, nur wenn API und Bedingungen vor dem Einbau bestätigt sind |
 | **Schweizer Nährwertdatenbank** (BLV) | Offizielle Nährwerte für generische Lebensmittel in der Schweiz | Kostenlos; opendata.swiss: kommerzielle Nutzung erlaubt, Quellenangabe nötig (Wortlaut vor Nutzung auf naehrwertdaten.ch prüfen); XLSX-Download und API | Aktiv (V 7.1, 01.07.2026); Lizenz am 12.11.2026 bestätigt, Quellenvermerk «Schweizer Nährwertdatenbank V 7.1, BLV» | **Umgesetzt (ADR-0064):** geschätzte Nährwerte für unverarbeitete Frischware, **lokal mitgeliefert** (keine Daten verlassen das Gerät) |
 
