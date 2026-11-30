@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppDataProvider } from '../../app/AppData';
+import { ESSENTIALS, SIMPLE, writeExtras } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
 import { seedDb } from '../../app/test-seed';
 import { testDb } from '../../data/test-helpers';
@@ -27,7 +28,19 @@ describe('TodayPage', () => {
   });
   afterEach(cleanup);
 
+  it('shows only «Heute retten» and one button in «Einfach» (ADR-0099)', async () => {
+    writeExtras(SIMPLE);
+    renderPage();
+    const t = messages.today;
+    expect(await screen.findByText(t.simple.empty)).toBeDefined();
+    expect(screen.getByRole('link', { name: new RegExp(t.simple.shop) }).getAttribute('href')).toBe(
+      '/add/photo',
+    );
+    expect(screen.queryByRole('heading', { name: t.intro.title })).toBeNull();
+  });
+
   it('explains Rettich in an empty household, with the two ways in', async () => {
+    writeExtras(ESSENTIALS);
     renderPage();
     const t = messages.today.intro;
     expect(await screen.findByRole('heading', { name: t.title })).toBeDefined();

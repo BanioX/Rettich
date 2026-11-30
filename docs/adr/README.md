@@ -106,3 +106,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0096](0096-open-food-facts-switch.md) | Open Food Facts als Schalter, für neue Personen aus | angenommen | 2026-11-15 |
 | [0097](0097-delete-pot.md) | Topf «Löschen» für falsche Einträge | angenommen | 2026-11-15 |
 | [0098](0098-settings-gear-and-heuristics.md) | Einstellungen hinter dem Zahnrad, Nielsens zehn Heuristiken | angenommen | 2026-11-29 |
+| [0099](0099-simple-level.md) | Stufe «Einfach» für neue Personen | angenommen | 2026-11-30 |

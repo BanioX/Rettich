@@ -37,14 +37,14 @@ describe('«Einstellungen» (ADR-0098)', () => {
     expect(hrefs(device)).toEqual(['/settings/extras']);
   });
 
-  it('hides «Personen» in Basis and names the set: Basis, Erweitert or an own choice', async () => {
+  it('hides «Personen» in Normal and names the set: Normal, Erweitert or an own choice', async () => {
     writeExtras(ESSENTIALS);
     renderSettings();
     const household = screen.getByRole('region', { name: messages.settings.household });
     expect(hrefs(household)).toEqual(['/settings/data']);
-    expect(screen.getByRole('link', { name: /^Funktionen.*Basis/ })).toBeDefined();
+    expect(screen.getByRole('link', { name: /^Funktionen.*Normal/ })).toBeDefined();
     act(() => {
-      writeExtras({ on: true, groups: { ...ESSENTIALS.groups, nutrition: false } });
+      writeExtras({ simple: false, on: true, groups: { ...ESSENTIALS.groups, nutrition: false } });
     });
     expect(await screen.findByRole('link', { name: /^Funktionen.*Eigene Auswahl/ })).toBeDefined();
     act(() => {
