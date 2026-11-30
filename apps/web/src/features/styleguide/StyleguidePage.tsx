@@ -165,7 +165,21 @@ export function StyleguidePage() {
       <section className="space-y-3">
         <h2 className="font-display text-xl font-semibold">Läden</h2>
         <Card className="flex flex-wrap gap-3">
-          {(['coop', 'migros', 'denner', 'aldi', 'lidl', 'other'] as const).map((shop) => (
+          {(
+            [
+              'coop',
+              'migros',
+              'denner',
+              'aldi',
+              'lidl',
+              'volg',
+              'spar',
+              'landi',
+              'manor',
+              'alnatura',
+              'other',
+            ] as const
+          ).map((shop) => (
             <ShopBadge key={shop} retailer={shop} size={48} />
           ))}
         </Card>

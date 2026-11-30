@@ -426,6 +426,11 @@ const SHOP_LOOK: Record<
   denner: { letter: 'D', tile: [215, 0, 30], ink: [255, 255, 255], italic: true },
   lidl: { letter: 'L', tile: [0, 80, 170], ink: [0, 80, 170], disc: [255, 240, 0] },
   aldi: { letter: 'A', tile: [16, 28, 99], ink: [255, 255, 255], frame: [243, 146, 0] },
+  volg: { letter: 'V', tile: [255, 210, 0], ink: [200, 16, 46] },
+  spar: { letter: 'S', tile: [0, 122, 61], ink: [255, 255, 255] },
+  landi: { letter: 'L', tile: [0, 133, 62], ink: [255, 255, 255], frame: [255, 221, 0] },
+  manor: { letter: 'M', tile: [255, 255, 255], ink: [24, 24, 27], border: [228, 228, 231] },
+  alnatura: { letter: 'A', tile: [250, 246, 238], ink: [77, 112, 35], border: [220, 227, 207] },
 };
 
 /**
