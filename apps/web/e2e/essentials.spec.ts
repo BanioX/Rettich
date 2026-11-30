@@ -1,8 +1,31 @@
 import { textPdf } from './pdf';
+import type { Page } from '@playwright/test';
 import { AxeBuilder, expect, test } from './test';
+
+/** A person who chose «Einfach» (ADR-0108: new persons start in «Erweitert»). */
+async function startSimple(page: Page) {
+  await page.addInitScript(() => {
+    if (window.localStorage.getItem('fridgeai:extras') === null) {
+      window.localStorage.setItem(
+        'fridgeai:extras',
+        JSON.stringify({ simple: true, on: false, groups: {} }),
+      );
+    }
+  });
+}
+
+test('a new person starts in «Erweitert» (ADR-0108)', async ({ browser }) => {
+  // An own context without the test fixtures: a first visit as a new person makes it.
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto('/settings/extras');
+  await expect(page.getByRole('radio', { name: /^Erweitert/ })).toBeChecked();
+  await context.close();
+});
 
 test.describe('a new person', () => {
   test.use({ newPerson: true });
+  test.beforeEach(({ page }) => startSimple(page));
 
   test('starts with «Einfach»: three things to eat and one button (ADR-0099)', async ({ page }) => {
     await page.goto('/');
@@ -113,6 +136,7 @@ test.describe('a new person', () => {
 
 test.describe('a new person under «Wissen»', () => {
   test.use({ newPerson: true });
+  test.beforeEach(({ page }) => startSimple(page));
 
   test('reads only about the essentials, recipes appear with «Kochen»', async ({ page }) => {
     // «Einfach» (ADR-0101): only «Haltbarkeit A–Z».
@@ -139,6 +163,7 @@ test.describe('a new person under «Wissen»', () => {
 
 test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
   test.use({ newPerson: true });
+  test.beforeEach(({ page }) => startSimple(page));
 
   test('sees the essentials, and the extras once «Erweitert» is on', async ({ page }) => {
     await page.goto('/inventory/new');

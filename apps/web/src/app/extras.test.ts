@@ -74,10 +74,11 @@ describe('shownGroups', () => {
 });
 
 describe('startWithEssentials', () => {
-  it('starts a new person with «Einfach», once (ADR-0099)', () => {
+  it('starts a new person with «Erweitert», once (ADR-0108)', () => {
     window.localStorage.removeItem(KEY);
     startWithEssentials();
-    expect(readExtras()).toEqual(SIMPLE);
+    expect(readExtras()).toEqual(ALL_EXTRAS);
+    expect(extrasLevel(readExtras())).toBe('extended');
     expect(extrasLevel(SIMPLE)).toBe('simple');
     expect(isShown(SIMPLE, 'insights')).toBe(false);
     writeExtras(ALL_EXTRAS);

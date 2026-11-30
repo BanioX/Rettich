@@ -1044,7 +1044,7 @@ export const messages = {
       },
       {
         title: 'Funktionen',
-        text: 'Rettich startet «Einfach»: nur der Einkauf und was du heute retten solltest. In den Einstellungen (Zahnrad oben rechts) wählst du unter «Funktionen» «Normal» oder «Erweitert», dort jede Gruppe einzeln. Ausblenden löscht nichts.',
+        text: 'Rettich startet «Erweitert», mit allem. In den Einstellungen (Zahnrad oben rechts) wählst du unter «Funktionen» «Normal» oder «Einfach»: nur der Einkauf und was du heute retten solltest. Unter «Erweitert» schaltest du jede Gruppe einzeln. Ausblenden löscht nichts.',
       },
     ],
     guideTitle: 'Haltbarkeit A–Z',
