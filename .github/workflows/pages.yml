@@ -59,7 +59,7 @@ jobs:
           touch .nojekyll
           printf 'User-agent: *\nDisallow: /\n' > robots.txt
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v4
         with:
