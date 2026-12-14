@@ -37,6 +37,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
+      // The home-screen icons (the band in 3D, ADR-0112) are fetched by the system when the app is
+      // added; the app itself only shows icon.svg, which is precached with the other SVGs.
+      includeManifestIcons: false,
       workbox: {
         // Precache fonts, the barcode reader (wasm) and the PDF reader (mjs worker) too, so the app
         // works offline.
