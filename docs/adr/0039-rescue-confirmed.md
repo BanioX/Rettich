@@ -1,6 +1,6 @@
 # ADR-0039: «Gerettet» nur, wenn du es bestätigst
 
-- **Status:** angenommen, ersetzt die Zählregel von ADR-0033
+- **Status:** abgelöst durch ADR-0111 (14.12.2026); ersetzte die Zählregel von ADR-0033
 - **Datum:** 2026-11-08
 - **Entscheid von:** Alban, auf Claudes Vorschlag
 

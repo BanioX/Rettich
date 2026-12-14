@@ -150,7 +150,6 @@ export function receiptSpec(
   switch (kind) {
     case 'impact': {
       const impact = report.impact;
-      const share = impact.savedShare;
       const used = { rappen: impact.usedRappen, count: impact.usedCount };
       const wasted = { rappen: impact.wastedRappen, count: impact.wastedCount };
       const climate = climatePosts(options.footprint, options.money);
@@ -175,13 +174,6 @@ export function receiptSpec(
         sections: [
           [
             {
-              label: t.saved,
-              value: amount(impact.savedRappen),
-              note: t.detail(impact.savedCount, kg(impact.savedGrams)),
-              tint: 'saved',
-              bold: true,
-            },
-            {
               label: t.wasted,
               value: amount(impact.wastedRappen),
               note: t.detail(impact.wastedCount, kg(impact.wastedGrams)),
@@ -204,12 +196,7 @@ export function receiptSpec(
         ],
         ...(climate.length === 0 ? {} : { after: climate, source: t.climateSource }),
         totals: [
-          {
-            label: t.rate,
-            value: share === null ? '–' : `${String(Math.round(share * 100))} %`,
-            bold: true,
-          },
-          { label: t.total, value: amount(impact.savedRappen), tint: 'saved', big: true },
+          { label: t.wastedTotal, value: amount(impact.wastedRappen), tint: 'lost', big: true },
         ],
       };
     }

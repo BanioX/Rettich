@@ -19,6 +19,10 @@ Eine neue Funktion ist erst fertig, wenn sie auf **jeder Fläche** steht, auf de
 | 9 | Suche | Namenssuche, «Wo ist was?» | Findet man es? |
 | 10 | Abzeichen | `achievements-catalogue.ts` | Lohnt es sich, dafür eines zu vergeben? |
 
+## Stand 14.12.2026
+
+Seit ADR-0111 zählt nur, was entsorgt wird: Auf Start, im Journal, in der Bilanz und im PDF steht keine Rettung mehr (keine Rettungssumme, keine Rettungsquote, kein «Gerettet» an der Zeile). Klimabilanz und Abzeichen (geparkt) lesen alte Rettungen weiter.
+
 ## Stand 14.11.2026
 
 Prüfung aller Funktionen aus ADR-0048 bis ADR-0094 und der Funktionen ohne eigenes ADR. Seitenübergänge (ADR-0088), Zurückwischen (ADR-0091), Seitenleiste (ADR-0092) und Sheets als Dialog (ADR-0093) ändern die Form aller Flächen, nicht ihren Inhalt; sie haben keine eigene Zeile, E2E-Tests prüfen sie in vier Bildschirmgrössen. «ja» heisst vorhanden, «nein» heisst Lücke, «–» heisst gehört dort nicht hin. In Klammern: der Auftrag, der die Lücke schliesst.

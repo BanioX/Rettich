@@ -46,14 +46,14 @@ test('eats part of a cheese, opens it and throws the rest away with a reason', a
   await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click();
   await expect(page.getByRole('heading', { name: /^Bilanz [A-ZÄÖÜ][a-zäöü]+$/ })).toBeVisible();
   // A third used, the rest thrown away: one entry each in the two rings (ADR-0046). The cheese
-  // was still fresh, so eating it is no rescue (ADR-0033).
+  // was still fresh. The card says nothing about rescues (ADR-0111).
   await expect(
     page.getByRole('img', { name: /^Verwertet: \d+ %, CHF [\d.]+, 1 Artikel$/ }),
   ).toBeVisible();
   await expect(
     page.getByRole('img', { name: /^Entsorgt: \d+ %, CHF [\d.]+, 1 Artikel$/ }),
   ).toBeVisible();
-  await expect(page.getByText('noch nichts', { exact: false })).toBeVisible();
+  await expect(page.getByText(/gerettet/i)).toHaveCount(0);
   const today = await new AxeBuilder({ page }).analyze();
   expect(today.violations).toEqual([]);
   expect(cspErrors).toEqual([]);

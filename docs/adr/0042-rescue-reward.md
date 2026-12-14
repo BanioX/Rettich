@@ -1,6 +1,6 @@
 # ADR-0042: Die Belohnung nach «Gerettet»: nüchtern, mit Betrag und Food Fact
 
-- **Status:** angenommen
+- **Status:** abgelöst durch ADR-0111 (14.12.2026)
 - **Datum:** 2026-11-08
 - **Entscheid von:** Alban (kein «Danke», Food Facts), Umsetzung Claude
 

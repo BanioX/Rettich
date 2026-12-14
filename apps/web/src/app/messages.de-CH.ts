@@ -136,7 +136,7 @@ export const messages = {
     intro: {
       eyebrow: 'Willkommen bei Rettich',
       title: 'Wirf kein Geld in den Abfall.',
-      text: 'Rettich weiss, was du zu Hause hast, was bald abläuft und was du rettest. Alles bleibt auf deinem Gerät.',
+      text: 'Rettich weiss, was du zu Hause hast, was bald abläuft und was im Abfall landet. Alles bleibt auf deinem Gerät.',
       receipt: 'Quittung hochladen',
       photo: 'Foto aufnehmen',
       barcode: 'Barcode scannen',
@@ -154,7 +154,7 @@ export const messages = {
         },
         {
           title: 'Verwerten statt entsorgen',
-          text: 'Wisch nach links, wenn du etwas verwertet hast, nach rechts, wenn du es entsorgt hast. Rettich zeigt dir, wie viel du rettest.',
+          text: 'Wisch nach links, wenn du etwas verwertet hast, nach rechts, wenn du es entsorgt hast. Rettich zeigt dir, was im Abfall landet.',
         },
       ],
     },
@@ -175,18 +175,9 @@ export const messages = {
         `Seit deinem ersten Monat entsorgst du ${String(percent)} % mehr: ${now} statt ${first}.`,
       same: (now: string) => `Seit deinem ersten Monat entsorgst du gleich viel: ${now}.`,
     },
-    saved: 'Gerettet',
     /** The two rings (ADR-0046): everything used, and what was thrown away. */
     used: 'Verwertet',
     wasted: 'Entsorgt',
-    savedShare: (percent: number) => `${String(percent)} % gerettet`,
-    ofAtRisk: 'von allem, was knapp wurde',
-    savedCount: (count: number) =>
-      count === 0
-        ? 'noch nichts'
-        : count === 1
-          ? '1 Artikel kurz vor Ablauf'
-          : `${String(count)} Artikel kurz vor Ablauf`,
     wastedCount: (count: number) =>
       count === 0 ? 'nichts' : count === 1 ? '1 Artikel' : `${String(count)} Artikel`,
     loadDemo: 'Beispieldaten laden',
@@ -1515,8 +1506,6 @@ export const messages = {
     changeLabel: (name: string) => `Eintrag ${name} ändern`,
     reason: 'Warum?',
     save: 'Speichern',
-    /** A rescue in the journal (ADR-0084): it was used before it would have been lost. */
-    rescued: 'Gerettet',
     changed: (name: string, outcome: string) => `Gespeichert: ${name} ist jetzt «${outcome}».`,
     confirm: 'Eintrag löschen',
     cancel: 'Abbrechen',
@@ -1541,7 +1530,7 @@ export const messages = {
     kinds: {
       impact: {
         label: 'Bilanz',
-        hint: 'Als Quittung: was du verwertet, gerettet und entsorgt hast.',
+        hint: 'Als Quittung: was du verwertet und entsorgt hast.',
       },
       expiring: {
         label: 'Läuft bald ab',
@@ -1616,15 +1605,12 @@ export const messages = {
       receipt: {
         claim: 'Wirf kein Geld in den Abfall.',
         title: 'Deine Bilanz',
-        saved: 'GERETTET',
         used: 'VERWERTET',
         wasted: 'ENTSORGT',
         inStock: 'IM VORRAT',
         spent: 'EINGEKAUFT',
-        rate: 'RETTUNGSQUOTE',
-        total: 'TOTAL GERETTET',
         detail: (count: number, kg: string) => `${String(count)}× · ${kg}`,
-        thanks: 'Danke fürs Retten.',
+        thanks: 'Danke fürs Hinschauen.',
         count: 'ARTIKEL',
         weight: 'GEWICHT',
         expiringTitle: (days: number) =>
@@ -1657,12 +1643,11 @@ export const messages = {
       },
       created: (date: string) => `Erstellt am ${date}`,
       /** The onyx card of the detailed report (Alban, 8.11.2026: «gibt Premium-Look»). */
-      heroSentence: 'hast du vor dem Abfall gerettet.',
-      savedDetail: (kg: string, count: number) => `${kg} Lebensmittel · ${String(count)}× gerettet`,
-      rateLabel: 'gerettet',
+      heroSentence: 'sind im Abfall gelandet.',
+      heroDetail: (kg: string, count: number) => `${kg} Lebensmittel · ${String(count)}× entsorgt`,
+      rateLabel: 'verwertet',
       inStock: 'Im Vorrat',
       spent: 'Eingekauft',
-      saved: 'Gerettet',
       wasted: 'Entsorgt',
       items: (count: number) => (count === 1 ? '1 Artikel' : `${String(count)} Artikel`),
       receipts: (count: number) => (count === 1 ? '1 Quittung' : `${String(count)} Quittungen`),
@@ -1685,11 +1670,6 @@ export const messages = {
       none: 'Keine Daten in diesem Zeitraum.',
     },
     insights: {
-      strong: (percent: number) =>
-        `Stark: Du hast ${String(percent)} % von dem gerettet, was du abgeschlossen hast.`,
-      okay: (percent: number) => `Du hast ${String(percent)} % gerettet. Da geht noch etwas.`,
-      low: (percent: number) =>
-        `Nur ${String(percent)} % gerettet. Der Kühlschrank-Check auf «Heute» hilft, nichts zu vergessen.`,
       topWaste: (category: string, count: number, value: string) =>
         `Am meisten entsorgt: ${category} (${String(count)}×, ${value}).`,
       reason: (reason: string) => `Häufigster Grund: ${reason}.`,

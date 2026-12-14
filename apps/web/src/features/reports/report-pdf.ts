@@ -52,6 +52,7 @@ import {
   text,
   water,
 } from '../climate/climate-format';
+import { ringShare } from '../../ui/ring-share';
 import { reportInsights } from './report-insights';
 
 const t = messages.reports.pdf;
@@ -187,25 +188,33 @@ function masthead(
 }
 
 /**
- * The onyx card of the app: the money saved, a sentence, and the rescue rate as a ring
- * (Alban, 8.11.2026: «Ich liebe das Schwarze, gibt Premium-Look, und die Kreise ein Augenschmaus»).
+ * The onyx card of the app: the money thrown away, a sentence, and the share that was verwertet as
+ * a ring (Alban, 8.11.2026: «Ich liebe das Schwarze, gibt Premium-Look, und die Kreise ein
+ * Augenschmaus»; ADR-0111: only what is thrown away counts).
  */
 function hero({ doc, report, amount }: Context, y: number): number {
   const height = 48;
   card(doc, { x: PAGE.margin, y, width: CONTENT, height }, C.onyx);
   const left = PAGE.margin + 9;
-  write(doc, amount(report.impact.savedRappen), left, y + 21, {
+  write(doc, amount(report.impact.wastedRappen), left, y + 21, {
     size: 34,
     color: C.white,
     bold: true,
   });
   write(doc, t.heroSentence, left, y + 30.5, { size: 13, color: C.white });
-  write(doc, t.savedDetail(kg(report.impact.savedGrams), report.impact.savedCount), left, y + 39, {
+  write(doc, t.heroDetail(kg(report.impact.wastedGrams), report.impact.wastedCount), left, y + 39, {
     size: 9.5,
     color: C.silver,
   });
   const center = { x: PAGE.margin + CONTENT - 25, y: y + height / 2 };
-  const share = report.impact.savedShare;
+  const { usedRappen, usedCount, wastedRappen, wastedCount } = report.impact;
+  const share =
+    usedCount + wastedCount === 0
+      ? null
+      : ringShare(
+          { rappen: usedRappen, count: usedCount },
+          { rappen: wastedRappen, count: wastedCount },
+        );
   ring(doc, center, 14, 3.8, share, C.onyxRaised, C.smaragdMid);
   write(
     doc,
@@ -274,16 +283,13 @@ function insights({ doc }: Context, report: Report, money: Money, y: number): nu
   return y + height;
 }
 
-/** Saved and wasted per month as columns in a white card, legend in the card's top row. */
+/** What was thrown away per month as columns in a white card, legend in the card's top row. */
 function months({ doc, report, amount }: Context, y: number): number {
   const start = section(doc, t.months, y);
   const height = 80;
   const box = { x: PAGE.margin, y: start, width: CONTENT, height };
   card(doc, box);
-  const legend: [string, Rgb][] = [
-    [t.saved, C.smaragd],
-    [t.wasted, C.today],
-  ];
+  const legend: [string, Rgb][] = [[t.wasted, C.today]];
   let right = box.x + box.width - 7;
   for (const [label, color] of [...legend].reverse()) {
     const style = { size: 8.5, color: C.ink, align: 'right' as const, baseline: 'middle' as const };
@@ -298,10 +304,7 @@ function months({ doc, report, amount }: Context, y: number): number {
     { x: box.x + 7, y: box.y + 12, width: box.width - 14, height: box.height - 16 },
     report.impact.months.map((month) => ({
       label: MONTHS[Number(month.month.slice(5, 7)) - 1] ?? month.month,
-      values: [
-        { value: month.savedRappen, color: C.smaragd },
-        { value: month.wastedRappen, color: C.today },
-      ],
+      values: [{ value: month.wastedRappen, color: C.today }],
     })),
     (value) => amount(value, { currency: false }),
     // Whole numbers on the axis: «15», not «15.00».

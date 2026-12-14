@@ -1,6 +1,6 @@
 # ADR-0084: Retten als Ritual auf Start
 
-- **Status:** angenommen
+- **Status:** abgelöst durch ADR-0111 (14.12.2026)
 - **Datum:** 2026-11-13
 - **Entscheid von:** Alban («Viel zu wenig landet auf Gerettet. Man müsste es aktiv triggern. Retten muss smart sein. Leute können Dinge in einen Gerettet-Korb ziehen, ein Ritual, dass sich Retten toll anfühlt wie ein Achievement. Entsorgen sollte auch eine traurige Animation geben, aber motivierend, mit Witz und Awareness. Nur im Start, im Vorrat macht man es schnell schnell», 13.11.2026)
 

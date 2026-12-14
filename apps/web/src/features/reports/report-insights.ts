@@ -5,19 +5,11 @@ import { CHF_MONEY, type Money } from '../../app/money-format';
 const t = messages.reports.insights;
 
 /**
- * «Was auffällt» (ADR-0030): a few plain sentences from the report numbers: how much was saved,
- * what is wasted most and why (with a tip for that reason), what is urgent now and where the most
+ * «Was auffällt» (ADR-0030): a few plain sentences from the report numbers: what is wasted most and why (with a tip for that reason), what is urgent now and where the most
  * money went. Only what the data supports.
  */
 export function reportInsights(report: Report, money: Money = CHF_MONEY): string[] {
   const lines: string[] = [];
-  const share = report.impact.savedShare;
-  if (share !== null) {
-    const percent = Math.round(share * 100);
-    lines.push(
-      percent >= 80 ? t.strong(percent) : percent >= 50 ? t.okay(percent) : t.low(percent),
-    );
-  }
   const [top] = report.impact.topWasted;
   if (top !== undefined) {
     const name = categoryById(top.categoryId)?.name.de ?? top.categoryId;

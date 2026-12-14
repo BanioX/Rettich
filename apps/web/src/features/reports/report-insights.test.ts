@@ -58,7 +58,6 @@ describe('reportInsights (ADR-0030)', () => {
       },
       impact: {
         ...empty.impact,
-        savedShare: 0.62,
         topWasted: [{ categoryId: 'bakery-bread', count: 2, valueRappen: rappen(550) }],
         reasons: [{ reason: 'forgotten', count: 2 }],
       },
@@ -69,7 +68,6 @@ describe('reportInsights (ADR-0030)', () => {
       },
     });
     expect(lines).toEqual([
-      'Du hast 62 % gerettet. Da geht noch etwas.',
       'Am meisten entsorgt: Brot (2×, CHF 5.50).',
       'Häufigster Grund: vergessen. Tipp: Der Kühlschrank-Check auf «Heute» erinnert dich jede Woche.',
       '1 Artikel ist abgelaufen oder läuft in 3 Tagen ab.',
@@ -77,13 +75,10 @@ describe('reportInsights (ADR-0030)', () => {
     ]);
   });
 
-  it('praises a high rate and stays honest without data', () => {
-    expect(reportInsights({ ...empty, impact: { ...empty.impact, savedShare: 0.9 } })[0]).toMatch(
-      /^Stark: Du hast 90 %/,
-    );
-    expect(reportInsights({ ...empty, impact: { ...empty.impact, savedShare: 0.3 } })[0]).toMatch(
-      /^Nur 30 % gerettet/,
-    );
+  it('says nothing about rescues and stays honest without data', () => {
+    expect(reportInsights({ ...empty, impact: { ...empty.impact, savedShare: 0.9 } })).toEqual([
+      'Noch wenig Daten. Mit jeder Quittung und jedem Abschluss wird der Auszug genauer.',
+    ]);
     expect(reportInsights(empty)).toEqual([
       'Noch wenig Daten. Mit jeder Quittung und jedem Abschluss wird der Auszug genauer.',
     ]);
