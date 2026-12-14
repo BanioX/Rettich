@@ -1610,7 +1610,7 @@ export const messages = {
         inStock: 'IM VORRAT',
         spent: 'EINGEKAUFT',
         detail: (count: number, kg: string) => `${String(count)}× · ${kg}`,
-        thanks: 'Danke fürs Hinschauen.',
+        footer: 'Wirf kein Geld in den Abfall.',
         count: 'ARTIKEL',
         weight: 'GEWICHT',
         expiringTitle: (days: number) =>
