@@ -1,6 +1,7 @@
 import { brand } from '@fridgeai/core';
 import type { Messages } from './messages';
 import { messages as german } from './messages.de-CH';
+import { englishA } from './en/part-a';
 
 /** Any part of the catalogue, down to single texts. */
 export type Part<T> = T extends string | number | ((...args: never[]) => unknown)
@@ -15,6 +16,9 @@ export type Part<T> = T extends string | number | ((...args: never[]) => unknown
 export const english: Part<Messages> = {
   appName: brand.name,
   navLabel: 'Main navigation',
+  placeholder: 'Coming soon.',
+  loading: 'Loading …',
+  ...englishA,
   notFound: {
     title: 'Page not found',
     text: 'This page does not exist.',
