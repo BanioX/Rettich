@@ -31,6 +31,24 @@ const UNITS: Record<string, InputUnit> = {
   pack: 'pcs',
   packung: 'pcs',
   packungen: 'pcs',
+  // English (ADR-0116)
+  gram: 'g',
+  grams: 'g',
+  kilogram: 'kg',
+  kilograms: 'kg',
+  litre: 'l',
+  litres: 'l',
+  liters: 'l',
+  millilitre: 'ml',
+  millilitres: 'ml',
+  milliliters: 'ml',
+  piece: 'pcs',
+  pieces: 'pcs',
+  pc: 'pcs',
+  pcs: 'pcs',
+  packs: 'pcs',
+  packet: 'pcs',
+  packets: 'pcs',
 };
 
 const NUMBER_WORDS: Record<string, number> = {
@@ -49,17 +67,35 @@ const NUMBER_WORDS: Record<string, number> = {
   zehn: 10,
   elf: 11,
   zwölf: 12,
+  // English (ADR-0116); «a» and «an» are read by ARTICLE.
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
 };
 
 const UNIT_PATTERN = Object.keys(UNITS)
   .sort((a, b) => b.length - a.length)
   .join('|');
 const WORD_END = '(?!\\p{L})';
-const SEPARATORS = /[;\n\r]+|,|\s+(?:und|sowie|plus)\s+|\s+&\s+/iu;
+const SEPARATORS = /[;\n\r]+|,|\s+(?:und|sowie|plus|and)\s+|\s+&\s+/iu;
 const FILLER =
-  /^(?:(?:ich|wir)\s+(?:brauche|brauchen|brauch|muss|müssen)|bitte|noch|kaufen|einkaufen|zu\s+kaufen)(?!\p{L})[\s:]*/iu;
-const HALF = new RegExp(`^(?:(?:ein|eine)\\s+)?halb(?:es|e|en|er)${WORD_END}\\s*`, 'iu');
-const FEW = new RegExp(`^ein\\s+paar${WORD_END}\\s*`, 'iu');
+  /^(?:(?:ich|wir)\s+(?:brauche|brauchen|brauch|muss|müssen)|bitte|noch|kaufen|einkaufen|zu\s+kaufen|(?:i|we)\s+need|please|buy|get)(?!\p{L})[\s:]*/iu;
+const HALF = new RegExp(
+  `^(?:(?:(?:ein|eine)\\s+)?halb(?:es|e|en|er)|half(?:\\s+an?)?)${WORD_END}\\s*`,
+  'iu',
+);
+const FEW = new RegExp(`^(?:ein\\s+paar|a\\s+few|a\\s+couple\\s+of)${WORD_END}\\s*`, 'iu');
+/** «a bread», «an apple»: one, as «ein Brot». */
+const ARTICLE = /^an?\s+/iu;
 const DIGITS = /^(\d+(?:[.,]\d+)?)\s*/u;
 const WORD = new RegExp(`^(${Object.keys(NUMBER_WORDS).join('|')})${WORD_END}\\s*`, 'iu');
 const UNIT = new RegExp(`^(${UNIT_PATTERN})${WORD_END}[\\s.]*`, 'iu');
@@ -78,6 +114,7 @@ const isQuantityToken = (token: string) => {
     isNumberToken(token) ||
     has(UNITS, lower) ||
     lower === 'paar' ||
+    lower === 'half' ||
     /^halb(?:es|e|en|er)$/u.test(lower)
   );
 };
@@ -144,7 +181,8 @@ function parsePart(raw: string): ParsedShoppingLine | undefined {
     const half = HALF.exec(rest);
     const digits = half === null ? DIGITS.exec(rest) : null;
     const word = half === null && digits === null ? WORD.exec(rest) : null;
-    const found = half ?? digits ?? word;
+    const article = half === null && digits === null && word === null ? ARTICLE.exec(rest) : null;
+    const found = half ?? digits ?? word ?? article;
     if (found !== null) {
       rest = rest.slice(found[0].length);
       quantity =
@@ -152,7 +190,9 @@ function parsePart(raw: string): ParsedShoppingLine | undefined {
           ? 0.5
           : digits !== null
             ? Number((digits[1] ?? '').replace(',', '.'))
-            : NUMBER_WORDS[(word?.[1] ?? '').toLowerCase()];
+            : article !== null
+              ? 1
+              : NUMBER_WORDS[(word?.[1] ?? '').toLowerCase()];
     }
   }
 
@@ -162,6 +202,8 @@ function parsePart(raw: string): ParsedShoppingLine | undefined {
     if (found !== null) {
       unit = UNITS[(found[1] ?? '').toLowerCase()];
       rest = rest.slice(found[0].length);
+      // «500 grams of mince», «2 packs of butter».
+      rest = rest.replace(/^of\s+/iu, '');
     }
     if (!(quantity > 0)) {
       quantity = undefined;
