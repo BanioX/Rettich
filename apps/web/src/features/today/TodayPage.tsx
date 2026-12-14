@@ -52,9 +52,9 @@ const MORE_LINK =
 export function TodayPage() {
   const { householdId, inventory, today } = useAppData();
   const money = useMoney();
-  // The ritual (ADR-0084) only here: in the Vorrat people sort quickly. Parked (ADR-0101).
+  // Dragging a row into the basket or the bin only here; parked (ADR-0101).
   const ritual = !isParked('ritual');
-  const swipe = useSwipeOutcome({ ritual });
+  const swipe = useSwipeOutcome();
   const attentionOf = useAttention();
   const extras = useExtras();
   // Read once per visit; a finished check writes it before coming back here.

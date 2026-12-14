@@ -275,10 +275,6 @@ export const messages = {
       /** «Weitergegeben» is no longer offered (Alban, 8.11.2026); older entries read as used. */
       shared_out: (name: string) => `${name}: als verwertet gespeichert.`,
     },
-    /** After a confirmed rescue (ADR-0042): factual, no «Danke» (Alban, 8.11.2026). */
-    rescued: (name: string, value: string, estimated: boolean) =>
-      `Gerettet: ${name}, ${estimated ? 'etwa ' : ''}${value}.`,
-    monthSaved: (value: string) => `Diesen Monat gerettet: ${value}`,
     deleted: (name: string) => `${name} gelöscht.`,
     undo: 'Rückgängig',
     rebuy: 'Nachkaufen',
@@ -385,8 +381,6 @@ export const messages = {
       rebuyMany: (n: number) => `${String(n)} Artikel stehen bei «Nachkaufen».`,
       rebuyAlreadyOne: (name: string) => `${name} stand schon bei «Nachkaufen».`,
       rebuyAlreadyMany: (n: number) => `${String(n)} Artikel standen schon bei «Nachkaufen».`,
-      /** The sheet before «Verwertet» for food that was about to go off (ADR-0039, asked once). */
-      rescueConfirm: 'Als verwertet speichern',
       cancel: 'Abbrechen',
     },
   },
@@ -419,27 +413,10 @@ export const messages = {
     frozen: (name: string, date: string) => `${name} eingefroren. Haltbar bis ${date}.`,
     unfrozen: (name: string) => `${name} liegt wieder im Kühlschrank.`,
   },
-  /** The ritual on Start (ADR-0084): rescuing feels like a win, a loss is honest and kind. */
+  /** Dragging a row of «Heute retten» on Start (ADR-0084): the two places it can go. */
   ritual: {
-    /** The strip behind a row on Start when the item can be rescued. */
-    rescueLabel: 'Gerettet',
-    /** The two places a held row can go on Start. */
-    basket: 'Gerettet',
+    basket: 'Verwertet',
     bin: 'Entsorgt',
-    rescued: 'Gerettet',
-    rescuedLine: (name: string, value: string) => `${name} · ${value}`,
-    monthLine: (count: number, value: string) =>
-      count === 1
-        ? `Deine erste Rettung diesen Monat · ${value}`
-        : `Deine ${String(count)}. Rettung diesen Monat · ${value}`,
-    wasted: 'Entsorgt',
-    wastedLine: (name: string, value: string) => `${name} · ${value} im Abfall`,
-    freezeNext: 'Nächstes Mal früher einfrieren, dann hält es Monate.',
-    nudges: [
-      'Schade drum. Beim nächsten Mal bist du schneller.',
-      'Passiert. «Heute retten» zeigt dir früh, was dran ist.',
-      'Kopf hoch. Rettich merkt sich das und erinnert dich.',
-    ],
   },
   /** Calm state badges on items (R2-1): a short text, colour only supports it. */
   badges: {
@@ -642,10 +619,6 @@ export const messages = {
     otherPacksEarlier: 'Eine andere Packung läuft früher ab. Die solltest du zuerst aufbrauchen.',
     whatHappened: 'Was ist damit passiert?',
     outcomes: { eaten: 'Verwertet', wasted: 'Entsorgt', shared_out: 'Verwertet' },
-    /** Only a confirmed rescue counts as «gerettet» (ADR-0039). */
-    rescueQuestion: 'Ohne Rettich im Abfall gelandet?',
-    rescueYes: 'Ja, gerettet',
-    rescueNo: 'Nein',
     howMuch: 'Wie viel?',
     all: 'alles',
     otherAmount: (unit: string) => `Andere Menge (${unit})`,

@@ -17,10 +17,6 @@ export type ClosedItem =
       eventId: Id;
       name: string;
       outcome: Outcome;
-      /** Confirmed as rescued (ADR-0039): the value for «Gerettet: CHF 2.10». */
-      rescuedRappen?: number;
-      /** The value is a category estimate, not a price from the receipt. */
-      estimated?: true;
       /** The minimum stock put it on «Nachkaufen» (ADR-0059). */
       addedToList?: true;
     }
@@ -111,14 +107,6 @@ export function closedItemFrom(state: unknown): ClosedItem | null {
         eventId: eventId.data,
         name,
         outcome: outcome.data,
-        ...(typeof fields.rescuedRappen === 'number' &&
-        Number.isSafeInteger(fields.rescuedRappen) &&
-        fields.rescuedRappen >= 0
-          ? {
-              rescuedRappen: fields.rescuedRappen,
-              ...(fields.estimated === true ? { estimated: true as const } : {}),
-            }
-          : {}),
         ...(fields.addedToList === true ? { addedToList: true as const } : {}),
       }
     : null;

@@ -1,8 +1,6 @@
 import {
   expiryStatus,
-  rappen,
   soonThresholdFor,
-  startOfMonth,
   StorageLocationSchema,
   type Id,
   type InventoryItemView,
@@ -13,14 +11,12 @@ import { Plus, ShoppingBasket, Undo2 } from 'lucide-react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { useMoney } from '../../app/money';
 import { messages } from '../../app/messages.de-CH';
 import { Button } from '../../ui/Button';
 import { SwipeAction } from '../../ui/SwipeAction';
 import { Card } from '../../ui/Card';
 import { expiryBadge } from '../../ui/expiry-badge';
 import { closedItemFrom } from './closed-item';
-import { factFor } from '../knowledge/food-facts';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { SettingsButton } from '../../ui/SettingsButton';
 import { InventoryItemRow } from './InventoryItemRow';
@@ -57,14 +53,10 @@ const panelId = (location: StorageLocation) => `panel-${location}`;
  * history entry, so it disappears once the person moves on.
  */
 function ClosedNotice() {
-  const { householdId, ids, inventory, shopping, today } = useAppData();
-  const money = useMoney();
+  const { householdId, ids, inventory, shopping } = useAppData();
   const location = useLocation();
   const navigate = useNavigate();
   const closed = closedItemFrom(location.state);
-  // After a confirmed rescue: what it was worth and this month's total (ADR-0042).
-  const rescuedRappen =
-    closed !== null && closed.kind === 'outcome' ? closed.rescuedRappen : undefined;
   const closedKey = (entry: NonNullable<typeof closed>): Id | undefined =>
     entry.kind === 'deleted'
       ? entry.itemId
@@ -73,13 +65,6 @@ function ClosedNotice() {
         : entry.kind === 'receipts'
           ? entry.receiptIds[0]
           : entry.eventId;
-  const month = useLiveQuery(
-    () =>
-      rescuedRappen === undefined
-        ? Promise.resolve(undefined)
-        : inventory['stats.waste']({ householdId, from: startOfMonth(today), to: today }),
-    [householdId, inventory, rescuedRappen, today],
-  );
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   // Tied to the closed entry it answers: the next closed item starts without it.
@@ -190,13 +175,7 @@ function ClosedNotice() {
                   t.select.in[closed.location],
                   closed.outcomeIds.length,
                 )
-              : closed.rescuedRappen !== undefined
-                ? t.rescued(
-                    closed.name,
-                    money.format(rappen(closed.rescuedRappen)),
-                    closed.estimated === true,
-                  )
-                : t.closed[closed.outcome](closed.name);
+              : t.closed[closed.outcome](closed.name);
   if (text === '') {
     return null;
   }
@@ -212,16 +191,6 @@ function ClosedNotice() {
         ) : null}
         {closed?.kind === 'processed' && note === null && closed.addedToListCount !== undefined ? (
           <p className="text-sm">{onListHint(closed.addedToListCount)}</p>
-        ) : null}
-        {closed?.kind === 'outcome' && closed.rescuedRappen !== undefined && note === null ? (
-          <>
-            {month === undefined ? null : (
-              <p className="text-sm">{t.monthSaved(money.format(month.savedRappen))}</p>
-            )}
-            <p className="mt-2 text-sm text-ink-muted">
-              <strong>{messages.knowledge.didYouKnow}</strong> {factFor(closed.eventId)}
-            </p>
-          </>
         ) : null}
       </div>
       {closed === null ? null : (

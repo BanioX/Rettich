@@ -1,21 +1,17 @@
-import { canBeRescued, shouldAskStillGood, type LocalDate } from '@fridgeai/core';
+import { shouldAskStillGood } from '@fridgeai/core';
 import { messages } from '../../app/messages.de-CH';
 
-type Settleable = Parameters<typeof canBeRescued>[0];
+type Settleable = Parameters<typeof shouldAskStillGood>[0];
 
 /** What the selection needs before it is settled with «Verwertet» or «Entsorgt». */
-export function planOutcome<T extends Settleable>(
-  items: readonly T[],
+export function planOutcome(
+  items: readonly Settleable[],
   outcome: 'eaten' | 'wasted',
-  today: LocalDate,
 ): {
-  /** «Ohne Rettich im Abfall gelandet?» is asked once for these (ADR-0039); never for waste. */
-  rescueQuestion: T[];
   /** The calm hint «Ist das noch gut?» belongs in the toast of thrown-away best-before food. */
   askStillGood: boolean;
 } {
   return {
-    rescueQuestion: outcome === 'eaten' ? items.filter((item) => canBeRescued(item, today)) : [],
     askStillGood: outcome === 'wasted' && items.some((item) => shouldAskStillGood(item)),
   };
 }

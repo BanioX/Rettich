@@ -1,3 +1,4 @@
+import { importOneRescue } from './seed-rescue';
 import { AxeBuilder, expect, test } from './test';
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -7,28 +8,16 @@ test.use({ viewport: { width: 390, height: 844 } });
  * has the four tiles, the chart, the Kehricht estimate and the source line. Written, not run by
  * the author: the dispatcher runs the e2e suite.
  */
-test('a rescue shows the Klimabilanz on Start and in the full view', async ({ page }) => {
-  const today = new Intl.DateTimeFormat('de-CH', {
-    timeZone: 'Europe/Zurich',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).format(new Date());
-
+test('a rescue from an old backup shows the Klimabilanz on Start and in the full view', async ({
+  page,
+}) => {
   // Nothing rescued yet: no card on Start.
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Start' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Klimabilanz' })).toHaveCount(0);
 
-  // Yoghurt on its last day, rescued (flow of rescue.spec.ts).
-  await page.goto('/inventory/new');
-  await page.getByLabel('Was ist es?').fill('Joghurt');
-  await page.getByLabel('Haltbar bis').fill(today);
-  await page.getByRole('button', { name: 'Speichern', exact: true }).click();
-  await page.getByRole('link', { name: /Joghurt/ }).click();
-  await page.locator('label').filter({ hasText: 'Ja, gerettet' }).click();
-  await page.getByRole('button', { name: 'Als verwertet speichern' }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Gerettet:' })).toBeVisible();
+  // An old backup with one rescue: the app no longer asks for rescues (ADR-0111).
+  await importOneRescue(page);
 
   // Start: one compact card with weight, CO₂e and water, and a link.
   await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click();

@@ -129,7 +129,7 @@ test('drags the selection onto «Entsorgt»', async ({ page }) => {
   await expectNoSideScroll(page);
 });
 
-test('asks «Ohne Rettich im Abfall gelandet?» for food due today, and «Ja, gerettet» records it', async ({
+test('«Verwertet» asks nothing for food due today and counts it in the ring (ADR-0111)', async ({
   page,
 }) => {
   const today = new Intl.DateTimeFormat('de-CH', {
@@ -149,25 +149,15 @@ test('asks «Ohne Rettich im Abfall gelandet?» for food due today, and «Ja, ge
     .getByRole('button', { name: 'Verwertet' })
     .click();
 
-  // Asked once, and only for the food that was about to go off.
-  const sheet = page.getByRole('alertdialog');
-  await expect(
-    sheet.getByRole('heading', { name: 'Ohne Rettich im Abfall gelandet?' }),
-  ).toBeVisible();
-  await expect(sheet.getByText('Quark', { exact: true })).toBeVisible();
-  await expect(sheet.getByText('Saft', { exact: true })).toHaveCount(0);
-  await expect(sheet.getByRole('radio', { name: 'Nein' })).toBeChecked();
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-
-  await sheet.locator('label').filter({ hasText: 'Ja, gerettet' }).click();
-  await sheet.getByRole('button', { name: 'Als verwertet speichern' }).click();
+  // No question: both are simply verwertet.
   await expect(page.getByRole('status').filter({ hasText: 'verwertet' })).toContainText(
     '2 Artikel verwertet.',
   );
+  await expect(page.getByRole('alertdialog')).toHaveCount(0);
 
   await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click();
-  // The «Bilanz» counts it among the rescued (ADR-0110: figures, no mascot).
-  await expect(page.getByText(/^1 Artikel kurz vor Ablauf/)).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Verwertet: 100 %/ })).toBeVisible();
+  await expect(page.getByText(/gerettet/i)).toHaveCount(0);
 });
 
 test('«Löschen» removes a wrong entry without an outcome, and «Rückgängig» restores it', async ({
@@ -186,7 +176,7 @@ test('«Löschen» removes a wrong entry without an outcome, and «Rückgängig�
 
   const toast = page.getByRole('status').filter({ hasText: 'gelöscht' });
   await expect(toast).toContainText('2 Artikel gelöscht.');
-  // No rescue question, and both items left the list.
+  // No question, and both items left the list.
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Testbuch/ })).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Probeartikel/ })).toHaveCount(0);
