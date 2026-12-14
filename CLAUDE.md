@@ -24,6 +24,7 @@ Karte für alle KI-Werkzeuge: [`AGENTS.md`](AGENTS.md) · SWELP (Darf, Tut, Lern
 7. **Tempo:** Claude baut ohne Rückfrage weiter und optimiert, bis das Limit erreicht ist (Alban, 6.11.2026). Die Grenzen aus Punkt 5 gelten weiter.
 8. **Lokal zuerst prüfen** (Repo öffentlich seit 11.11.2026, GitHub Actions damit gratis; ADR-0049): jeden Push lokal vollständig prüfen, wenige Pushes pro PR, gestapelte PRs nur wenn nötig, main nicht ohne Grund in Branches mergen. Reine Doku-PRs überspringen Tests und E2E automatisch.
 9. **Wenig technische Schulden** (Alban, 7.11.2026): Nebenwirkungen in [`docs/swelp/nebenwirkungen.md`](docs/swelp/nebenwirkungen.md) (Test prüft), bewusste Abkürzungen in [`docs/schulden.md`](docs/schulden.md), Lektionen in [`docs/swelp/lernbuch.md`](docs/swelp/lernbuch.md), Begriffe im [Glossar](docs/glossar.md). Lieber eine Schuld eintragen als sie verschweigen.
+10. **Neu bauen statt flicken** (Alban, 14.12.2026): Ist neu bauen effizienter als ersetzen, wird neu gebaut, zum Beispiel ein Text, ein Bild oder eine Farbskala von Grund auf statt Stück für Stück umgeschrieben. Technische Namen (ADR-0032) bleiben trotzdem.
 
 ## Pflege-Rhythmus (macht immer Claude, nie Alban – ADR-0017)
 - **Jeder PR:** Conventional-Commit-Titel; README und Plan-Status nachführen, wenn sich Sichtbares ändert.
