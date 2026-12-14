@@ -24,8 +24,8 @@ export function Switch({ checked, onChange, labelledBy, describedBy, disabled }:
       onClick={() => {
         onChange(!checked);
       }}
-      className={`relative h-8 w-14 shrink-0 rounded-full border transition-colors after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50 ${
-        checked ? 'border-brand-700 bg-brand-700' : 'border-line bg-surface-muted'
+      className={`relative h-8 w-14 shrink-0 rounded-full border transition-colors after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50 ${
+        checked ? 'border-brand-500 bg-brand-500' : 'border-line bg-surface-muted'
       }`}
     >
       <span

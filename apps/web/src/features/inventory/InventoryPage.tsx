@@ -488,7 +488,7 @@ export function InventoryPage() {
                 }}
                 className={`flex min-h-12 min-w-0 flex-col items-center justify-center rounded-[0.625rem] px-1 text-center text-[0.8125rem] leading-tight hyphens-calm transition-colors ${
                   active
-                    ? 'bg-brand-700 font-semibold text-white shadow-card'
+                    ? 'bg-brand-500 font-semibold text-white shadow-card'
                     : 'font-medium text-ink hover:bg-surface'
                 }`}
               >
@@ -533,7 +533,7 @@ export function InventoryPage() {
             <p className="text-ink-muted">{t.empty}</p>
             <Link
               to={`/inventory/new?location=${selected}`}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-700 px-5 font-semibold text-white transition-colors hover:bg-brand-800 active:bg-brand-900"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-500 px-5 font-semibold text-white transition-colors hover:bg-brand-600 active:bg-brand-700"
             >
               <Plus size={20} aria-hidden="true" />
               {t.add}

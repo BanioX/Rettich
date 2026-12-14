@@ -67,7 +67,7 @@ export function SpotsPage() {
             placeholder={t.searchPlaceholder}
             autoComplete="off"
             enterKeyHint="search"
-            className="min-h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-lg outline-none focus:border-brand-600"
+            className="min-h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-lg outline-none focus:border-brand-500"
           />
         </div>
       </div>

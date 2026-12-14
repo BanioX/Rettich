@@ -223,7 +223,7 @@ export function ProcessPage() {
                   setSearch(event.target.value);
                 }}
                 autoComplete="off"
-                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 outline-none focus:border-brand-600"
+                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 outline-none focus:border-brand-500"
               />
             </div>
             {visible.length === 0 ? (
@@ -240,11 +240,11 @@ export function ProcessPage() {
                         onClick={() => {
                           toggle(item.id);
                         }}
-                        className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600"
+                        className="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500"
                       >
                         <span
                           aria-hidden="true"
-                          className={`grid size-6 shrink-0 place-items-center rounded-full ${chosen ? 'bg-brand-700 text-white' : 'border border-line'}`}
+                          className={`grid size-6 shrink-0 place-items-center rounded-full ${chosen ? 'bg-brand-500 text-white' : 'border border-line'}`}
                         >
                           {chosen ? <Check size={14} /> : null}
                         </span>
@@ -318,7 +318,7 @@ export function ProcessPage() {
               autoComplete="off"
               placeholder={t.namePlaceholder}
               aria-invalid={tried && problem === 'name'}
-              className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 outline-none focus:border-brand-600"
+              className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 outline-none focus:border-brand-500"
             />
           </div>
         )}

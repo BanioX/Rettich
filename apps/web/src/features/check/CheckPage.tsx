@@ -175,7 +175,7 @@ export function CheckPage() {
           {onListText === undefined ? null : <p>{onListText}</p>}
           <Link
             to="/"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-700 px-5 font-semibold text-white transition-colors hover:bg-brand-800 active:bg-brand-900"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-500 px-5 font-semibold text-white transition-colors hover:bg-brand-600 active:bg-brand-700"
           >
             {t.toToday}
           </Link>
@@ -254,7 +254,7 @@ function CheckCard({
           className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-muted"
         >
           <div
-            className="h-full rounded-full bg-brand-600 transition-[width]"
+            className="h-full rounded-full bg-brand-500 transition-[width]"
             style={{ width: `${String(Math.round(((step - 1) / total) * 100))}%` }}
           />
         </div>

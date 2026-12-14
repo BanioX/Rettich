@@ -157,12 +157,12 @@ export function TodayPage() {
       {simple ? (
         <Link
           to="/add/photo"
-          className="flex min-h-16 items-center gap-4 rounded-2xl bg-brand-700 px-5 py-3 text-white transition-colors hover:bg-brand-800"
+          className="flex min-h-16 items-center gap-4 rounded-2xl bg-brand-500 px-5 py-3 text-white transition-colors hover:bg-brand-600"
         >
           <Camera size={28} aria-hidden="true" />
           <span>
             <span className="block text-lg font-semibold">{t.simple.shop}</span>
-            <span className="block text-sm text-white/85">{t.simple.shopHint}</span>
+            <span className="block text-sm text-white">{t.simple.shopHint}</span>
           </span>
         </Link>
       ) : null}

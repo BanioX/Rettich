@@ -34,7 +34,7 @@ export function CalendarButton({
   label?: string;
 }) {
   return (
-    <div className="relative flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-line bg-surface text-brand-700 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600 hover:bg-surface-muted">
+    <div className="relative flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-line bg-surface text-brand-700 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-500 hover:bg-surface-muted">
       <CalendarDays size={22} aria-hidden="true" />
       <input
         type="date"

@@ -11,9 +11,9 @@ test('dark mode: the main screens pass the accessibility check, contrast include
   await page.getByRole('button', { name: 'Speichern', exact: true }).click();
   await expect(page.getByRole('link', { name: /Vollmilch/ })).toBeVisible();
 
-  // The ground really is dark.
+  // The ground really is the black of the house (ADR-0113).
   const ground = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(ground).toBe('rgb(11, 12, 14)');
+  expect(ground).toBe('rgb(0, 0, 0)');
 
   for (const path of [
     '/',

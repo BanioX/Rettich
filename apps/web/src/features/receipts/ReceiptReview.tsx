@@ -228,7 +228,7 @@ export function ReceiptReview({
             onChange={() => {
               onExcludedChange(!excluded);
             }}
-            className="size-6 shrink-0 accent-brand-700"
+            className="size-6 shrink-0 accent-brand-500"
           />
           {t.exclude}
         </label>
@@ -242,9 +242,9 @@ export function ReceiptReview({
             {SHOPS.map((shop) => (
               <label
                 key={shop}
-                className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-600 ${
+                className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-500 ${
                   receipt.retailer === shop
-                    ? 'border-brand-700 bg-brand-50 text-brand-800'
+                    ? 'border-brand-500 bg-brand-50 text-brand-800'
                     : 'border-line bg-surface text-ink'
                 }`}
               >
@@ -292,7 +292,7 @@ export function ReceiptReview({
                         }
                         onChange({ ...review, chosen });
                       }}
-                      className="size-6 shrink-0 accent-brand-700"
+                      className="size-6 shrink-0 accent-brand-500"
                     />
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 block font-semibold break-words">

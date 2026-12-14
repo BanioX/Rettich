@@ -3,9 +3,9 @@ import { Archive, Package, Refrigerator, Snowflake, type LucideIcon } from 'luci
 
 export const locationStyle: Record<StorageLocation, { icon: LucideIcon; classes: string }> = {
   fridge: { icon: Refrigerator, classes: 'bg-brand-50 text-brand-700' },
-  freezer: { icon: Snowflake, classes: 'bg-ice-bg text-ice' },
-  pantry: { icon: Package, classes: 'bg-wheat-bg text-wheat' },
-  reserve: { icon: Archive, classes: 'bg-olive-bg text-olive' },
+  freezer: { icon: Snowflake, classes: 'bg-surface-muted text-ink-muted' },
+  pantry: { icon: Package, classes: 'bg-surface-muted text-ink-muted' },
+  reserve: { icon: Archive, classes: 'bg-surface-muted text-ink-muted' },
 };
 
 interface LocationTileProps {

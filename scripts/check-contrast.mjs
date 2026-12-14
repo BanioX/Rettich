@@ -25,8 +25,8 @@ const PAIRS = [
   ...['text-brand-600', 'text-brand-700', 'text-brand-800', 'text-brand-900'].flatMap((fg) =>
     ['bg-oat', 'bg-surface', 'bg-brand-50'].map((bg) => ['Akzent als Schrift', fg, bg, TEXT]),
   ),
-  ['Knopf', 'text-white', 'bg-brand-700', TEXT],
-  ['Knopf, gedrückt', 'text-white', 'bg-brand-800', TEXT],
+  ['Knopf', 'text-white', 'bg-brand-500', TEXT],
+  ['Knopf, gedrückt', 'text-white', 'bg-brand-600', TEXT],
   ['Dunkle Karte', 'text-white', 'bg-onyx', TEXT],
   ['Dunkle Karte, Nebentext', 'text-silver', 'bg-onyx', TEXT],
   ['Bald', 'text-soon', 'bg-soon-bg', TEXT],
@@ -34,10 +34,9 @@ const PAIRS = [
   ...['bg-today-bg', 'bg-surface', 'bg-oat'].map((bg) => ['Heute', 'text-today', bg, TEXT]),
   ['Entsorgt', 'text-danger', 'bg-surface', TEXT],
   ['Entsorgt, Fläche', 'text-white', 'bg-danger', TEXT],
-  ['Tiefkühler', 'text-ice', 'bg-ice-bg', TEXT],
-  ['Vorratsschrank', 'text-wheat', 'bg-wheat-bg', TEXT],
-  ['Notvorrat', 'text-olive', 'bg-olive-bg', TEXT],
-  ...['bg-oat', 'bg-surface'].map((bg) => ['Fokusring, Feldrand', 'outline-brand-600', bg, EDGE]),
+  ...['bg-oat', 'bg-surface'].map((bg) => ['Fokusring, Feldrand', 'outline-brand-500', bg, EDGE]),
+  ['Gewähltes Segment auf der Spur', 'bg-brand-500', 'bg-surface-muted', EDGE],
+  ['Gewählter Knopf auf der Seite', 'bg-brand-500', 'bg-oat', EDGE],
 ];
 
 // Comments go first: they would otherwise stick to the selector that follows them.

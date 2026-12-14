@@ -5,7 +5,7 @@ import type { Tone } from '../../ui/tones';
 
 /**
  * A small drawing kit for the PDF report (ADR-0030) in the app's own design language
- * (docs/design.md): silver ground, white cards without borders and with a soft shadow, Smaragd
+ * (docs/design.md): silver ground, white cards without borders and with a soft shadow, blue
  * for what matters, the same status chips as the app and the food pictures of the app, and the
  * receipt paper of the cover. Vector
  * only, except the pictures the device draws (logo, food pictures). Everything lines up on one axis and
@@ -15,33 +15,32 @@ export type Rgb = readonly [number, number, number];
 
 /** Colours of docs/design.md (ADR-0035). */
 export const PDF_COLOR = {
-  smaragd: [19, 94, 66],
-  smaragdDeep: [13, 74, 51],
-  smaragdMid: [89, 168, 132],
-  smaragdSoft: [180, 224, 202],
-  smaragdTint: [238, 249, 243],
-  onyx: [13, 16, 18],
-  onyxRaised: [43, 47, 52],
-  ink: [20, 22, 26],
-  muted: [91, 97, 104],
-  line: [219, 222, 226],
-  oat: [243, 244, 246],
-  surfaceMuted: [233, 235, 237],
-  silver: [186, 190, 196],
+  /** The blue of ONESTRAND (brand-500) for fills, brand-700 for text (ADR-0113). */
+  blue: [10, 108, 255],
+  blueText: [6, 71, 184],
+  blueDeep: [0, 57, 144],
+  blueMid: [90, 162, 255],
+  blueSoft: [188, 213, 254],
+  blueTint: [241, 246, 254],
+  onyx: [5, 7, 11],
+  onyxRaised: [31, 36, 45],
+  ink: [10, 12, 16],
+  muted: [86, 93, 104],
+  line: [216, 220, 226],
+  oat: [242, 244, 247],
+  surfaceMuted: [232, 235, 239],
+  silver: [197, 202, 210],
   today: [166, 58, 34],
   white: [255, 255, 255],
 } as const satisfies Record<string, Rgb>;
 
 /** The chip tones of `ui/tones.ts`, as text and fill colour. */
 export const TONE_COLOR: Record<Tone, { text: Rgb; fill: Rgb }> = {
-  fresh: { text: [19, 94, 66], fill: [238, 249, 243] },
+  fresh: { text: [6, 71, 184], fill: [241, 246, 254] },
   soon: { text: [138, 75, 15], fill: [255, 241, 223] },
   today: { text: [166, 58, 34], fill: [253, 235, 230] },
   danger: { text: [255, 255, 255], fill: [179, 38, 30] },
-  ice: { text: [42, 107, 140], fill: [230, 243, 248] },
-  wheat: { text: [138, 95, 20], fill: [248, 240, 220] },
-  olive: { text: [79, 93, 39], fill: [236, 238, 224] },
-  neutral: { text: [91, 97, 104], fill: [233, 235, 237] },
+  neutral: { text: [86, 93, 104], fill: [232, 235, 239] },
 };
 
 /** Pictures the device can draw for the PDF (see `pdf-assets.ts`); both are optional. */

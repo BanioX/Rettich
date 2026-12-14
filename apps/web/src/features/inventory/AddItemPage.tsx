@@ -63,7 +63,7 @@ const boughtOptions = [
 ];
 const sortedCategories = [...CATEGORIES].sort((a, b) => a.name.de.localeCompare(b.name.de, 'de'));
 const fieldClass = (invalid: boolean, width = 'w-full') =>
-  `min-h-12 ${width} rounded-xl border bg-surface px-4 text-lg outline-none focus:border-brand-600 ${
+  `min-h-12 ${width} rounded-xl border bg-surface px-4 text-lg outline-none focus:border-brand-500 ${
     invalid ? 'border-today' : 'border-line'
   }`;
 
@@ -624,7 +624,7 @@ export function AddItemPage() {
                           }}
                           className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors ${
                             selected
-                              ? 'border-brand-700 bg-brand-700 text-white'
+                              ? 'border-brand-500 bg-brand-500 text-white'
                               : 'border-line bg-surface text-ink hover:bg-surface-muted'
                           }`}
                         >
@@ -642,9 +642,9 @@ export function AddItemPage() {
                 {locationOrder.map((option) => (
                   <label
                     key={option}
-                    className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-1 text-center text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-brand-600 ${
+                    className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-1 text-center text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-brand-500 ${
                       option === location
-                        ? 'bg-brand-700 font-semibold text-white shadow-card'
+                        ? 'bg-brand-500 font-semibold text-white shadow-card'
                         : 'font-medium text-ink hover:bg-surface'
                     }`}
                   >
