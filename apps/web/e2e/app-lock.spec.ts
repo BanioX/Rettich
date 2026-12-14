@@ -26,7 +26,9 @@ test('app lock: on → reload → locked without app content → unlock → cont
   await expect(lockSwitch).toBeChecked();
 
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: 'Rettich ist gesperrt' })).toBeFocused();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Onestrand Food ist gesperrt' }),
+  ).toBeFocused();
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await expect(page.getByRole('link')).toHaveCount(0);
   await expect(page.getByText('Mit Face ID, Touch ID oder deinem Code')).toBeVisible();

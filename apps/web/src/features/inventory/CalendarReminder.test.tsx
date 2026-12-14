@@ -38,7 +38,7 @@ describe('CalendarReminder', () => {
     expect(blob?.type).toBe('text/calendar;charset=utf-8');
     const text = await blob?.text();
     expect(text).toContain('DTSTART;TZID=Europe/Zurich:20261116T180000');
-    expect(text).toContain('SUMMARY:Rettich: Joghurt Nature läuft morgen ab');
+    expect(text).toContain('SUMMARY:Onestrand Food: Joghurt Nature läuft morgen ab');
     expect(text).toContain('DESCRIPTION:Kühlschrank. Haltbar bis 17.11.2026.');
   });
 
@@ -48,7 +48,7 @@ describe('CalendarReminder', () => {
   });
 
   it('names the file in plain letters', () => {
-    expect(calendarFileName('Crème fraîche 25%')).toBe('rettich-creme-fraiche-25.ics');
-    expect(calendarFileName('***')).toBe('rettich-erinnerung.ics');
+    expect(calendarFileName('Crème fraîche 25%')).toBe('onestrand-food-creme-fraiche-25.ics');
+    expect(calendarFileName('***')).toBe('onestrand-food-erinnerung.ics');
   });
 });

@@ -1,6 +1,6 @@
 # ADR-0032: Die App heisst «Rettich»
 
-- **Status:** angenommen
+- **Status:** angenommen; der sichtbare Name ist abgelöst durch [ADR-0112](0112-onestrand-food.md) (14.12.2026), die technischen Namen gelten weiter
 - **Datum:** 2026-11-07
 
 ## Kontext

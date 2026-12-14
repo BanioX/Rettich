@@ -1,3 +1,5 @@
+import { brand } from '@fridgeai/core';
+
 /** What a «noch …» text may need besides the missing number. */
 export interface MissingExtra {
   amount: string;
@@ -6,7 +8,7 @@ export interface MissingExtra {
 }
 
 export const messages = {
-  appName: 'Rettich',
+  appName: brand.name,
   navLabel: 'Hauptnavigation',
   nav: {
     start: 'Start',
@@ -35,16 +37,16 @@ export const messages = {
     settings: 'Einstellungen',
   },
   placeholder: 'Kommt bald.',
-  loading: 'Rettich wird geladen …',
+  loading: 'Wird geladen …',
   errors: {
     title: 'Da ist etwas schiefgelaufen',
-    text: 'Lade Rettich bitte neu. Deine Daten bleiben auf dem Gerät erhalten.',
+    text: 'Lade die App bitte neu. Deine Daten bleiben auf dem Gerät erhalten.',
     updating: 'Neue Version',
-    updatingText: 'Rettich wurde aktualisiert und lädt neu. Einen Moment.',
+    updatingText: 'Die App wurde aktualisiert und lädt neu. Einen Moment.',
     reload: 'Neu laden',
     home: 'Zur Startseite',
     storage:
-      'Der lokale Speicher ist nicht verfügbar. Ist der private Modus aktiv? Rettich braucht ihn, um deinen Vorrat zu speichern.',
+      'Der lokale Speicher ist nicht verfügbar. Ist der private Modus aktiv? Die App braucht ihn, um deinen Vorrat zu speichern.',
   },
   defaults: { householdName: 'Mein Haushalt', memberName: 'Ich' },
   expiry: {
@@ -108,7 +110,7 @@ export const messages = {
     /** «Einfach» (ADR-0099): the bare minimum on Start. */
     simple: {
       empty:
-        'Heute läuft nichts ab. Erfasse deinen nächsten Einkauf, dann sagt Rettich dir, was zuerst dran ist.',
+        'Heute läuft nichts ab. Erfasse deinen nächsten Einkauf, dann siehst du hier, was zuerst dran ist.',
       shop: 'Einkauf erfassen',
       shopHint: 'Quittung oder Barcode fotografieren',
     },
@@ -134,27 +136,27 @@ export const messages = {
     showAll: (count: number) => `Alle anzeigen (${String(count)})`,
     /** Start before the first item (Alban, 8.11.2026). */
     intro: {
-      eyebrow: 'Willkommen bei Rettich',
+      eyebrow: `Willkommen bei ${brand.name}`,
       title: 'Wirf kein Geld in den Abfall.',
-      text: 'Rettich weiss, was du zu Hause hast, was bald abläuft und was im Abfall landet. Alles bleibt auf deinem Gerät.',
+      text: 'Hier siehst du, was du zu Hause hast, was bald abläuft und was im Abfall landet. Alles bleibt auf deinem Gerät.',
       receipt: 'Quittung hochladen',
       photo: 'Foto aufnehmen',
       barcode: 'Barcode scannen',
       item: 'Artikel erfassen',
       waysLabel: 'Weitere Wege in den Vorrat',
-      howTitle: 'So funktioniert Rettich',
+      howTitle: 'So funktioniert es',
       steps: [
         {
           title: 'Quittung hochladen',
-          text: 'Das PDF aus der Coop- oder Migros-App, ein Screenshot oder ein Foto. Rettich liest Artikel, Preise und Laden.',
+          text: 'Das PDF aus der Coop- oder Migros-App, ein Screenshot oder ein Foto. Die App liest Artikel, Preise und Laden.',
         },
         {
           title: 'Vorrat im Blick',
-          text: 'Das Ablaufdatum schätzt Rettich nach Kategorie. Was bald abläuft, steht hier zuoberst.',
+          text: 'Das Ablaufdatum wird nach Kategorie geschätzt. Was bald abläuft, steht hier zuoberst.',
         },
         {
           title: 'Verwerten statt entsorgen',
-          text: 'Wisch nach links, wenn du etwas verwertet hast, nach rechts, wenn du es entsorgt hast. Rettich zeigt dir, was im Abfall landet.',
+          text: 'Wisch nach links, wenn du etwas verwertet hast, nach rechts, wenn du es entsorgt hast. Die Bilanz zeigt dir, was im Abfall landet.',
         },
       ],
     },
@@ -185,7 +187,7 @@ export const messages = {
   check: {
     /** The row on Start when the weekly check is due. */
     rowDetail: 'Ist alles noch da? Etwa 30 Sekunden',
-    intro: 'Ein Tipp pro Artikel. Was weg ist, zählt Rettich mit.',
+    intro: 'Ein Tipp pro Artikel. Was weg ist, zählt mit.',
     progress: (step: number, total: number) => `${String(step)} von ${String(total)}`,
     question: 'Ist das noch da?',
     still: 'Noch da',
@@ -525,7 +527,7 @@ export const messages = {
     more: 'Gefundene Produkte',
     searching: 'Suche …',
     picked: (name: string) => `Übernommen: ${name}.`,
-    none: 'Nichts gefunden. Erfasse es einfach von Hand, beim nächsten Mal kennt Rettich es.',
+    none: 'Nichts gefunden. Erfasse es einfach von Hand, beim nächsten Mal ist es bekannt.',
     unavailable:
       'Die Produktsuche ist gerade nicht erreichbar (offline oder zu viele Suchen). Erfasse es von Hand oder versuch es gleich nochmals.',
     retry: 'Nochmals suchen',
@@ -637,7 +639,7 @@ export const messages = {
     /** A reminder in the phone's calendar on the evening before (ADR-0090). */
     calendar: 'Im Kalender erinnern',
     calendarHint: 'Am Abend vorher um 18 Uhr, als Termin in deinem Kalender.',
-    calendarTitle: (name: string) => `Rettich: ${name} läuft morgen ab`,
+    calendarTitle: (name: string) => `${brand.name}: ${name} läuft morgen ab`,
     calendarText: (place: string, date: string) => `${place}. Haltbar bis ${date}.`,
     moved: (date: string) => `Verschoben. Neu haltbar bis ${date}.`,
     failed: 'Das hat nicht geklappt. Bitte versuch es nochmals.',
@@ -737,13 +739,13 @@ export const messages = {
     imageCredit: 'Bild: Open Food Facts (CC BY-SA)',
     photo: {
       missing:
-        'Nährwerte fehlen. Fotografiere die Nährwerttabelle auf der Packung oder wähle einen Screenshot, z. B. von Migipedia oder coop.ch. Rettich liest sie auf deinem Gerät.',
+        'Nährwerte fehlen. Fotografiere die Nährwerttabelle auf der Packung oder wähle einen Screenshot, z. B. von Migipedia oder coop.ch. Gelesen wird auf deinem Gerät.',
       choose: 'Foto oder Screenshot wählen',
       reading: 'Bild wird gelesen, das dauert ein paar Sekunden …',
       tooLarge: 'Die Datei ist zu gross (höchstens 15 MB).',
       notFound: 'Keine Nährwerttabelle erkannt. Versuch ein scharfes Bild nur von der Tabelle.',
       failed: 'Das Bild konnte nicht gelesen werden. Versuch es noch einmal.',
-      preview: 'Das hat Rettich gelesen. Stimmt es mit der Packung überein?',
+      preview: 'Das wurde gelesen. Stimmt es mit der Packung überein?',
       save: 'Speichern',
       discard: 'Verwerfen',
       saveFailed: 'Das Speichern hat nicht geklappt. Versuch es noch einmal.',
@@ -884,7 +886,7 @@ export const messages = {
       servings: 'Portionen',
       ingredients: 'Zutaten',
       ingredientsHint:
-        'Eine Zutat pro Zeile, zum Beispiel «200 g Hörnli». Du kannst ein Rezept einfach einfügen: Aufzählungszeichen und Nummern entfernt Rettich.',
+        'Eine Zutat pro Zeile, zum Beispiel «200 g Hörnli». Du kannst ein Rezept einfach einfügen: Aufzählungszeichen und Nummern fallen weg.',
       steps: 'Schritte',
       stepsHint: 'Ein Schritt pro Zeile.',
       save: 'Speichern',
@@ -919,8 +921,8 @@ export const messages = {
         text: 'Möglichst frisch einfrieren, gut verpackt und mit Datum. Im Kühlschrank auftauen. Rohes, das aufgetaut ist, nicht wieder einfrieren, gekocht geht es wieder.',
       },
     ],
-    /** «Rettich im Alltag»: what each newer feature is and where to find it. */
-    everydayTitle: 'Rettich im Alltag',
+    /** «Im Alltag»: what each newer feature is and where to find it. */
+    everydayTitle: 'Im Alltag',
     everyday: [
       {
         title: 'Verarbeiten und Reste',
@@ -940,11 +942,11 @@ export const messages = {
       },
       {
         title: 'Abzeichen',
-        text: 'Abzeichen gibt es fürs Retten, Kochen und Planen, nie fürs Einkaufen. Rettich rechnet sie auf dem Gerät aus deinen Daten aus. Du findest sie unter «Mehr».',
+        text: 'Abzeichen gibt es fürs Retten, Kochen und Planen, nie fürs Einkaufen. Sie werden auf dem Gerät aus deinen Daten berechnet. Du findest sie unter «Mehr».',
       },
       {
         title: 'Klimabilanz',
-        text: 'Sie zeigt, wie viel CO₂e, Wasser und Fläche in der Herstellung dessen steckte, was du gerettet hast. Die Werte stammen aus einer Studie und sind Schätzungen. Unter «Mehr» bei «Klimabilanz» steht, wie Rettich rechnet.',
+        text: 'Sie zeigt, wie viel CO₂e, Wasser und Fläche in der Herstellung dessen steckte, was du gerettet hast. Die Werte stammen aus einer Studie und sind Schätzungen. Unter «Mehr» bei «Klimabilanz» steht, wie gerechnet wird.',
       },
       {
         title: 'Auswählen und Töpfe',
@@ -952,15 +954,15 @@ export const messages = {
       },
       {
         title: 'Foto aufnehmen',
-        text: 'Fotografiere eine Packung oder eine Quittung. Rettich erkennt, was es ist, und liest auf dem Gerät Name, Menge, Datum und einen Barcode. Bei einer Packung wählst du aus bis zu drei Vorschlägen. Frisches ohne Etikett tippst du ein.',
+        text: 'Fotografiere eine Packung oder eine Quittung. Die App erkennt, was es ist, und liest auf dem Gerät Name, Menge, Datum und einen Barcode. Bei einer Packung wählst du aus bis zu drei Vorschlägen. Frisches ohne Etikett tippst du ein.',
       },
       {
         title: 'Datum fotografieren',
-        text: 'Beim Erfassen kannst du das Datum auf der Packung fotografieren. Rettich liest es auf dem Gerät und speichert das Foto nicht.',
+        text: 'Beim Erfassen kannst du das Datum auf der Packung fotografieren. Die App liest es auf dem Gerät und speichert das Foto nicht.',
       },
       {
         title: 'Ferien-Check',
-        text: 'Vor den Ferien zeigt dir Rettich unter «Mehr», was bis zu deiner Rückkehr abläuft. Was sich einfrieren lässt, legst du mit einem Tipp in den Tiefkühler.',
+        text: 'Vor den Ferien siehst du unter «Mehr», was bis zu deiner Rückkehr abläuft. Was sich einfrieren lässt, legst du mit einem Tipp in den Tiefkühler.',
       },
       {
         title: 'Im Blick',
@@ -972,27 +974,27 @@ export const messages = {
       },
       {
         title: 'Nährwerte bei Frischem',
-        text: 'Frisches wie Pouletbrust, Rindshack oder Äpfel hat kein Etikett. Rettich zeigt dafür Durchschnittswerte aus der Schweizer Nährwertdatenbank des BLV und schreibt «geschätzt» dazu. Fotografierst du eine Nährwerttabelle, gelten deren Werte.',
+        text: 'Frisches wie Pouletbrust, Rindshack oder Äpfel hat kein Etikett. Die App zeigt dafür Durchschnittswerte aus der Schweizer Nährwertdatenbank des BLV und schreibt «geschätzt» dazu. Fotografierst du eine Nährwerttabelle, gelten deren Werte.',
       },
       {
         title: 'Was von der Packung übrig ist',
-        text: 'Bei Stückware wie Eiern oder Käsescheiben zeigt die Artikelseite einen Ring mit einem Teil pro Stück, zum Beispiel «7 von 10 übrig». Tippst du auf den Ring, ist ein Stück verwertet; hältst du ihn gedrückt, kannst du ein Stück entsorgen oder das letzte zurücklegen. Käsescheiben zählt Rettich als Packung: Ein Wisch in der Liste nimmt die ganze Packung, der Ring eine Scheibe.',
+        text: 'Bei Stückware wie Eiern oder Käsescheiben zeigt die Artikelseite einen Ring mit einem Teil pro Stück, zum Beispiel «7 von 10 übrig». Tippst du auf den Ring, ist ein Stück verwertet; hältst du ihn gedrückt, kannst du ein Stück entsorgen oder das letzte zurücklegen. Käsescheiben zählen als Packung: Ein Wisch in der Liste nimmt die ganze Packung, der Ring eine Scheibe.',
       },
       {
         title: 'Sicherung mit Passwort',
-        text: 'Beim Export kannst du «Mit Passwort schützen» wählen. Rettich verschlüsselt die Datei auf dem Gerät, beim Import fragt es nach dem Passwort. Ohne Passwort lässt sich die Datei nicht öffnen.',
+        text: 'Beim Export kannst du «Mit Passwort schützen» wählen. Die App verschlüsselt die Datei auf dem Gerät und fragt beim Import nach dem Passwort. Ohne Passwort lässt sich die Datei nicht öffnen.',
       },
       {
         title: 'App-Sperre',
-        text: 'In den Einstellungen (Zahnrad oben rechts) kannst du Rettich unter «Deine Daten» sperren. Dann öffnet es sich erst nach Face ID, Touch ID oder dem Code deines Geräts. Das prüft das Gerät selbst, ohne Server.',
+        text: 'In den Einstellungen (Zahnrad oben rechts) kannst du die App unter «Deine Daten» sperren. Dann öffnet sie sich erst nach Face ID, Touch ID oder dem Code deines Geräts. Das prüft das Gerät selbst, ohne Server.',
       },
       {
-        title: 'Teilen an Rettich',
-        text: 'Auf Android steht Rettich im Teilen-Menü: Teilst du einen Text, etwa einen Einkaufszettel aus einer Nachricht, landet er bei «Nachkaufen», und ein Tipp auf «Auf die Liste» übernimmt ihn. Lange drücken auf das Rettich-Symbol öffnet die Einkaufsliste, die Quittung, «Erfassen» oder den Kühlschrank-Check direkt.',
+        title: `Teilen an ${brand.name}`,
+        text: 'Auf Android steht die App im Teilen-Menü: Teilst du einen Text, etwa einen Einkaufszettel aus einer Nachricht, landet er bei «Nachkaufen», und ein Tipp auf «Auf die Liste» übernimmt ihn. Lange drücken auf das App-Symbol öffnet die Einkaufsliste, die Quittung, «Erfassen» oder den Kühlschrank-Check direkt.',
       },
       {
         title: 'Funktionen',
-        text: 'Rettich startet «Erweitert», mit allem. In den Einstellungen (Zahnrad oben rechts) wählst du unter «Funktionen» «Normal» oder «Einfach»: nur der Einkauf und was du heute retten solltest. Unter «Erweitert» schaltest du jede Gruppe einzeln. Ausblenden löscht nichts.',
+        text: 'Die App startet «Erweitert», mit allem. In den Einstellungen (Zahnrad oben rechts) wählst du unter «Funktionen» «Normal» oder «Einfach»: nur der Einkauf und was du heute retten solltest. Unter «Erweitert» schaltest du jede Gruppe einzeln. Ausblenden löscht nichts.',
       },
     ],
     guideTitle: 'Haltbarkeit A–Z',
@@ -1051,7 +1053,7 @@ export const messages = {
   /** «Abzeichen» (docs/abzeichen.md, ADR-0054): names as in the catalogue, said calmly. */
   achievements: {
     intro:
-      'Abzeichen gibt es fürs Retten, Kochen und Planen, nie fürs Einkaufen. Rettich rechnet sie aus deinen Daten auf dem Gerät aus.',
+      'Abzeichen gibt es fürs Retten, Kochen und Planen, nie fürs Einkaufen. Sie werden aus deinen Daten auf dem Gerät berechnet.',
     startTitle: 'Abzeichen',
     startAll: 'Alle Abzeichen',
     families: {
@@ -1089,7 +1091,7 @@ export const messages = {
       frugal: 'Ein abgeschlossener Monat mit weniger als 5 % entsorgt, nach Wert.',
       'nothing-wasted': 'Ein abgeschlossener Monat ganz ohne Entsorgtes.',
       progress: 'Ein Monat mit weniger Entsorgtem als in deinem ersten Monat.',
-      'year-end': 'Ein Jahr mit Rettich, ab dem ersten Abschluss.',
+      'year-end': 'Ein Jahr dabei, ab dem ersten Abschluss.',
       'at-the-stove': 'Rezepte gekocht.',
       bakery: 'Etwas gebacken.',
       'leftover-kitchen': 'Reste verwertet.',
@@ -1135,9 +1137,9 @@ export const messages = {
   more: {
     /** The two groups of «Mehr» (ADR-0076, ADR-0098). */
     groups: { daily: 'Im Alltag', balance: 'Bilanz' },
-    install: 'Rettich als App',
+    install: `${brand.name} als App`,
     installIos:
-      'In Safari unten auf «Teilen» tippen, dann «Zum Home-Bildschirm». Danach startet Rettich wie eine App, auch offline.',
+      'In Safari unten auf «Teilen» tippen, dann «Zum Home-Bildschirm». Danach startet sie wie jede andere App, auch offline.',
     installOther: 'Im Browser-Menü «App installieren» oder «Zum Startbildschirm» wählen.',
     /** The last fridge check, counted in days (null: there was none on this device). */
     checkDetail: (days: number | null) =>
@@ -1177,7 +1179,7 @@ export const messages = {
   /** «Funktionen» (ADR-0095, ADR-0099): Einfach, Normal, Erweitert; every extra group switchable. */
   extras: {
     intro:
-      'Wähle, wie viel Rettich zeigt. Du kannst jederzeit wechseln. Ausblenden löscht nichts: Deine Daten bleiben und sind in der Sicherung.',
+      'Wähle, wie viel die App zeigt. Du kannst jederzeit wechseln. Ausblenden löscht nichts: Deine Daten bleiben und sind in der Sicherung.',
     levelTitle: 'Umfang',
     levels: {
       simple: {
@@ -1216,8 +1218,7 @@ export const messages = {
   /** «Ferien-Check» (ADR-0069): what runs out while the person is away, freeze or use up. */
   vacation: {
     title: 'Ferien-Check',
-    intro:
-      'Sag, wann du weggehst und wann du zurück bist. Rettich zeigt dir, was bis dahin abläuft.',
+    intro: 'Sag, wann du weggehst und wann du zurück bist. Du siehst, was bis dahin abläuft.',
     leave: 'Weg ab',
     back: 'Zurück am',
     badOrder: 'Das Datum «Zurück am» liegt vor «Weg ab». Bitte prüf die beiden Daten.',
@@ -1310,7 +1311,7 @@ export const messages = {
     periodMonth: 'Dieser Monat',
     periodAll: 'Seit Beginn',
     empty:
-      'In diesem Zeitraum hast du noch nichts gerettet. Sobald du Lebensmittel kurz vor Ablauf rettest, rechnet Rettich hier aus, was in ihrer Herstellung steckte.',
+      'In diesem Zeitraum hast du noch nichts gerettet. Sobald du Lebensmittel kurz vor Ablauf rettest, steht hier, was in ihrer Herstellung steckte.',
     metrics: {
       food: 'Lebensmittel',
       co2e: 'CO₂e',
@@ -1334,14 +1335,14 @@ export const messages = {
       `Das Gerettete entspricht etwa ${bags} Säcken à 35 Liter Kehricht, das sind etwa ${fee} Gebühren.`,
     kehrichtNote:
       'Eine Schätzung: Die Gebühr ist je nach Gemeinde verschieden, und Lebensmittelabfälle können auch ins Grüngut statt in den Kehricht.',
-    methodTitle: 'So rechnet Rettich',
+    methodTitle: 'So wird gerechnet',
     method: [
-      'Jedes Lebensmittel in Rettich gehört zu einer Kategorie, zum Beispiel Milch, Brot oder Äpfel. Für jede Kategorie nimmt Rettich ein passendes Produkt aus einer Studie und rechnet mit dessen Werten pro Kilogramm.',
-      'Das Gewicht kommt aus deinen Angaben. Fehlt es, nimmt Rettich ein typisches Gewicht der Kategorie.',
+      'Jedes Lebensmittel gehört zu einer Kategorie, zum Beispiel Milch, Brot oder Äpfel. Für jede Kategorie nimmt die App ein passendes Produkt aus einer Studie und rechnet mit dessen Werten pro Kilogramm.',
+      'Das Gewicht kommt aus deinen Angaben. Fehlt es, nimmt die App ein typisches Gewicht der Kategorie.',
       'Gezählt wird, was du als gerettet bestätigt hast, und getrennt davon, was du entsorgt hast. Rückgängig Gemachtes zählt nicht, und Zutaten, die du zu etwas Neuem verarbeitet hast, zählen nicht doppelt.',
       'Die Werte beschreiben die Herstellung der Lebensmittel: Treibhausgase in CO₂-Äquivalenten (CO₂e), entnommenes Süsswasser und Landfläche. Sie sagen nicht, wie gross dein ganzer Fussabdruck ist.',
       'Es sind Schätzungen. Wo kein Produkt der Studie passt, steht ein ähnliches dafür.',
-      'Energie fehlt: Die Quelle enthält keine Energiewerte, darum zeigt Rettich dazu nichts.',
+      'Energie fehlt: Die Quelle enthält keine Energiewerte, darum steht dazu nichts.',
       'Kehricht: Der Preisüberwacher rechnet Abfallgebühren auf einen Sack à 35 Liter mit 4,89 kg Abfall um. Als Beispiel dient eine Gebühr von CHF 1.60 pro Sack (Horgen und Maur, 2024). Bei dir kann sie anders sein.',
     ],
     sourcesTitle: 'Quellen',
@@ -1368,7 +1369,7 @@ export const messages = {
   people: {
     intro: 'Wer im Haushalt etwas für sich kauft, markiert es. Ohne Markierung gehört es allen.',
     deviceNote:
-      'Rettich läuft vorerst auf einem Gerät, zum Beispiel einem gemeinsamen Tablet in der Küche. Eigene Geräte pro Person kommen mit dem Abgleich.',
+      'Die App läuft vorerst auf einem Gerät, zum Beispiel einem gemeinsamen Tablet in der Küche. Eigene Geräte pro Person kommen mit dem Abgleich.',
     listLabel: 'Personen im Haushalt',
     you: '(du)',
     add: 'Person hinzufügen',
@@ -1389,21 +1390,21 @@ export const messages = {
     renamed: (name: string) => `Name geändert: ${name}.`,
     removed: (name: string) => `${name} ist nicht mehr dabei.`,
     failed: 'Das hat nicht geklappt. Bitte versuch es nochmals.',
-    ownerHint: 'Die Person, die Rettich auf diesem Gerät nutzt, bleibt immer im Haushalt.',
+    ownerHint: 'Wer die App auf diesem Gerät nutzt, bleibt immer im Haushalt.',
   },
   /** App lock with Face ID, Touch ID or the device code (ADR-0086). */
   /** «Open Food Facts» in «Deine Daten» (ADR-0096). */
   openFoodFacts: {
     title: 'Open Food Facts',
     switchLabel: 'Produktdaten aus dem Netz',
-    on: 'Bei unbekannten Barcodes, bei der Suche nach Namen und bei Quittungszeilen ohne Treffer auf dem Gerät fragt Rettich die offene Datenbank Open Food Facts. Es gehen nur die Barcode-Nummer oder die Produktwörter hinaus, nie Preise, Laden oder Datum.',
-    off: 'Aus: Nichts geht hinaus. Rettich kennt die Produkte aus dem eingebauten Katalog und aus deinen eigenen Einträgen. Unbekanntes tippst du einmal ein.',
+    on: 'Bei unbekannten Barcodes, bei der Suche nach Namen und bei Quittungszeilen ohne Treffer auf dem Gerät fragt die App die offene Datenbank Open Food Facts. Es gehen nur die Barcode-Nummer oder die Produktwörter hinaus, nie Preise, Laden oder Datum.',
+    off: 'Aus: Nichts geht hinaus. Die App kennt die Produkte aus dem eingebauten Katalog und aus deinen eigenen Einträgen. Unbekanntes tippst du einmal ein.',
   },
   appLock: {
     title: 'App-Sperre',
-    text: 'Mit der Sperre öffnet sich Rettich erst nach Face ID, Touch ID oder deinem Code. Das schützt dich, wenn jemand dein entsperrtes Handy in der Hand hält.',
+    text: 'Mit der Sperre öffnet sich die App erst nach Face ID, Touch ID oder deinem Code. Das schützt dich, wenn jemand dein entsperrtes Handy in der Hand hält.',
     privacy:
-      'Face ID bleibt auf deinem iPhone, Rettich sieht dein Gesicht nie. Die Daten selbst bleiben unverschlüsselt in Rettich auf diesem Gerät.',
+      'Face ID bleibt auf deinem iPhone, die App sieht dein Gesicht nie. Die Daten selbst bleiben unverschlüsselt auf diesem Gerät.',
     switchLabel: 'App-Sperre verwenden',
     after: 'Sperren nach',
     afterNow: 'Sofort',
@@ -1414,7 +1415,7 @@ export const messages = {
     turnOffHint: 'Zum Ausschalten bestätigst du zuerst mit Face ID oder deinem Code.',
     switchedOn: 'Die App-Sperre ist an.',
     switchedOff: 'Die App-Sperre ist aus.',
-    lockedTitle: 'Rettich ist gesperrt',
+    lockedTitle: `${brand.name} ist gesperrt`,
     unlock: 'Entsperren',
     unlockHint: 'Mit Face ID, Touch ID oder deinem Code',
     resetup: 'Sperre neu einrichten',
@@ -1426,7 +1427,7 @@ export const messages = {
   /** The one question after a week (ADR-0089). */
   feedback: {
     title: 'Eine Frage',
-    question: 'Was hat dich diese Woche an Rettich gestört?',
+    question: 'Was hat dich diese Woche an der App gestört?',
     count: (length: number, max: number) => `${String(length)} von ${String(max)} Zeichen`,
     save: 'Antwort speichern',
     later: 'Später',
@@ -1444,12 +1445,12 @@ export const messages = {
       'Alles bleibt auf diesem Gerät. Mit einem Export nimmst du deine Daten auf ein neues Gerät mit. Ein Konto zum Teilen mit Mitbewohner:innen kommt später.',
     exportJson: 'Alles exportieren (JSON)',
     exported: (file: string) => `${file} ist gespeichert.`,
-    /** Visible backups: when this device last exported (Rettich keeps everything local). */
+    /** Visible backups: when this device last exported (the app keeps everything local). */
     lastBackup: (date: string) => `Letzte Sicherung: ${date}.`,
     noBackup: 'Noch keine Sicherung von diesem Gerät.',
     protect: 'Mit Passwort schützen',
     protectHint:
-      'Ohne dieses Passwort lässt sich die Sicherung nicht mehr öffnen. Rettich kann es nicht zurückholen.',
+      'Ohne dieses Passwort lässt sich die Sicherung nicht mehr öffnen. Niemand kann es zurückholen.',
     password: 'Passwort',
     passwordMin: (min: number) => `Mindestens ${String(min)} Zeichen.`,
     passwordShow: 'Passwort anzeigen',
@@ -1466,7 +1467,7 @@ export const messages = {
       `${file} übernehmen? Darin sind ${items} Artikel. Was jetzt auf diesem Gerät gespeichert ist, wird ersetzt.`,
     importConfirm: 'Ja, übernehmen',
     importInvalid:
-      'Diese Datei ist kein Rettich-Export. Nimm die JSON-Datei von «Alles exportieren».',
+      'Diese Datei ist kein Export dieser App. Nimm die JSON-Datei von «Alles exportieren».',
     importTooLarge:
       'Diese Datei ist grösser als 64 MB und darum keine Sicherung. Nimm die JSON-Datei von «Alles exportieren».',
     deleteAll: 'Alles löschen',
@@ -1478,7 +1479,7 @@ export const messages = {
     privacy: 'Datenschutz in Kürze',
     privacyPoints: [
       'Dein Vorrat, deine Liste und deine Statistik bleiben auf diesem Gerät.',
-      'Open Food Facts fragt Rettich nur, wenn du es oben einschaltest. Dann geht beim Scannen nur die Barcode-Nummer hinaus, bei der Suche nur die getippten Wörter, bei Quittungszeilen ohne Treffer auf dem Gerät nur der Produktname, nie Preise, Laden oder Datum.',
+      'Open Food Facts fragt die App nur, wenn du es oben einschaltest. Dann geht beim Scannen nur die Barcode-Nummer hinaus, bei der Suche nur die getippten Wörter, bei Quittungszeilen ohne Treffer auf dem Gerät nur der Produktname, nie Preise, Laden oder Datum.',
       'Fotos von Quittungen, Codes und Datumsangaben werden nur auf dem Gerät gelesen, nie gespeichert.',
       'Fotos von Plätzen («Wo ist was?») bleiben auf diesem Gerät und gehören zu deinem Export.',
       'Die Namen der Personen im Haushalt bleiben ebenfalls auf diesem Gerät.',
@@ -1524,7 +1525,7 @@ export const messages = {
   },
   reports: {
     title: 'Auszüge',
-    intro: 'Rettich erstellt den Auszug auf deinem Gerät. Teilen oder speichern entscheidest du.',
+    intro: 'Der Auszug entsteht auf deinem Gerät. Teilen oder speichern entscheidest du.',
     kindLegend: 'Welcher Auszug?',
     /** Short statements are receipts; «Gesamtauszug» is the full one (Alban, 8.11.2026). */
     kinds: {
@@ -1603,14 +1604,14 @@ export const messages = {
       heading: 'Dein Auszug',
       /** The short reports as till receipts; the detailed report has none (Alban, 8.11.2026). */
       receipt: {
-        claim: 'Wirf kein Geld in den Abfall.',
+        claim: brand.claim.de,
         title: 'Deine Bilanz',
         used: 'VERWERTET',
         wasted: 'ENTSORGT',
         inStock: 'IM VORRAT',
         spent: 'EINGEKAUFT',
         detail: (count: number, kg: string) => `${String(count)}× · ${kg}`,
-        footer: 'Wirf kein Geld in den Abfall.',
+        footer: brand.claim.de,
         count: 'ARTIKEL',
         weight: 'GEWICHT',
         expiringTitle: (days: number) =>
@@ -1663,7 +1664,7 @@ export const messages = {
       inventory: 'Alles im Vorrat',
       total: 'Total',
       estimated: '* geschätzt aus dem Durchschnittspreis der Kategorie',
-      footer: 'Erstellt auf deinem Gerät mit Rettich · Wirf kein Geld in den Abfall.',
+      footer: `Erstellt auf deinem Gerät mit ${brand.name} · ${brand.claim.de}`,
       page: (page: number, pages: number) => `Seite ${String(page)} von ${String(pages)}`,
       nothingWasted: 'Nichts entsorgt.',
       noUrgent: 'Nichts läuft in den nächsten drei Tagen ab.',
@@ -1715,28 +1716,28 @@ export const messages = {
   addHub: {
     batchTitle: 'Mehrere auf einmal',
     batch: 'Ein Satz, mehrere Artikel',
-    /** The one way for photos (ADR-0078): Rettich sees whether it is a receipt or a pack. */
+    /** The one way for photos (ADR-0078): the app sees whether it is a receipt or a pack. */
     photoTitle: 'Quittung oder Packung fotografieren',
-    photo: 'Rettich erkennt, was es ist, und liest es auf deinem Gerät',
+    photo: 'Die App erkennt, was es ist, und liest es auf deinem Gerät',
     uploadTitle: 'PDF oder Screenshot',
     upload: 'Quittungen aus der App des Ladens, auch mehrere auf einmal',
     barcode: 'Packung vor die Kamera halten',
     leftoversTitle: 'Reste erfassen',
     leftovers: 'Ein Name genügt, 3 Tage haltbar',
     manualTitle: 'Von Hand',
-    manual: 'Name eintippen, den Rest schlägt Rettich vor',
+    manual: 'Name eintippen, den Rest schlägt die App vor',
     startTitle: 'Zum Start: einmal Bestand aufnehmen',
     start:
-      'Hast du noch Quittungen der letzten Tage? Lade sie hoch, dann kennt Rettich deinen Kühlschrank in wenigen Minuten. Was nicht auf einer Quittung steht, scannst du einfach.',
+      'Hast du noch Quittungen der letzten Tage? Lade sie hoch, dann kennt die App deinen Kühlschrank in wenigen Minuten. Was nicht auf einer Quittung steht, scannst du einfach.',
   },
   /** «Foto aufnehmen» (ADR-0068): a pack or a receipt, read on the device. */
   photo: {
     title: 'Foto aufnehmen',
     intro:
-      'Fotografiere eine Packung oder eine Quittung. Rettich liest Name, Menge und Datum auf deinem Gerät und speichert das Foto nicht.',
+      'Fotografiere eine Packung oder eine Quittung. Die App liest Name, Menge und Datum auf deinem Gerät und speichert das Foto nicht.',
     take: 'Foto aufnehmen',
     choose: 'Aus Fotos wählen',
-    reading: 'Rettich liest das Foto …',
+    reading: 'Das Foto wird gelesen …',
     preview: 'Dein Foto',
     found: {
       title: 'Aus dem Foto',
@@ -1744,7 +1745,7 @@ export const messages = {
       amount: (amount: string) => `Menge ${amount}`,
       code: 'Barcode erkannt',
       suggestions: 'Ist es eines davon?',
-      nothing: 'Rettich hat kein Produkt erkannt. Tipp den Namen ein.',
+      nothing: 'Kein Produkt erkannt. Tipp den Namen ein.',
       noText:
         'Auf dem Foto steht kein lesbarer Text. Bei Frischem ohne Etikett tippst du den Namen ein.',
     },
@@ -1755,7 +1756,7 @@ export const messages = {
       note: (openFoodFacts: boolean) =>
         openFoodFacts
           ? 'Nur die Produktnamen gehen an Open Food Facts, ohne Preise, Laden und Datum.'
-          : 'Rettich sucht nur auf dem Gerät: in früheren Quittungen und im eingebauten Katalog.',
+          : 'Gesucht wird nur auf dem Gerät: in früheren Quittungen und im eingebauten Katalog.',
       progress: (done: number, total: number, found: number) =>
         `Prüfe ${String(done)} von ${String(total)} … · ${String(found)} gefunden`,
       done: (found: number, total: number) =>
@@ -1781,14 +1782,13 @@ export const messages = {
       scanFor: (name: string) => `Barcode scannen für ${name}`,
       cancelScan: 'Abbrechen',
       scanUnknown:
-        'Diesen Barcode kennt Rettich nicht. Der Artikel kommt mit dem Namen von der Quittung.',
+        'Dieser Barcode ist unbekannt. Der Artikel kommt mit dem Namen von der Quittung.',
       scanInvalid: 'Das war kein Barcode. Versuch es nochmals.',
     },
     intro:
-      'Lade deine Quittung hoch: das PDF aus der Coop- oder Migros-App, einen Screenshot (z. B. Lidl Plus) oder ein Foto. Du kannst auch mehrere auf einmal wählen. Rettich liest sie auf deinem Gerät und speichert die Dateien nicht.',
+      'Lade deine Quittung hoch: das PDF aus der Coop- oder Migros-App, einen Screenshot (z. B. Lidl Plus) oder ein Foto. Du kannst auch mehrere auf einmal wählen. Die App liest sie auf deinem Gerät und speichert die Dateien nicht.',
     /** The shops are named only to say where the file comes from (no logos, no partnership). */
-    trademarks:
-      'Coop, Migros und Lidl Plus sind Marken ihrer Inhaber. Rettich ist mit ihnen nicht verbunden.',
+    trademarks: `Coop, Migros und Lidl Plus sind Marken ihrer Inhaber. ${brand.name} ist mit ihnen nicht verbunden.`,
     choose: 'PDF oder Foto wählen',
     /** Straight to the camera (Alban, 12.11.2026: «separat Foto aufnehmen»). */
     takePhoto: 'Foto aufnehmen',
@@ -1828,7 +1828,7 @@ export const messages = {
     tooLarge: 'Die Datei ist zu gross für eine Quittung (höchstens 15 MB).',
     noText:
       'In diesem PDF steht kein lesbarer Text, es ist wohl ein eingescanntes Bild. Mach stattdessen ein Foto oder einen Screenshot.',
-    noLines: 'Auf dieser Quittung hat Rettich keine Artikel gefunden.',
+    noLines: 'Auf dieser Quittung wurden keine Artikel gefunden.',
     failed:
       'Die Datei liess sich nicht lesen. Versuch es nochmals oder mit einer anderen Quittung.',
     sumOk: (total: string) => `Summe stimmt: ${total}`,
@@ -1877,24 +1877,23 @@ export const messages = {
     hint: 'Code in den Rahmen, Handy etwa 20 cm entfernt halten. Ist es unscharf: etwas weiter weg.',
     torch: 'Licht',
     torchFallback:
-      'Hier kann Rettich das Licht nicht selbst einschalten. Die Kamera öffnet sich: Blitz einschalten und den Code fotografieren.',
+      'Hier lässt sich das Licht nicht aus der App einschalten. Die Kamera öffnet sich: Blitz einschalten und den Code fotografieren.',
     denied:
       'Die Kamera ist blockiert. Erlaube sie in den Einstellungen deines Browsers, oder nimm ein Foto bzw. tipp die Nummer ein.',
     unavailable:
       'Auf diesem Gerät gibt es keine Kamera für die App. Nimm ein Foto oder tipp die Nummer ein.',
     photo: 'Code aus Foto lesen',
-    noCode: 'Auf dem Foto hat Rettich keinen Code gefunden. Versuch es näher und schärfer.',
+    noCode: 'Auf dem Foto ist kein Code zu finden. Versuch es näher und schärfer.',
     manual: 'Nummer unter dem Strichcode',
     manualSubmit: 'Übernehmen',
-    unknownCode: 'Diesen Code kennt Rettich nicht. Bitte tipp die Nummer unter dem Strichcode ein.',
+    unknownCode: 'Dieser Code ist unbekannt. Bitte tipp die Nummer unter dem Strichcode ein.',
     found: (code: string) => `Barcode ${code} erkannt.`,
     looking: 'Suche Produktdaten …',
     product: (name: string, details: string) => `Gefunden: ${name}${details}.`,
-    unknownProduct:
-      'Produkt noch unbekannt: Gib den Namen ein. Beim nächsten Scan kennt Rettich es.',
+    unknownProduct: 'Produkt noch unbekannt: Gib den Namen ein. Beim nächsten Scan ist es bekannt.',
     /** ADR-0096: said after an unknown barcode while Open Food Facts is off. */
     withoutOpenFoodFacts:
-      'Mit «Open Food Facts» unter «Mehr › Deine Daten» kennt Rettich mehr Barcodes.',
+      'Mit «Open Food Facts» unter «Mehr › Deine Daten» kennt die App mehr Barcodes.',
     attribution: 'Daten: Open Food Facts (ODbL)',
     foundWithDate: (code: string, date: string) => `Barcode ${code} erkannt, haltbar bis ${date}.`,
   },
@@ -1902,8 +1901,8 @@ export const messages = {
     title: 'Mehrere auf einmal',
     what: 'Was hast du eingekauft?',
     placeholder: '3 Äpfel, Salat, 500 g Rüebli, Milch',
-    hint: 'Schreib oder sprich einen Satz, das Mikrofon deiner Tastatur funktioniert auch. Rettich schätzt Ort und Datum, du prüfst die Liste unten.',
-    previewTitle: 'Das legt Rettich an',
+    hint: 'Schreib oder sprich einen Satz, das Mikrofon deiner Tastatur funktioniert auch. Die App schätzt Ort und Datum, du prüfst die Liste unten.',
+    previewTitle: 'Das wird angelegt',
     empty: 'Sobald du schreibst, erscheint hier die Liste.',
     remove: 'Entfernen',
     removeNamed: (name: string) => `${name} entfernen`,

@@ -918,8 +918,8 @@ export const CONTRACT_V1 = {
   'feedback.list': query({
     name: 'feedback.list',
     summary: {
-      de: 'Die gespeicherten Antworten auf die eine Frage, neueste zuerst, und seit wann Rettich läuft.',
-      en: 'Saved answers to the one question, newest first, and since when Rettich is in use.',
+      de: 'Die gespeicherten Antworten auf die eine Frage, neueste zuerst, und seit wann die App läuft.',
+      en: 'Saved answers to the one question, newest first, and since when the app is in use.',
     },
     scopes: ['inventory:read'],
     input: z.object({ ...queryBase }),

@@ -1,4 +1,5 @@
 import {
+  brand,
   calendarReminderFile,
   formatSwissDate,
   reminderDay,
@@ -18,7 +19,7 @@ interface CalendarReminderProps {
   disabled?: boolean;
 }
 
-/** «rettich-joghurt-nature.ics»: plain letters for every calendar app. */
+/** «onestrand-food-joghurt-nature.ics»: plain letters for every calendar app. */
 export function calendarFileName(name: string): string {
   const plain = name
     .toLowerCase()
@@ -26,7 +27,7 @@ export function calendarFileName(name: string): string {
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-  return `rettich-${plain === '' ? 'erinnerung' : plain}.ics`;
+  return `${brand.filePrefix}-${plain === '' ? 'erinnerung' : plain}.ics`;
 }
 
 /**
