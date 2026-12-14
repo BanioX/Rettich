@@ -1,7 +1,9 @@
 import { RECIPES } from '@fridgeai/core';
 import { describe, expect, it } from 'vitest';
 import { recipeInLanguage } from './content';
-import { recipesEn } from './content/recipes.en';
+import { content } from './content/content.en';
+
+const recipesEn = content.recipes;
 
 describe('built-in data in the app language (ADR-0116)', () => {
   it('leaves recipes German while the app speaks German', () => {
