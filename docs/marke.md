@@ -19,29 +19,25 @@ Rettich spricht wie eine gute Schweizer Privatbank: ruhig, genau, mit wenigen, k
 
 ### Bildmarke
 
-Das App-Symbol ist das Logo: ein aufrechter weisser Rettich mit grünem Kraut auf Smaragd. Vorlage: [`apps/web/public/icon.svg`](../apps/web/public/icon.svg) (512 × 512, Eckenradius 112, also rund 22 %).
+Das App-Symbol ist das Logo: das Möbiusband von ONESTRAND in den Farben der App (ADR-0114). Ein Strang, der zweimal herumläuft: der des Menschen in Elfenbein, der der Maschine in Mint, auf Smaragd. Vorlage: [`apps/web/public/icon.svg`](../apps/web/public/icon.svg) (100 × 100, Eckenradius 22 %), erzeugt aus der Geometrie von BanioX/onestrand mit `apps/web/scripts/icons.ts`, nie von Hand.
 
 | Teil | Farbe |
 | --- | --- |
 | Grund | Smaragd `#135E42` |
-| Äussere Blätter | `#59A884` (brand-400) |
-| Mittleres Blatt | `#B4E0CA` (brand-200) |
-| Rübe | Elfenbein `#F8F6F1` |
-| Kragen | `#D7F1E3` (brand-100) |
-| Wurzelhärchen | `#D9D3C4`, Linie 7 von 512 |
+| Strang des Menschen | Elfenbein, von `#9E998C` im Schatten bis `#F8F6F1` im Licht |
+| Strang der Maschine | Mint, von `#59A884` (brand-400) bis `#D7F1E3` (brand-100) |
 
-- **Festgelegt** (Alban, 7.11.2026: «Das vorherige Design war Welten besser, bleib dabei.»). Neu entworfen wird nur auf Albans Auftrag.
+- **Festgelegt** (Alban, 14.12.2026: «Da blau nicht trägt bei Food»). Die Form gehört dem Haus ONESTRAND; neu gefärbt wird nur auf Albans Auftrag.
 - **Schutzraum:** rundum ein Viertel der Symbolbreite frei.
 - **Mindestgrösse:** 24 px am Bildschirm, 8 mm im Druck.
 - **Auf welchem Grund:** Silber, Weiss oder Onyx. Auf Fotos nur auf einer ruhigen, einfarbigen Stelle.
 
 **Nie:**
 
-- kippen oder drehen (der gekippte Entwurf «Radish Pop» ist verworfen);
-- umfärben, Verlauf, Schatten, Rahmen, Glanz oder 3D;
-- ein Gesicht, Arme oder Sprechblasen: Rettich bleibt eine Pflanze, keine Comicfigur;
-- strecken, beschneiden, Teile weglassen;
-- die Rübe ohne den Smaragd-Grund.
+- kippen, drehen, strecken oder beschneiden;
+- von Hand nachzeichnen oder umfärben, Verlauf, Schatten, Rahmen oder Glanz dazu;
+- das Band ohne den Smaragd-Grund;
+- Blau und Schwarz des Hauses im Logo der App: Sie gehören zu ONESTRAND selbst.
 
 ### Wortmarke und Kombination
 
@@ -51,24 +47,47 @@ Das App-Symbol ist das Logo: ein aufrechter weisser Rettich mit grünem Kraut au
 
 ## 3. Farben
 
-Seit 14.12.2026 (ADR-0113) die drei Farben von ONESTRAND: **Schwarz, Silber, Blau**. Schwarz ist der Raum, Silber der Mensch, Blau die Maschine. Verteilung 60–30–10: 60 % Silber und Weiss (nachts Schwarz), 30 % Schwarz (Schrift und eine dunkle Fläche), 10 % Blau für die eine Hauptaktion. Rot und Bernstein sind keine Markenfarben, sie zeigen nur einen Status.
+Drei Töne tragen die Marke: **Smaragd, Silber, Onyx** (Alban, 7.11.2026). Verteilung 60–30–10: 60 % Silber und Weiss, 30 % Onyx (Schrift und eine dunkle Fläche), 10 % Smaragd für die eine Hauptaktion oder Auszeichnung.
+
+### Markenfarben
 
 | Name | Wert | Wofür |
 | --- | --- | --- |
-| **Blau** | `#0A6CFF` | Knöpfe, gewählte Zustände, Fokus. Weiss darauf 4.6:1 |
-| **Blau hell** | `#5AA2FF` | Blau als Schrift auf Schwarz (8.1:1) |
-| **Blau tief** | `#0647B8` | Blau als Schrift auf Silber und Weiss (7.3:1) |
-| **Schwarz** | `#000000` | Grund im Dunkeln, Website von ONESTRAND |
-| **Nacht** | `#05070B` | die eine dunkle Fläche auf hellem Grund |
-| **Schrift** | `#0A0C10` | Haupttext auf hell |
-| **Silber** | `#C5CAD2` | Schrift und Linien auf Schwarz |
-| **Silber Grund** | `#F2F4F7` | Seitengrund hell |
+| **Smaragd** | `#135E42` | Logo-Grund, Knöpfe, Links, eine Auszeichnung pro Fläche. Weiss darauf 7.8:1 |
+| **Onyx** | `#0D1012` | Die eine dunkle Fläche, der ＋-Knopf, dunkle Beiträge |
+| **Tinte** (Schrift) | `#14161A` | Haupttext, 16.5:1 auf Silber |
+| **Silber** (Grund) | `#F3F4F6` | Seiten- und Beitragsgrund |
 | **Weiss** | `#FFFFFF` | Karten auf Silber |
-| **Nebentext** | `#565D68` | Quellen, Untertitel (6.0:1 auf Silber Grund) |
+| **Silber ruhig** | `#E9EBED` | ruhige Flächen, Symbol-Kacheln |
+| **Linie** | `#DBDEE2` | Haarlinien |
+| **Silber hell** | `#BABEC4` | Schrift und Linien auf Onyx (10.2:1) |
+| **Nebentext** | `#5B6168` | Quellen, Untertitel (5.7:1 auf Silber) |
+| **Elfenbein** | `#F8F6F1` | nur die Rübe im Logo |
 
-Status (nur in App-Bildern und Datengrafiken, immer mit Wort): **Bald** `#8A4B0F` auf `#FFF1DF`, **Heute** und **Entsorgt** ein einziges Rot `#B3261E`. Alle Stufen, die Werte im Dunkelmodus und die Regeln stehen in [`design.md`](design.md#farben); `pnpm contrast` prüft jede Paarung.
+### Smaragd-Stufen
 
-- Keine Verläufe in der App, keine Neontöne. Auf der Website von ONESTRAND darf das Blau als Verlauf glänzen.
+| 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `#EEF9F3` | `#D7F1E3` | `#B4E0CA` | `#87C8A9` | `#59A884` | `#358B68` | `#207453` | `#135E42` | `#0D4A33` | `#073524` | `#031F14` |
+
+50 für Hinweis-Karten («Wusstest du schon?»), 100 für den aktiven Tab, 300 als Akzent auf Onyx, 600 für den Fokusring, 800 für grünen Text auf hell.
+
+### Bedeutungsfarben (nur in App-Bildern und Datengrafiken)
+
+| Name | Schrift auf Fläche | Bedeutung |
+| --- | --- | --- |
+| Bald | `#8A4B0F` auf `#FFF1DF`, Akzent `#E39A3B` | läuft in 1–3 Tagen ab |
+| Heute | `#B3261E` auf `#FDEBE6`, Akzent `#E0603F` | läuft heute ab |
+| Entsorgt | Weiss auf `#B3261E` | entsorgt, «Nicht mehr essen» |
+| Kühlschrank | Smaragd | Lagerort, nur im Symbol |
+| Tiefkühler | `#2A6B8C` auf `#E6F3F8` | Lagerort, nur im Symbol |
+| Vorratsschrank | `#8A5F14` auf `#F8F0DC` | Lagerort, nur im Symbol |
+| Notvorrat | `#4F5D27` auf `#ECEEE0` | Lagerort, nur im Symbol |
+
+- **Bilanz-Kreise:** «Verwertet» in Onyx, «Entsorgt» in Rot `#B3261E`.
+- **Eine Bedeutung pro Farbe** (ADR-0075): Smaragd heisst tun und gewählt, Onyx heisst Ergebnis («Verwertet» in Kreis und Journal), Rot heisst entsorgt oder jetzt (ein einziges Rot), Bernstein heisst bald, alles andere ist Silber (ferne Daten, Initialen, Lagerort-Kacheln).
+- Rot ist nie Markenfarbe und nie grosse Fläche, ausser um «Entsorgt» zu zeigen.
+- Keine Neontöne, keine Verläufe, kein reines Schwarz `#000`.
 - Farbe trägt nie allein Bedeutung: Es steht immer ein Wort oder Symbol dabei.
 - Jede Schrift erfüllt WCAG AA (4.5:1, grosse Schrift und Grafik 3:1).
 
