@@ -2,6 +2,45 @@
 
 Alle Änderungen an Rettich (bis 7.11.2026 FridgeAI), neueste zuerst. Wird mit `pnpm release` erzeugt (ADR-0017).
 
+## [0.26.0] – 2026-12-14
+
+### Neu
+
+- choose German or English at first start and in settings ([#415](https://github.com/BanioX/Rettich/pull/415))
+- read English shopping sentences ([#414](https://github.com/BanioX/Rettich/pull/414))
+- English recipe texts, part 2, with a completeness test ([#413](https://github.com/BanioX/Rettich/pull/413))
+- English recipe texts, part 1 ([#412](https://github.com/BanioX/Rettich/pull/412))
+- English category texts, part 3, with a completeness test ([#407](https://github.com/BanioX/Rettich/pull/407))
+- English category texts, part 2 ([#406](https://github.com/BanioX/Rettich/pull/406))
+- English category texts, part 1 ([#405](https://github.com/BanioX/Rettich/pull/405))
+- category and recipe texts in the app's language ([#404](https://github.com/BanioX/Rettich/pull/404))
+- English texts for reports, adding, receipts and the scanner ([#403](https://github.com/BanioX/Rettich/pull/403))
+- English texts for climate, people, household and history ([#402](https://github.com/BanioX/Rettich/pull/402))
+- English texts for badges, settings, holiday check and spots ([#401](https://github.com/BanioX/Rettich/pull/401))
+- English texts for shopping, recipes and know-how ([#400](https://github.com/BanioX/Rettich/pull/400))
+- English texts for adding and editing items and product facts ([#399](https://github.com/BanioX/Rettich/pull/399))
+- English texts for home, stock, fridge check and dates ([#398](https://github.com/BanioX/Rettich/pull/398))
+- two languages, only the chosen catalogue is loaded ([#397](https://github.com/BanioX/Rettich/pull/397))
+- «Über Onestrand Food» with version, source and licence ([#396](https://github.com/BanioX/Rettich/pull/396))
+- the colours of ONESTRAND: black, silver and blue ([#392](https://github.com/BanioX/Rettich/pull/392))
+- app icons from the ONESTRAND mark ([#387](https://github.com/BanioX/Rettich/pull/387))
+- brand in one place, the app is called Onestrand Food ([#386](https://github.com/BanioX/Rettich/pull/386))
+
+### Dokumentation
+
+- brand book for Onestrand Food 1.0 ([#395](https://github.com/BanioX/Rettich/pull/395))
+- ADR-0113 and the colour chapters for black, silver and blue ([#393](https://github.com/BanioX/Rettich/pull/393))
+
+### Wartung
+
+- keep @types/node on the Node version the app runs on ([#416](https://github.com/BanioX/Rettich/pull/416))
+- bump the runtime group with 2 updates ([#410](https://github.com/BanioX/Rettich/pull/410))
+- bump jsdom ([#409](https://github.com/BanioX/Rettich/pull/409))
+- bump the barcode group with 2 updates ([#408](https://github.com/BanioX/Rettich/pull/408))
+- Onestrand Food keeps Smaragd and wears the ONESTRAND band on Smaragd ([#394](https://github.com/BanioX/Rettich/pull/394))
+- prove every text and ground pairing meets WCAG AA with pnpm contrast ([#391](https://github.com/BanioX/Rettich/pull/391))
+- the accent colour token is called brand, not basil ([#389](https://github.com/BanioX/Rettich/pull/389))
+
 ## [0.25.0] – 2026-12-14
 
 ### Neu
