@@ -20,6 +20,6 @@ Ab 1.0 heisst die App «Onestrand Food» (ADR-0112) und gehört zum Haus ONESTRA
 
 ## Folgen
 
-- Das App-Zeichen ist bis zum nächsten PR noch der Rettich auf Smaragd; es folgt aus der Geometrie von ONESTRAND (`release-1.0.md`, Punkt 3).
+- Das App-Zeichen ist seit #387 das Möbiusband von ONESTRAND auf Schwarz. Im PDF liegt hinter dem Logo noch eine blaue Kachel (`C.blue` in `report-pdf.ts` und `receipt-pdf.ts`); sie wird schwarz, weil das Zeichen nur auf Schwarz steht.
 - Eine neue Farbe oder Paarung kommt mit einer Zeile in `PAIRS` des Skripts, sonst ist sie nicht bewiesen.
 - 85 % Weiss auf Blau fällt unter AA; auf blauen Flächen steht Schrift in vollem Weiss.
