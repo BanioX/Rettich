@@ -2,7 +2,7 @@ import type { StorageLocation } from '@fridgeai/core';
 import { Archive, Package, Refrigerator, Snowflake, type LucideIcon } from 'lucide-react';
 
 export const locationStyle: Record<StorageLocation, { icon: LucideIcon; classes: string }> = {
-  fridge: { icon: Refrigerator, classes: 'bg-basil-50 text-basil-700' },
+  fridge: { icon: Refrigerator, classes: 'bg-brand-50 text-brand-700' },
   freezer: { icon: Snowflake, classes: 'bg-ice-bg text-ice' },
   pantry: { icon: Package, classes: 'bg-wheat-bg text-wheat' },
   reserve: { icon: Archive, classes: 'bg-olive-bg text-olive' },

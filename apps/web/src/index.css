@@ -16,17 +16,17 @@
      Smaragd: a deep emerald for what you tap and what is chosen (700), with tints and shades in
      OKLCH (hue 163). Silber: cool silver neutrals for ground, surfaces and lines. Onyx: a soft
      black for text and the one dark hero card. WCAG AA for every text pair. */
-  --color-basil-50: #eef9f3;
-  --color-basil-100: #d7f1e3;
-  --color-basil-200: #b4e0ca;
-  --color-basil-300: #87c8a9;
-  --color-basil-400: #59a884;
-  --color-basil-500: #358b68;
-  --color-basil-600: #207453;
-  --color-basil-700: #135e42; /* Smaragd: buttons, chosen segment, active tab */
-  --color-basil-800: #0d4a33;
-  --color-basil-900: #073524;
-  --color-basil-950: #031f14;
+  --color-brand-50: #eef9f3;
+  --color-brand-100: #d7f1e3;
+  --color-brand-200: #b4e0ca;
+  --color-brand-300: #87c8a9;
+  --color-brand-400: #59a884;
+  --color-brand-500: #358b68;
+  --color-brand-600: #207453;
+  --color-brand-700: #135e42; /* Smaragd: buttons, chosen segment, active tab */
+  --color-brand-800: #0d4a33;
+  --color-brand-900: #073524;
+  --color-brand-950: #031f14;
 
   /* Silber */
   --color-oat: #f3f4f6;
@@ -49,7 +49,7 @@
   --color-today-bg: #fdebe6;
   --color-danger: #b3261e;
 
-  /* Storage locations: fridge = basil, freezer = ice, pantry = wheat, reserve = olive */
+  /* Storage locations: fridge = brand, freezer = ice, pantry = wheat, reserve = olive */
   --color-ice: #2a6b8c;
   --color-ice-bg: #e6f3f8;
   --color-wheat: #8a5f14;
@@ -80,8 +80,8 @@
     /* The dark card and the ＋ button lift a little off the ground. */
     --color-onyx: #2a2e33;
     /* Tints for tip cards, the chosen row and the active tab. */
-    --color-basil-50: #10241a;
-    --color-basil-100: #16332a;
+    --color-brand-50: #10241a;
+    --color-brand-100: #16332a;
     --color-soon: #f2b46b;
     --color-soon-bg: #35260f;
     --color-today-bg: #3a1714;
@@ -97,11 +97,11 @@
 
   /* Green and red as text need a lighter tone on the dark ground; as a fill with white text
      (buttons, the chosen segment, «Nicht mehr verwenden») they stay as they are. */
-  .text-basil-600,
-  .text-basil-700,
-  .text-basil-800,
-  .text-basil-900 {
-    color: var(--color-basil-300);
+  .text-brand-600,
+  .text-brand-700,
+  .text-brand-800,
+  .text-brand-900 {
+    color: var(--color-brand-300);
   }
   .text-today,
   .text-danger {
@@ -125,7 +125,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-basil-600);
+    outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
   }
 

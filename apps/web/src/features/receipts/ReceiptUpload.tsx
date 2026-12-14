@@ -475,7 +475,7 @@ export function ReceiptUpload() {
   return (
     <Card>
       <p className="text-ink-muted">{t.intro}</p>
-      <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-basil-700 px-5 font-semibold text-white transition-colors hover:bg-basil-800 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-basil-600">
+      <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 font-semibold text-white transition-colors hover:bg-brand-800 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600">
         <FileText size={20} aria-hidden="true" />
         {t.choose}
         <input
@@ -494,12 +494,12 @@ export function ReceiptUpload() {
       <CameraInput
         disabled={busy}
         onPhotos={(files) => void start(files)}
-        className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-basil-700 transition-colors hover:bg-basil-50"
+        className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-brand-700 transition-colors hover:bg-brand-50"
       >
         <Camera size={20} aria-hidden="true" />
         {t.takePhoto}
       </CameraInput>
-      <p role="status" className="mt-2 text-sm font-semibold text-basil-800">
+      <p role="status" className="mt-2 text-sm font-semibold text-brand-800">
         {status}
       </p>
       {leftOut.length === 0 ? null : (

@@ -67,7 +67,7 @@ export function SpotsPage() {
             placeholder={t.searchPlaceholder}
             autoComplete="off"
             enterKeyHint="search"
-            className="min-h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-lg outline-none focus:border-basil-600"
+            className="min-h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-lg outline-none focus:border-brand-600"
           />
         </div>
       </div>
@@ -135,7 +135,7 @@ export function SpotsPage() {
       )}
 
       {spots === undefined ? null : spots.length === 0 ? (
-        <p className="rounded-2xl bg-basil-50 p-5 text-basil-900">{t.empty}</p>
+        <p className="rounded-2xl bg-brand-50 p-5 text-brand-900">{t.empty}</p>
       ) : (
         STORAGE_LOCATIONS.map((location) => {
           const here = spots.filter((spot) => spot.location === location);

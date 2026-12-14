@@ -29,12 +29,12 @@ describe('Medal', () => {
     expect(screen.getByRole('img').getAttribute('aria-label')).toContain('noch 15 Reste');
   });
 
-  it('draws tier II as a Smaragd ring on basil-50', () => {
+  it('draws tier II as a Smaragd ring on brand-50', () => {
     const { container } = render(
       <Medal icon={Sprout} look="emerald" name="Am Herd" label="Am Herd, Stufe II" />,
     );
-    expect(ringOf(container)?.getAttribute('stroke')).toBe('var(--color-basil-700)');
-    expect(ringOf(container)?.getAttribute('fill')).toBe('var(--color-basil-50)');
+    expect(ringOf(container)?.getAttribute('stroke')).toBe('var(--color-brand-700)');
+    expect(ringOf(container)?.getAttribute('fill')).toBe('var(--color-brand-50)');
   });
 
   it('draws tier III Onyx filled with a white symbol', () => {

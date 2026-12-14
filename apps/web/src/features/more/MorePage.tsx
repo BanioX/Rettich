@@ -162,7 +162,7 @@ export function MorePage() {
           {t.moreFunctionsBefore}
           <Link
             to="/settings/extras"
-            className="font-semibold text-basil-700 underline underline-offset-2"
+            className="font-semibold text-brand-700 underline underline-offset-2"
           >
             {t.moreFunctionsLink}
           </Link>

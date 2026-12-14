@@ -20,13 +20,13 @@ Alban: «ein Premium-Grün und Premium-Silber oder Premium-Schwarz, diese drei T
 
 | Ton | Wert | Token | Wofür |
 | --- | --- | --- | --- |
-| **Smaragd** | `#135E42` | `basil-700` | Was du tippst und was gewählt ist: Knöpfe, gewähltes Segment, aktiver Tab, Links. Weiss darauf 7.8:1 |
+| **Smaragd** | `#135E42` | `brand-700` | Was du tippst und was gewählt ist: Knöpfe, gewähltes Segment, aktiver Tab, Links. Weiss darauf 7.8:1 |
 | **Silber** | `#F3F4F6` · `#E9EBED` · `#DBDEE2` · `#BABEC4` | `oat`, `surface-muted`, `line`, `silver` | Grund, ruhige Flächen, Haarlinien. Silberschrift nur auf Onyx (10.2:1) |
 | **Onyx** | `#0D1012` · Text `#14161A` | `onyx`, `ink` | Haupttext (16.5:1) und die eine dunkle Karte pro Seite (Wert im Kühlschrank auf Start), dazu der ＋-Knopf |
 
 **So sind sie gebaut:**
 
-- **Smaragd** ist ein tiefes, leicht bläuliches Grün (OKLCH, Farbton 163°). Seine Stufen von `basil-50` bis `basil-950` sind in OKLCH gerechnet, mit gleichmässigen Helligkeitsschritten und ohne Neon:
+- **Smaragd** ist ein tiefes, leicht bläuliches Grün (OKLCH, Farbton 163°). Seine Stufen von `brand-50` bis `brand-950` sind in OKLCH gerechnet, mit gleichmässigen Helligkeitsschritten und ohne Neon:
 
   | Stufe | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 800 | 900 | 950 |
   | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,13 +39,13 @@ Alban: «ein Premium-Grün und Premium-Silber oder Premium-Schwarz, diese drei T
   - 60 % Silber und Weiss.
   - 30 % Onyx-Schrift und die eine dunkle Karte.
   - 10 % Smaragd für die Hauptaktion.
-- **Das Logo** behält die Form des ersten Designs. Sein Grund ist seit 7.11.2026 Smaragd `#135E42` (Albans Wahl «A»), das Kraut liegt in `basil-400` und `basil-200`.
+- **Das Logo** behält die Form des ersten Designs. Sein Grund ist seit 7.11.2026 Smaragd `#135E42` (Albans Wahl «A»), das Kraut liegt in `brand-400` und `brand-200`.
 
 Alle Text-/Hintergrund-Paare erfüllen WCAG AA (mindestens 4.5:1, Grafik 3:1), geprüft beim Festlegen.
 
 ### Neutrale und Status
 
-**Moderner Look (7.11.2026):** Karten sind weiss ohne Rahmen mit weichem Schatten. Grün steht nur dort, wo du etwas tippst oder etwas gewählt ist, und in Hinweis-Karten (`basil-50`).
+**Moderner Look (7.11.2026):** Karten sind weiss ohne Rahmen mit weichem Schatten. Grün steht nur dort, wo du etwas tippst oder etwas gewählt ist, und in Hinweis-Karten (`brand-50`).
 
 | Token | Wert | Verwendung |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Alle Text-/Hintergrund-Paare erfüllen WCAG AA (mindestens 4.5:1, Grafik 3:1), g
 | `wheat` | Text `#8A5F14` auf `#F8F0DC` | Vorratsschrank |
 | `olive` | Text `#4F5D27` auf `#ECEEE0` | Notvorrat (6.1:1) |
 
-**Lagerorte haben je eine Akzentfarbe:** Kühlschrank = Smaragd, Tiefkühler = Eis, Vorratsschrank = Weizen, Notvorrat = Oliv. Sie steht nur im Symbol (Symbol-Kachel einer Zeile, Ziele von «Verschieben nach»), nie als Fläche einer Karte; die Lagerort-Kacheln auf Start sind weiss. Die PDF-Auszüge nutzen dieselben Werte (Smaragd, `basil-50`, Linie).
+**Lagerorte haben je eine Akzentfarbe:** Kühlschrank = Smaragd, Tiefkühler = Eis, Vorratsschrank = Weizen, Notvorrat = Oliv. Sie steht nur im Symbol (Symbol-Kachel einer Zeile, Ziele von «Verschieben nach»), nie als Fläche einer Karte; die Lagerort-Kacheln auf Start sind weiss. Die PDF-Auszüge nutzen dieselben Werte (Smaragd, `brand-50`, Linie).
 
 **Eine Bedeutung pro Farbe** (ADR-0075):
 
@@ -88,8 +88,8 @@ Rettich folgt der Einstellung des Geräts (`prefers-color-scheme`). Dieselben To
 | `ink-muted` | `#5B6168` | `#A6ACB3` |
 | `onyx` (dunkle Karte, ＋) | `#0D1012` | `#2A2E33` |
 
-- Grün und Rot als **Text** werden nachts heller (`basil-300`, `#FF8F82`); als **Fläche** mit weisser Schrift (Knöpfe, gewähltes Segment, «Nicht mehr verwenden») bleiben sie.
-- Hinweis-Flächen (`basil-50`, `soon-bg`, `today-bg`, Lagerort-Töne) haben dunkle Varianten.
+- Grün und Rot als **Text** werden nachts heller (`brand-300`, `#FF8F82`); als **Fläche** mit weisser Schrift (Knöpfe, gewähltes Segment, «Nicht mehr verwenden») bleiben sie.
+- Hinweis-Flächen (`brand-50`, `soon-bg`, `today-bg`, Lagerort-Töne) haben dunkle Varianten.
 - Schatten werden nachts zu einer feinen hellen Kante.
 - Laden-Buchstaben und Nutri-Score behalten ihre festen Farben.
 - `e2e/dark-mode.spec.ts` prüft die Hauptseiten im Dunkelmodus mit axe, Kontrast inklusive.
@@ -109,9 +109,9 @@ Systemschrift nach Apples Human Interface Guidelines (ADR-0021): SF Pro auf Appl
 - Radien: 10 px (Segmente), 12 px (Segment-Spur), 12 px (Eingaben, Buttons), 16 px (Karten), 24 px (Sheets), Pill für Chips und Status.
 - Karten ohne Rahmen, nur mit weichem Schatten (`shadow-card`); schwebende Elemente (Sheets, Toast) etwas mehr.
 - Bewegung 150–200 ms, ease-out; `prefers-reduced-motion` schaltet Animationen ab.
-- **Wischen in beide Richtungen** (7.11.2026, beidseitig seit 8.11.2026, `SwipeAction`): In Vorrat und «Heute retten» zieht ein Wisch nach links das Zeilen-Bild weg und zeigt einen basil-700-Streifen («Verwertet»); ein Wisch nach rechts zeigt links einen roten Streifen (`danger`) mit Abfalleimer und «Entsorgt». Am Auslösepunkt (40 %) wird das Symbol grösser und das Handy tickt kurz, so spürst du, ab wann Loslassen zählt. Darin stehen Häkchen, «Verwertet» und klein «−1» untereinander und immer mittig in der freien Fläche; unter 6 rem Breite steht nur das Häkchen, damit kein Text angeschnitten wird. Der Inhalt der Zeile blendet beim Wegziehen bis auf 30 % aus, damit sein angeschnittener Rand nicht mit der Aktion konkurriert. Ab 40 % der Zeilenbreite oder mit schnellem Wisch zählt es (Haptik 15 ms, das Bild fällt in zwei Hälften auseinander, 350 ms), sonst federt die Zeile zurück. Ein Tipp öffnet weiter den Artikel, ein Wisch nie. Stück: 1, Gramm und Milliliter: der Rest (bis es Portionsgrössen im Katalog gibt). Ein Toast über der Tab-Leiste bietet «Rückgängig» für 5 Sekunden. Der Wisch ist nur eine Abkürzung: Die Artikelseite behält die Knöpfe (WCAG 2.5.1), die Zeile bekommt keinen zusätzlichen Knopf. Mit `prefers-reduced-motion` entfallen Hälften und Federn.
-- **Auswählen wie in iOS** (8.11.2026): Oben rechts neben dem Titel steht «Auswählen» (basil-700, 44 px), danach «Fertig». Im Auswahlmodus hat jede Zeile links einen Kreis (Silber-Rand, ausgewählt basil-700 mit weissem Haken) und `basil-50` als Hintergrund; Tippen wählt aus, Wischen und Link entfallen. Sobald etwas gewählt ist, werden die Tabs an derselben Stelle zu «Verschieben nach»: der eigene Lagerort grau mit «hier», die drei anderen mit Symbol in ihrer Akzentfarbe (ADR-0060, 12.11.2026). «2 ausgewählt» und «Ändern» stehen neben «Alle auswählen»; eine Leiste unten gibt es nicht mehr, nichts doppelt. Die Auswahl liegt in `use-selection.ts`.
-- **Lang drücken und ziehen** (8.11.2026, `useDragToLocation`): Wer eine Zeile 450 ms hält (im Auswahlmodus 350 ms) und sich dabei weniger als 10 px bewegt, startet den Auswahlmodus mit dieser Zeile; das Handy tickt kurz. Ein Onyx-Pill mit dem Namen (oder «2 Artikel») folgt dem Finger. Die Ziele «Verschieben nach» bekommen einen gestrichelten Rand (`basil-600`), das Ziel unter dem Finger hebt sich ab und wird etwas grösser. Loslassen auf einem Ziel verschiebt, anderswo bleibt der Auswahlmodus offen. Dasselbe gilt für die vier **Töpfe** darunter (ADR-0055): Verwertet `basil-50`/`basil-700`, Entsorgt `today-bg`/`today`, Verarbeiten und Nachkaufen neutral (`surface-muted`), je mindestens 44 pt hoch, Lucide-Symbol und Wort. Ziehen ist eine Abkürzung: «Verschieben nach» bleibt der Weg für Tastatur und Screenreader (WCAG 2.5.7).
+- **Wischen in beide Richtungen** (7.11.2026, beidseitig seit 8.11.2026, `SwipeAction`): In Vorrat und «Heute retten» zieht ein Wisch nach links das Zeilen-Bild weg und zeigt einen brand-700-Streifen («Verwertet»); ein Wisch nach rechts zeigt links einen roten Streifen (`danger`) mit Abfalleimer und «Entsorgt». Am Auslösepunkt (40 %) wird das Symbol grösser und das Handy tickt kurz, so spürst du, ab wann Loslassen zählt. Darin stehen Häkchen, «Verwertet» und klein «−1» untereinander und immer mittig in der freien Fläche; unter 6 rem Breite steht nur das Häkchen, damit kein Text angeschnitten wird. Der Inhalt der Zeile blendet beim Wegziehen bis auf 30 % aus, damit sein angeschnittener Rand nicht mit der Aktion konkurriert. Ab 40 % der Zeilenbreite oder mit schnellem Wisch zählt es (Haptik 15 ms, das Bild fällt in zwei Hälften auseinander, 350 ms), sonst federt die Zeile zurück. Ein Tipp öffnet weiter den Artikel, ein Wisch nie. Stück: 1, Gramm und Milliliter: der Rest (bis es Portionsgrössen im Katalog gibt). Ein Toast über der Tab-Leiste bietet «Rückgängig» für 5 Sekunden. Der Wisch ist nur eine Abkürzung: Die Artikelseite behält die Knöpfe (WCAG 2.5.1), die Zeile bekommt keinen zusätzlichen Knopf. Mit `prefers-reduced-motion` entfallen Hälften und Federn.
+- **Auswählen wie in iOS** (8.11.2026): Oben rechts neben dem Titel steht «Auswählen» (brand-700, 44 px), danach «Fertig». Im Auswahlmodus hat jede Zeile links einen Kreis (Silber-Rand, ausgewählt brand-700 mit weissem Haken) und `brand-50` als Hintergrund; Tippen wählt aus, Wischen und Link entfallen. Sobald etwas gewählt ist, werden die Tabs an derselben Stelle zu «Verschieben nach»: der eigene Lagerort grau mit «hier», die drei anderen mit Symbol in ihrer Akzentfarbe (ADR-0060, 12.11.2026). «2 ausgewählt» und «Ändern» stehen neben «Alle auswählen»; eine Leiste unten gibt es nicht mehr, nichts doppelt. Die Auswahl liegt in `use-selection.ts`.
+- **Lang drücken und ziehen** (8.11.2026, `useDragToLocation`): Wer eine Zeile 450 ms hält (im Auswahlmodus 350 ms) und sich dabei weniger als 10 px bewegt, startet den Auswahlmodus mit dieser Zeile; das Handy tickt kurz. Ein Onyx-Pill mit dem Namen (oder «2 Artikel») folgt dem Finger. Die Ziele «Verschieben nach» bekommen einen gestrichelten Rand (`brand-600`), das Ziel unter dem Finger hebt sich ab und wird etwas grösser. Loslassen auf einem Ziel verschiebt, anderswo bleibt der Auswahlmodus offen. Dasselbe gilt für die vier **Töpfe** darunter (ADR-0055): Verwertet `brand-50`/`brand-700`, Entsorgt `today-bg`/`today`, Verarbeiten und Nachkaufen neutral (`surface-muted`), je mindestens 44 pt hoch, Lucide-Symbol und Wort. Ziehen ist eine Abkürzung: «Verschieben nach» bleibt der Weg für Tastatur und Screenreader (WCAG 2.5.7).
 - **Bilanz als zwei Kreise** (8.11.2026, `OutcomeRings`): «Verwertet» in Onyx, «Entsorgt» in Rot (`danger`), je 96 px mit 9 px Strich, Anteil nach Wert (sonst nach Anzahl). Titel und Kreise stehen auf einer mittleren Achse. Ein Tipp auf einen Kreis öffnet das Journal mit diesem Filter.
 - **Laden-Buchstaben** (8.11.2026, `ShopBadge`, im PDF `shopMark`): ein Buchstabe pro Laden in Farbe und Schriftart seines Schilds (Coop ein oranges «c», Migros ein oranges «M», Denner ein weisses schräges «D» auf Rot, Lidl ein blaues «L» auf gelber Scheibe, Aldi ein weisses «A» auf Dunkelblau mit warmem Rahmen), nur aus Farbe, Buchstabe und einfachen Formen, nie die geschützten Marken selbst, und immer neben dem Namen des Ladens. Er steht auf Quittungszeilen, Artikelzeilen, der Artikelseite und in den Auszügen.
 
@@ -138,12 +138,12 @@ Systemschrift nach Apples Human Interface Guidelines (ADR-0021): SF Pro auf Appl
   | Von der Theke | Oliv | Text `#4F5D27` auf `#ECEEE0` (`olive`/`olive-bg`), Store |
 - **Einfrier-Hinweis:** ein Sheet (Radius 24 px) mit dem Grund je Kategorie und zwei Knöpfen: «Lieber nicht» (Hauptknopf) und «Trotzdem einfrieren».
 - **Startseite:** zuerst der Wert im Kühlschrank als eine dunkle Zeile, dann «Heute retten», ruhige Hinweis-Zeilen, vier Lagerort-Kacheln und die «Bilanz» (ADR-0074). Ab 768 Pixeln bleiben die Kacheln flach (112 px hoch) statt quadratisch.
-- **Navigation:** weisse Leiste unten mit fünf Zielen (Start, Vorrat, ＋ Erfassen, Wissen, Mehr; ADR-0031, ADR-0041), aktives Ziel mit hellgrüner Pill (`basil-100`) hinter dem Icon. ＋ steht in der Mitte und als einziges Icon in einem gefüllten Onyx-Kreis. Unterseiten haben oben links «‹ Titel der vorigen Seite». Ab 1024 Pixeln (iPad quer, Computer) steht dieselbe Liste als Seitenleiste links: 256 px breit, oben Symbol und Name, Icon und Text nebeneinander, Erfassen als Onyx-Zeile, das aktive Ziel auf `basil-100`. Der Inhalt steht rechts daneben (ADR-0092).
+- **Navigation:** weisse Leiste unten mit fünf Zielen (Start, Vorrat, ＋ Erfassen, Wissen, Mehr; ADR-0031, ADR-0041), aktives Ziel mit hellgrüner Pill (`brand-100`) hinter dem Icon. ＋ steht in der Mitte und als einziges Icon in einem gefüllten Onyx-Kreis. Unterseiten haben oben links «‹ Titel der vorigen Seite». Ab 1024 Pixeln (iPad quer, Computer) steht dieselbe Liste als Seitenleiste links: 256 px breit, oben Symbol und Name, Icon und Text nebeneinander, Erfassen als Onyx-Zeile, das aktive Ziel auf `brand-100`. Der Inhalt steht rechts daneben (ADR-0092).
 - **Sheets** (kleine Aufgaben wie «Wo liegt das?», «Im Blick», Einfrieren, Mehrere ändern): unter 768 Pixeln von unten, volle Breite, oben gerundet; ab 768 Pixeln als Dialog in der Mitte, höchstens 512 px breit, rundum 24 px, scrollt selbst, wenn er höher als der Bildschirm wird. Gemeinsame Klassen `sheet-backdrop` und `sheet-panel` in `index.css` (ADR-0093).
 - **Bildschirmgrössen:** Der Inhalt ist höchstens 576 px breit, ab 768 Pixeln 672 px, ab 1024 Pixeln 768 px (ADR-0092). Kurze Listen dürfen ab 1024 Pixeln nebeneinander stehen (unter «Wissen»), lange Listen bleiben einspaltig. Mit Maus oder Trackpad (`pointer-fine`) sagen Tipps «Zieh …» statt «Wisch …». Ein-Tasten-Kürzel gibt es bewusst nicht (WCAG 2.1.4).
 - **Segment-Auswahl** (2–4 kurze Optionen, z. B. «Wo ist es?»): eine graue Spur mit gleich breiten Segmenten, 13 px. Die Lagerort-Tabs im Vorrat sehen gleich aus. Das gewählte Segment ist basilikumgrün mit weisser Schrift statt iOS-weiss, damit der Zustand 3:1 Kontrast hat. Sehr lange Wörter trennen auf schmalen Handys mit Bindestrich.
 - **Auswahl-Chips** (Portionen, Gründe): Pills, die umbrechen.
-- **Primärbutton:** `basil-700`, weisse Schrift (8:1), volle Breite auf Mobile.
+- **Primärbutton:** `brand-700`, weisse Schrift (8:1), volle Breite auf Mobile.
 
 ## Datumsfeld (Ablaufdatum)
 

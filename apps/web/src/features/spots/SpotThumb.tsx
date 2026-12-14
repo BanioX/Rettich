@@ -7,7 +7,7 @@ export function SpotThumb({ photo, size = 40 }: { photo?: string | undefined; si
     <span
       aria-hidden="true"
       style={box}
-      className="flex shrink-0 items-center justify-center rounded-xl bg-surface-muted text-basil-700"
+      className="flex shrink-0 items-center justify-center rounded-xl bg-surface-muted text-brand-700"
     >
       <MapPin size={Math.round(size / 2)} />
     </span>

@@ -6,7 +6,7 @@ type CardVariant = 'default' | 'tip' | 'premium';
 // do not reliably override each other by order in the class attribute.
 const variantClasses: Record<CardVariant, string> = {
   default: 'border-transparent bg-surface shadow-card',
-  tip: 'border-transparent bg-basil-50 text-basil-900',
+  tip: 'border-transparent bg-brand-50 text-brand-900',
   /* The one dark card per page (the value on Start): Onyx with a hairline of silver. */
   premium: 'border-white/10 bg-onyx text-white shadow-float',
 };

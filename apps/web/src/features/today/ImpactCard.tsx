@@ -58,7 +58,7 @@ export function ImpactCard({ from, to }: { from: LocalDate; to: LocalDate }) {
       </div>
       <Link
         to="/more/history"
-        className="mt-2 -mb-1 inline-flex min-h-11 items-center gap-0.5 font-semibold text-basil-700"
+        className="mt-2 -mb-1 inline-flex min-h-11 items-center gap-0.5 font-semibold text-brand-700"
       >
         {messages.history.link}
         <ChevronRight size={18} aria-hidden="true" />

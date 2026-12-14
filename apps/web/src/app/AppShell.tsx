@@ -81,18 +81,18 @@ export function AppShell() {
                   to={to}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl text-xs transition-colors lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-base ${
-                    isActive ? 'font-semibold text-basil-800' : 'font-medium text-ink-muted'
+                    isActive ? 'font-semibold text-brand-800' : 'font-medium text-ink-muted'
                   } ${
                     primary
                       ? 'lg:bg-onyx lg:font-semibold lg:text-white lg:hover:bg-onyx/90'
                       : isActive
-                        ? 'lg:bg-basil-100'
+                        ? 'lg:bg-brand-100'
                         : 'lg:hover:bg-oat lg:hover:text-ink'
                   }`}
                 >
                   <span
                     className={`flex h-8 items-center justify-center rounded-full transition-colors lg:w-auto lg:bg-transparent ${
-                      primary ? 'w-12 bg-onyx text-white' : `w-14 ${isActive ? 'bg-basil-100' : ''}`
+                      primary ? 'w-12 bg-onyx text-white' : `w-14 ${isActive ? 'bg-brand-100' : ''}`
                     }`}
                   >
                     <Icon

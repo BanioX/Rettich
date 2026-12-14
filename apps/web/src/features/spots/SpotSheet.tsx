@@ -162,7 +162,7 @@ export function SpotSheet({
                 onChange={(event) => {
                   setName(event.target.value);
                 }}
-                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-basil-600"
+                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-brand-600"
               />
             </div>
             {photo === null ? (
@@ -220,7 +220,7 @@ export function SpotSheet({
                       <span className="min-w-0 flex-1 truncate font-semibold">{spot.name}</span>
                       {current ? (
                         <>
-                          <Check size={20} aria-hidden="true" className="text-basil-700" />
+                          <Check size={20} aria-hidden="true" className="text-brand-700" />
                           <span className="sr-only">{t.current}</span>
                         </>
                       ) : null}
@@ -245,7 +245,7 @@ export function SpotSheet({
                         }}
                         className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors disabled:opacity-50 ${
                           suits
-                            ? 'bg-basil-700 text-white hover:bg-basil-800'
+                            ? 'bg-brand-700 text-white hover:bg-brand-800'
                             : 'bg-surface-muted text-ink hover:bg-line'
                         }`}
                       >

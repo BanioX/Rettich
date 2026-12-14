@@ -18,7 +18,7 @@ const modeOptions = (Object.keys(t.periodModes) as PeriodMode[]).map((value) => 
   label: t.periodModes[value],
 }));
 const FIELD =
-  'min-h-12 w-full min-w-0 rounded-xl border bg-surface outline-none focus:border-basil-600';
+  'min-h-12 w-full min-w-0 rounded-xl border bg-surface outline-none focus:border-brand-600';
 
 /**
  * The period of a report like a bank statement (ADR-0030): a month or a year closing on the last

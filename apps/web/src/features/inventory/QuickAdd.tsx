@@ -94,7 +94,7 @@ export function QuickAdd() {
               onClick={() => void add(product)}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm font-semibold whitespace-nowrap transition-colors hover:bg-surface-muted disabled:opacity-50"
             >
-              <Plus size={16} aria-hidden="true" className="text-basil-700" />
+              <Plus size={16} aria-hidden="true" className="text-brand-700" />
               <FoodIcon categoryId={product.categoryId} size="xs" />
               {product.name}{' '}
               <span className="font-normal text-ink-muted">
@@ -106,7 +106,7 @@ export function QuickAdd() {
         ))}
       </ul>
       <div className="flex flex-wrap items-center gap-x-3">
-        <p role="status" className="font-semibold text-basil-800">
+        <p role="status" className="font-semibold text-brand-800">
           {status}
         </p>
         {added === null ? null : (
@@ -114,7 +114,7 @@ export function QuickAdd() {
             type="button"
             disabled={busy}
             onClick={() => void undo(added)}
-            className="min-h-11 rounded-xl px-2 font-semibold text-basil-800 underline underline-offset-4 hover:bg-basil-50"
+            className="min-h-11 rounded-xl px-2 font-semibold text-brand-800 underline underline-offset-4 hover:bg-brand-50"
           >
             {messages.inventory.undo}
           </button>
