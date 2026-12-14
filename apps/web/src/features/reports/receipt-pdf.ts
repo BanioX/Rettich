@@ -37,7 +37,7 @@ const mono = (size: number, color: Rgb = C.ink, bold = false): TextStyle => ({
   font: 'courier',
 });
 const tint = (post: ReceiptPost): Rgb =>
-  post.tint === 'saved' ? C.blueText : post.tint === 'lost' ? C.today : C.ink;
+  post.tint === 'saved' ? C.smaragd : post.tint === 'lost' ? C.today : C.ink;
 
 /** A piece of the receipt with its height; `draw` paints it from the top `y`. */
 interface Block {
@@ -147,7 +147,7 @@ function header(
     draw: (doc, top) => {
       let y = top + 12;
       if (pictures.logo === undefined) {
-        card(doc, { x: CENTER - logo / 2, y, width: logo, height: logo }, C.blue, 3.8);
+        card(doc, { x: CENTER - logo / 2, y, width: logo, height: logo }, C.smaragd, 3.8);
       } else {
         roundedPicture(doc, pictures.logo, { x: CENTER - logo / 2, y, size: logo }, 3.8);
       }

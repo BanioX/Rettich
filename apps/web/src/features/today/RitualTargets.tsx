@@ -23,8 +23,8 @@ export function RitualTargets({ over }: { over: DropTarget | null }) {
         data-drop-target={dropKey(BASKET)}
         className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-3xl border-2 border-dashed font-semibold transition-transform ${
           basket
-            ? 'scale-105 border-brand-500 bg-brand-500 text-white'
-            : 'border-brand-500 bg-brand-50 text-brand-800'
+            ? 'scale-105 border-brand-700 bg-brand-700 text-white'
+            : 'border-brand-600 bg-brand-50 text-brand-800'
         }`}
       >
         <ShoppingBasket size={32} />

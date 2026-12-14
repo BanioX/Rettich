@@ -177,7 +177,7 @@ export function ShoppingPage() {
         onChange={(event) => {
           void check(entry.id, event.target.checked);
         }}
-        className="size-6 shrink-0 accent-brand-500"
+        className="size-6 shrink-0 accent-brand-700"
       />
       <div className="min-w-0 flex-1 py-2">
         <label htmlFor={`${id}-${entry.id}`} className="block cursor-pointer">
@@ -267,7 +267,7 @@ export function ShoppingPage() {
           autoComplete="off"
           rows={3}
           maxLength={500}
-          className="min-h-24 w-full rounded-xl border border-line bg-surface px-4 py-3 text-lg outline-none focus:border-brand-500"
+          className="min-h-24 w-full rounded-xl border border-line bg-surface px-4 py-3 text-lg outline-none focus:border-brand-600"
         />
         <p id={`${id}-hint`} className="text-sm text-ink-muted">
           {t.hint}

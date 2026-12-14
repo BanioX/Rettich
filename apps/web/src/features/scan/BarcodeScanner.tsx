@@ -215,7 +215,7 @@ export function BarcodeScanner({ onCode }: { onCode: (raw: string) => void }) {
         {state === 'denied' ? t.denied : state === 'unavailable' ? t.unavailable : message}
       </p>
 
-      <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink has-focus-visible:outline-2 has-focus-visible:outline-brand-500">
+      <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink has-focus-visible:outline-2 has-focus-visible:outline-brand-600">
         <ImageUp size={20} aria-hidden="true" />
         {t.photo}
         {/* No «capture»: phones then offer the camera and the photo library. */}
@@ -263,7 +263,7 @@ export function BarcodeScanner({ onCode }: { onCode: (raw: string) => void }) {
             inputMode="numeric"
             enterKeyHint="done"
             autoComplete="off"
-            className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-500"
+            className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600"
           />
         </div>
         <Button variant="secondary" onClick={submitManual}>

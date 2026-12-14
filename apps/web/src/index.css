@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens – see docs/design.md and docs/marke.md.
- * ONESTRAND: black, silver, blue. Every text/background pair meets WCAG AA (`pnpm contrast`).
+ * rettich design tokens – see docs/design.md.
+ * Premium: Smaragd, Silber, Onyx. Every text/background pair meets WCAG AA.
  */
 @theme {
   /* System font (ADR-0021): SF Pro on Apple devices, Roboto on Android, Segoe UI on Windows.
@@ -12,81 +12,97 @@
     sans-serif;
   --font-display: var(--font-sans);
 
-  /* ONESTRAND (ADR-0113, docs/marke.md): black, silver and blue, and nothing else. Blue is what
-     you tap and what is chosen; red and amber only tell a status. The blue scale is built in
-     OKLCH (hue 260) on the steps of the house: 400 = #5aa2ff (blue on black), 500 = #0a6cff
-     (the blue), 700 = #0647b8. Every pairing is proven by `pnpm contrast` in light and dark. */
-  --color-brand-50: #f1f6fe;
-  --color-brand-100: #deeaff;
-  --color-brand-200: #bcd5fe;
-  --color-brand-300: #93bcff;
-  --color-brand-400: #5aa2ff;
-  --color-brand-500: #0a6cff; /* the blue: buttons, chosen segment, switches, focus */
-  --color-brand-600: #015ad7; /* pressed */
-  --color-brand-700: #0647b8; /* blue as text on silver and white */
-  --color-brand-800: #003990;
-  --color-brand-900: #032966;
-  --color-brand-950: #03173b;
+  /* Brand: three premium tones (Alban, 7.11.2026; ADR-0035, docs/design.md).
+     Smaragd: a deep emerald for what you tap and what is chosen (700), with tints and shades in
+     OKLCH (hue 163). Silber: cool silver neutrals for ground, surfaces and lines. Onyx: a soft
+     black for text and the one dark hero card. WCAG AA for every text pair. */
+  --color-brand-50: #eef9f3;
+  --color-brand-100: #d7f1e3;
+  --color-brand-200: #b4e0ca;
+  --color-brand-300: #87c8a9;
+  --color-brand-400: #59a884;
+  --color-brand-500: #358b68;
+  --color-brand-600: #207453;
+  --color-brand-700: #135e42; /* Smaragd: buttons, chosen segment, active tab */
+  --color-brand-800: #0d4a33;
+  --color-brand-900: #073524;
+  --color-brand-950: #031f14;
 
-  /* Silver: ground, surfaces and lines, cool like the house's metal. */
-  --color-oat: #f2f4f7;
+  /* Silber */
+  --color-oat: #f3f4f6;
   --color-surface: #ffffff;
-  --color-surface-muted: #e8ebef;
-  --color-line: #d8dce2;
-  --color-silver: #c5cad2;
+  --color-surface-muted: #e9ebed;
+  --color-line: #dbdee2;
+  --color-silver: #babec4;
 
-  /* Black: text and the one dark surface (night, a breath of blue in it). */
-  --color-ink: #0a0c10;
-  --color-ink-muted: #565d68;
-  --color-onyx: #05070b;
+  /* Onyx */
+  --color-ink: #14161a;
+  --color-ink-muted: #5b6168;
+  --color-onyx: #0d1012;
 
-  /* Status only (always paired with text, never colour alone): amber for soon, one red for
-     «heute», «Entsorgt» and «Nicht mehr verwenden» (ADR-0075). */
+  /* Expiry status (always paired with text, never colour alone) */
   --color-soon: #8a4b0f;
   --color-soon-bg: #fff1df;
   --color-apricot: #e39a3b; /* outline of the «Geöffnet» badge */
+  /* One red (ADR-0075): «heute», «Entsorgt» and «Nicht mehr verwenden» share it. */
   --color-today: #b3261e;
   --color-today-bg: #fdebe6;
   --color-danger: #b3261e;
 
-  --shadow-card: 0 1px 2px rgb(10 12 16 / 0.05), 0 2px 10px rgb(10 12 16 / 0.05);
-  --shadow-float: 0 8px 24px rgb(10 12 16 / 0.1);
+  /* Storage locations: fridge = brand, freezer = ice, pantry = wheat, reserve = olive */
+  --color-ice: #2a6b8c;
+  --color-ice-bg: #e6f3f8;
+  --color-wheat: #8a5f14;
+  --color-wheat-bg: #f8f0dc;
+  /* Notvorrat (long-term emergency stock) */
+  --color-olive: #4f5d27;
+  --color-olive-bg: #eceee0;
+
+  --shadow-card: 0 1px 2px rgb(20 22 26 / 0.05), 0 2px 10px rgb(20 22 26 / 0.05);
+  --shadow-float: 0 8px 24px rgb(20 22 26 / 0.1);
 }
 
 /*
- * Dunkelmodus (ADR-0081): follows the device. The room is black as on the house's site and in
- * iOS, surfaces are raised night tones, text is lit silver, and blue as text is the house's
- * #5aa2ff. Fills keep #0a6cff with white text.
+ * Dunkelmodus (ADR-0081): follows the setting of the device, like the iPhone apps. The same three
+ * tones at night: a near-black ground, dark silver surfaces, light Onyx text. Every pair keeps
+ * WCAG AA; an axe check runs in dark mode too (e2e/dark-mode.spec.ts).
  */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --color-oat: #000000;
-    --color-surface: #0f1217;
-    --color-surface-muted: #1c2028;
-    --color-line: #2b303a;
-    --color-silver: #9aa1ac;
-    --color-ink: #f4f6f9;
-    --color-ink-muted: #9aa1ac;
+    --color-oat: #0b0c0e;
+    --color-surface: #17191c;
+    --color-surface-muted: #25282c;
+    --color-line: #30343a;
+    --color-silver: #9ba1a8;
+    --color-ink: #eef0f2;
+    --color-ink-muted: #a6acb3;
     /* The dark card and the ＋ button lift a little off the ground. */
-    --color-onyx: #1f242d;
+    --color-onyx: #2a2e33;
     /* Tints for tip cards, the chosen row and the active tab. */
-    --color-brand-50: #0a1a33;
-    --color-brand-100: #0f2852;
+    --color-brand-50: #10241a;
+    --color-brand-100: #16332a;
     --color-soon: #f2b46b;
     --color-soon-bg: #35260f;
     --color-today-bg: #3a1714;
-    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.05);
-    --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.07), 0 8px 24px rgb(0 0 0 / 0.6);
+    --color-ice: #8ccbe8;
+    --color-ice-bg: #12262f;
+    --color-wheat: #e2bb72;
+    --color-wheat-bg: #2b2312;
+    --color-olive: #bccb8f;
+    --color-olive-bg: #22271a;
+    --shadow-card: 0 0 0 1px rgb(255 255 255 / 0.04);
+    --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 24px rgb(0 0 0 / 0.5);
   }
 
-  /* Blue and red as text need a lighter tone on the dark ground; as a fill with white text
+  /* Green and red as text need a lighter tone on the dark ground; as a fill with white text
      (buttons, the chosen segment, «Nicht mehr verwenden») they stay as they are. */
+  .text-brand-600,
   .text-brand-600,
   .text-brand-700,
   .text-brand-800,
   .text-brand-900 {
-    color: var(--color-brand-400);
+    color: var(--color-brand-300);
   }
   .text-today,
   .text-danger {
@@ -110,7 +126,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-500);
+    outline: 2px solid var(--color-brand-600);
     outline-offset: 2px;
   }
 

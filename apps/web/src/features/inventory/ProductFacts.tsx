@@ -164,7 +164,7 @@ function NutritionPhoto({ item, intro }: { item: InventoryItemView; intro: strin
   return (
     <div className="space-y-3">
       <p className="text-sm text-ink-muted">{intro}</p>
-      <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink transition-colors hover:bg-surface-muted has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-500">
+      <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink transition-colors hover:bg-surface-muted has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600">
         <Camera size={20} aria-hidden="true" />
         {t.photo.choose}
         <input

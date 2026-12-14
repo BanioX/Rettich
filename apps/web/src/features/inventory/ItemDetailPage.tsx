@@ -504,7 +504,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
               autoComplete="off"
               aria-invalid={otherInvalid}
               aria-describedby="other-amount-error"
-              className={`min-h-12 w-40 rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-500 ${
+              className={`min-h-12 w-40 rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600 ${
                 otherInvalid ? 'border-today' : 'border-line'
               }`}
             />

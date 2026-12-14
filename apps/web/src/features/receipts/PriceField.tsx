@@ -62,7 +62,7 @@ export function PriceField({
           setText(null);
         }
       }}
-      className="min-h-11 w-20 shrink-0 rounded-lg border border-brand-500 bg-surface px-2 text-right font-semibold tabular-nums outline-none"
+      className="min-h-11 w-20 shrink-0 rounded-lg border border-brand-600 bg-surface px-2 text-right font-semibold tabular-nums outline-none"
     />
   );
 }

@@ -57,14 +57,14 @@ const sampleItems: { categoryId: string; name: string; meta: string; tone: Tone;
       categoryId: 'frozen-vegetables',
       name: 'Erbsen',
       meta: '750 g · Tiefkühler',
-      tone: 'neutral',
+      tone: 'ice',
       label: 'bis März',
     },
     {
       categoryId: 'reserve-freeze-dried',
       name: 'Risotto gefriergetrocknet',
       meta: '120 g · Notvorrat',
-      tone: 'neutral',
+      tone: 'olive',
       label: 'bis 2051',
     },
   ];
@@ -206,6 +206,9 @@ export function StyleguidePage() {
           <StatusChip tone="soon">in 2 Tagen</StatusChip>
           <StatusChip tone="today">heute</StatusChip>
           <StatusChip tone="danger">Nicht mehr verwenden</StatusChip>
+          <StatusChip tone="ice">eingefroren</StatusChip>
+          <StatusChip tone="wheat">Vorrat</StatusChip>
+          <StatusChip tone="olive">Notvorrat</StatusChip>
           <StatusChip tone="neutral">geteilt</StatusChip>
         </div>
       </section>

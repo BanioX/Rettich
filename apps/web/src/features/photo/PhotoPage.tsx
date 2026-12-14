@@ -87,12 +87,12 @@ export function PhotoPage({ readers = deviceReaders }: { readers?: PhotoReaders 
           <p className="text-ink-muted">{t.intro}</p>
           <CameraInput
             onPhotos={pick}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 font-semibold text-white transition-colors hover:bg-brand-600"
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 font-semibold text-white transition-colors hover:bg-brand-800"
           >
             <Camera size={20} aria-hidden="true" />
             {t.take}
           </CameraInput>
-          <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-brand-700 transition-colors hover:bg-brand-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-500">
+          <label className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-brand-700 transition-colors hover:bg-brand-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600">
             <ImageUp size={20} aria-hidden="true" />
             {t.choose}
             <input
