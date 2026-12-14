@@ -293,7 +293,7 @@ export function MatchRow({
             }}
             className={`inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-semibold transition-colors ${
               decision === 'yes'
-                ? 'bg-brand-500 text-white'
+                ? 'bg-brand-700 text-white'
                 : 'border border-line bg-surface text-brand-800 hover:bg-surface-muted'
             }`}
           >

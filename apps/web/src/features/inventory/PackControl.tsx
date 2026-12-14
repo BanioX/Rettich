@@ -77,7 +77,7 @@ export function PackControl({
           disabled={busy}
           aria-label={t.packTap(left, start)}
           aria-haspopup="dialog"
-          className="-m-1 shrink-0 select-none rounded-full p-1 [-webkit-touch-callout:none] hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-500 active:scale-95 disabled:opacity-60"
+          className="-m-1 shrink-0 select-none rounded-full p-1 [-webkit-touch-callout:none] hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-600 active:scale-95 disabled:opacity-60"
           onPointerDown={() => {
             held.current = false;
             stop();
@@ -121,7 +121,7 @@ export function PackControl({
           disabled={busy}
           aria-label={t.packMore}
           aria-haspopup="dialog"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-500"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-600"
           onClick={() => {
             setMenu(true);
           }}

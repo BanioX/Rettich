@@ -35,7 +35,7 @@ function Rows({ title, rows }: { title: string; rows: Row[] }) {
           >
             <span
               aria-hidden="true"
-              className={`grid size-6 shrink-0 place-items-center rounded-full ${row.there ? 'bg-brand-500 text-white' : 'border border-line'}`}
+              className={`grid size-6 shrink-0 place-items-center rounded-full ${row.there ? 'bg-brand-700 text-white' : 'border border-line'}`}
             >
               {row.there ? <Check size={14} /> : null}
             </span>

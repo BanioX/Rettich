@@ -8,8 +8,8 @@ Auftrag von Alban, 14.12.2026: Rettich heisst sichtbar **Onestrand Food**, errei
 - **Geparkt bleibt geparkt:** Abzeichen, Retten als Ritual und Klimabilanz (ADR-0101) sind in 1.0 nicht sichtbar. Ihr Code bleibt, ihre Texte werden trotzdem übersetzt, damit sie sich ohne Lücke zurückholen lassen.
 - **Neu sichtbar mit 1.0:**
   1. der Name «Onestrand Food» auf jeder Fläche, aus einer Stelle im Code;
-  2. die Farben von ONESTRAND (Schwarz, Silber, Blau) in Hell und Dunkel, Rot und Bernstein nur als Status;
-  3. das App-Zeichen aus der Geometrie von ONESTRAND;
+  2. die Farben bleiben Smaragd, Silber, Onyx (ADR-0114; Blau trägt bei Lebensmitteln nicht);
+  3. das App-Zeichen aus der Geometrie von ONESTRAND, in Elfenbein und Mint auf Smaragd;
   4. Deutsch und Englisch mit Schalter beim ersten Start und in den Einstellungen;
   5. Anleitung und Manual, ein Wiki aus den Daten, ein Trailer aus der echten App, README auf Englisch und Deutsch.
 - **Nicht in 1.0:** Konten, Sync, weitere Sprachen (FR, IT), weitere Währungen in den Schätzwerten (TD-09), die offenen Flächen-Aufträge K7 und K12 (siehe 4).
@@ -36,7 +36,7 @@ Ebenfalls technisch und unverändert, ohne eigenen Test: die internen Ereignisna
 | Texte der App | `apps/web/src/app/messages.de-CH.ts` | `appName` und rund 80 Sätze mit «Rettich» |
 | Titel im Browser, Home-Bildschirm | `apps/web/index.html` (`title`, `apple-mobile-web-app-title`) | «Rettich» |
 | Manifest | `apps/web/vite.config.ts` (`name`, `short_name`, Verknüpfungen, Teilen-Ziel) | «Rettich» |
-| App-Zeichen | `apps/web/public/icon.svg`, PNGs aus `apps/web/scripts/icons.ts` | Möbiusband von ONESTRAND auf Schwarz, erzeugt aus BanioX/onestrand |
+| App-Zeichen | `apps/web/public/icon.svg`, PNGs aus `apps/web/scripts/icons.ts` | Möbiusband von ONESTRAND in Elfenbein und Mint auf Smaragd, erzeugt aus BanioX/onestrand (ADR-0114) |
 | PDF-Auszüge | `features/reports/report-pdf.ts`, `receipt-pdf.ts`, `pdf-kit.ts` | Wortmarke, Logo, Titel, Ersteller, Fusszeile |
 | Dateinamen | `features/household/export-files.ts`, `ReportCard.tsx`, `CalendarReminder.tsx` | `rettich-JJJJ-MM-TT.json`, `rettich-bericht-….pdf`, `rettich-….ics` |
 | Kalender-Eintrag | `packages/core/src/calendar.ts` (`PRODID`), Titel im Katalog | «Rettich: … läuft morgen ab» |
@@ -118,6 +118,7 @@ Keine gemeldeten Fehler offen. Bekannte Lücken aus den Registern:
 | Punkt | Erledigt |
 | --- | --- |
 | 1. Name | «Onestrand Food» aus `packages/core/src/brand.ts` auf jeder Fläche (#386, ADR-0112) |
-| 2. Farben | Schwarz, Silber, Blau in Hell und Dunkel, Rot und Bernstein nur als Status (#392, ADR-0113); Token `brand-*` (#389); Beweis mit `pnpm contrast` in der CI (#391) |
+| 2. Farben | Smaragd, Silber, Onyx bleiben (#394, ADR-0114). Blau (#392, ADR-0113) war einen halben Tag drin. Token `brand-*` (#389); jede Paarung von Schrift und Grund prüft `pnpm contrast` in der CI (#391) |
+| 3. App-Zeichen | das Band von ONESTRAND in Elfenbein und Mint auf Smaragd (#387, ADR-0114) |
 
 Repo umbenennen, Marke anmelden und die App für Suchmaschinen öffnen entscheidet nur Alban. Bis dahin bleibt `noindex`.

@@ -39,15 +39,15 @@ describe('ItemBadges', () => {
     expect(container.innerHTML).toBe('');
   });
 
-  it('keeps them silver, only «Geöffnet» has the amber outline of a status', () => {
+  it('gives the tones their classes: ice filled, ice outline, apricot outline, olive', () => {
     render(<ItemBadges badges={all} />);
     const [made, leftover, frozen, thawed, ready, opened, loose] = screen.getAllByRole('listitem');
     expect(made?.className).toContain('bg-surface-muted');
     expect(leftover?.className).toContain('bg-surface-muted');
-    expect(frozen?.className).toContain('bg-surface-muted');
-    expect(thawed?.className).toContain('border-line');
+    expect(frozen?.className).toContain('bg-ice-bg');
+    expect(thawed?.className).toContain('border-ice');
     expect(ready?.className).toContain('bg-surface-muted');
     expect(opened?.className).toContain('border-apricot');
-    expect(loose?.className).toContain('bg-surface-muted');
+    expect(loose?.className).toContain('bg-olive-bg');
   });
 });

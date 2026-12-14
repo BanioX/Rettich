@@ -37,7 +37,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      // The home-screen icons (the band in 3D, ADR-0112) are fetched by the system when the app is
+      // The home-screen icons (the band on Smaragd, ADR-0114) are fetched by the system when the app is
       // added; the app itself only shows icon.svg, which is precached with the other SVGs.
       includeManifestIcons: false,
       workbox: {
@@ -77,8 +77,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/',
         scope: '/',
-        theme_color: '#f2f4f7',
-        background_color: '#f2f4f7',
+        theme_color: '#f3f4f6',
+        background_color: '#f3f4f6',
         // PNGs from scripts/icons.ts: Android needs 192 and 512 px to offer «install».
         icons: [
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },

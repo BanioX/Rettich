@@ -31,7 +31,7 @@ const kindOptions = DateKindSchema.options.map((value) => ({ value, label: t.dat
 const locationOptions = locationOrder.map((value) => ({ value, label: messages.locations[value] }));
 const sortedCategories = [...CATEGORIES].sort((a, b) => a.name.de.localeCompare(b.name.de, 'de'));
 const fieldClass = (invalid: boolean) =>
-  `min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-500 ${
+  `min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600 ${
     invalid ? 'border-today' : 'border-line'
   }`;
 

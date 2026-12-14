@@ -134,7 +134,7 @@ export function ReportCard() {
                 onChange={(event) => {
                   setDaysText(event.target.value.replace(/\D/g, ''));
                 }}
-                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-500"
+                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600"
               />
             </div>
           ) : null}
