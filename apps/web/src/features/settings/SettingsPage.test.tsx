@@ -35,6 +35,8 @@ describe('«Einstellungen» (ADR-0098)', () => {
     expect(hrefs(household)).toEqual(['/settings/people', '/settings/data']);
     const device = screen.getByRole('region', { name: messages.settings.device });
     expect(hrefs(device)).toEqual(['/settings/extras']);
+    const app = screen.getByRole('region', { name: messages.settings.app });
+    expect(hrefs(app)).toEqual(['/settings/about']);
   });
 
   it('hides «Personen» in Normal and names the set: Normal, Erweitert or an own choice', async () => {

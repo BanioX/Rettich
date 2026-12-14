@@ -1,4 +1,4 @@
-import { ShieldCheck, SlidersHorizontal, Users } from 'lucide-react';
+import { Info, ShieldCheck, SlidersHorizontal, Users } from 'lucide-react';
 import { useState } from 'react';
 import { extrasLevel, isShown, useExtras } from '../../app/extras';
 import { messages } from '../../app/messages.de-CH';
@@ -42,9 +42,13 @@ export function SettingsPage() {
       detail: messages.more.extrasDetail[extrasLevel(extras)],
     },
   ];
+  const app: MenuEntry[] = [
+    { to: '/settings/about', icon: Info, title: messages.pages.about, detail: t.aboutDetail },
+  ];
   const groups = [
     { id: 'household', title: t.household, entries: household },
     { id: 'device', title: t.device, entries: device },
+    { id: 'app', title: t.app, entries: app },
   ];
   return (
     <div className="space-y-6">

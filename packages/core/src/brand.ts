@@ -16,4 +16,8 @@ export const brand = {
   },
   /** The start of file names: exports, reports, calendar entries. */
   filePrefix: 'onestrand-food',
+  /** Where the source is offered to everyone who uses the app (GNU AGPLv3, section 13; ADR-0102). */
+  source: 'https://github.com/BanioX/Rettich',
+  /** The copyright line the attribution notice in NOTICE asks every deployment to keep. */
+  copyright: '© 2026 Alban Hyseni',
 } as const;

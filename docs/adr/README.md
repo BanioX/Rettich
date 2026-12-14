@@ -122,3 +122,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0112](0112-onestrand-food.md) | Onestrand Food: Marke ONESTRAND, Rettich bleibt technischer Name | angenommen | 2026-12-14 |
 | [0113](0113-onestrand-colours.md) | Farben von ONESTRAND: Schwarz, Silber, Blau | abgelöst durch ADR-0114 (14.12.2026) | 2026-12-14 |
 | [0114](0114-food-keeps-smaragd.md) | Onestrand Food behält Smaragd, das Band von ONESTRAND auf Smaragd als Logo | angenommen | 2026-12-14 |
+| [0115](0115-about-page.md) | Die Seite «Über Onestrand Food»: Version, Quelltext, Lizenz | angenommen | 2026-12-14 |

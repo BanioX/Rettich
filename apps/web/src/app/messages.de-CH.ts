@@ -35,6 +35,7 @@ export const messages = {
     people: 'Personen',
     extras: 'Funktionen',
     settings: 'Einstellungen',
+    about: `Über ${brand.name}`,
   },
   placeholder: 'Kommt bald.',
   loading: 'Wird geladen …',
@@ -1175,6 +1176,19 @@ export const messages = {
     open: 'Einstellungen',
     household: 'Haushalt',
     device: 'Auf diesem Gerät',
+    app: 'App',
+    aboutDetail: 'Version, Quelltext und Lizenz',
+  },
+  /** «Über» (ADR-0115): who made the app, under which licence, and where its source is. */
+  about: {
+    version: (version: string) => `Version ${version}`,
+    source: 'Quelltext',
+    sourceDetail: 'Offen auf GitHub',
+    licenceTitle: 'Lizenz',
+    licence: `${brand.name} ist freie Software unter der GNU Affero General Public License, Version 3. Du darfst die App nutzen, verändern und weitergeben. Wer eine veränderte Fassung anbietet, legt ihren Quelltext offen und nennt den Urheber.`,
+    marks: `Die Lizenz gibt keine Rechte an den Namen ${brand.house} und ${brand.name} und am Band, dem Zeichen der App.`,
+    dataTitle: 'Daten',
+    data: 'Kein Konto: Dein Vorrat bleibt auf deinem Gerät. Der Produktkatalog stammt zum grössten Teil von Open Food Facts, unter der Open Database License (ODbL).',
   },
   /** «Funktionen» (ADR-0095, ADR-0099): Einfach, Normal, Erweitert; every extra group switchable. */
   extras: {
