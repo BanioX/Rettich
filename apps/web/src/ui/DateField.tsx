@@ -132,7 +132,7 @@ export function DateField({
               onClick={() => {
                 choose(preset.date);
               }}
-              className={`min-h-10 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
                 selected
                   ? 'border-basil-700 bg-basil-700 text-white'
                   : 'border-line bg-surface text-ink hover:bg-surface-muted'

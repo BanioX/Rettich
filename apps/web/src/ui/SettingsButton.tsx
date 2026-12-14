@@ -40,7 +40,7 @@ export function SettingsButton() {
           // Private mode without storage: «Zurück» then leads to «Start».
         }
       }}
-      className="-mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
+      className="relative -mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
     >
       <Settings size={24} strokeWidth={1.75} aria-hidden="true" />
     </Link>

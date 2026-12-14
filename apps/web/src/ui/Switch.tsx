@@ -8,7 +8,10 @@ interface SwitchProps {
   disabled?: boolean;
 }
 
-/** An iOS switch (ADR-0021): 56 × 32 px, emerald when on, with `role="switch"` for screen readers. */
+/**
+ * An iOS switch (ADR-0021): 56 × 32 px to see, 56 × 46 px to tap (an invisible margin above and
+ * below), emerald when on, with `role="switch"` for screen readers.
+ */
 export function Switch({ checked, onChange, labelledBy, describedBy, disabled }: SwitchProps) {
   return (
     <button
@@ -21,7 +24,7 @@ export function Switch({ checked, onChange, labelledBy, describedBy, disabled }:
       onClick={() => {
         onChange(!checked);
       }}
-      className={`relative h-8 w-14 shrink-0 rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-basil-600 disabled:opacity-50 ${
+      className={`relative h-8 w-14 shrink-0 rounded-full border transition-colors after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-basil-600 disabled:opacity-50 ${
         checked ? 'border-basil-700 bg-basil-700' : 'border-line bg-surface-muted'
       }`}
     >

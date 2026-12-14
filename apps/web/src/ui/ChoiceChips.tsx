@@ -28,7 +28,7 @@ const CHOSEN_DANGER = 'bg-danger text-white shadow-card';
 const LOOKS = {
   chips: {
     group: 'flex flex-wrap gap-2',
-    option: `flex min-h-11 items-center justify-center rounded-full border px-4 text-sm whitespace-nowrap ${FOCUS}`,
+    option: `flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm whitespace-nowrap ${FOCUS}`,
     chosen: `border-basil-700 ${CHOSEN}`,
     chosenDanger: `border-danger ${CHOSEN_DANGER}`,
     idle: 'border-line bg-surface text-ink hover:bg-surface-muted',
