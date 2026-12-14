@@ -3,7 +3,7 @@ import type { Messages } from './messages';
 import { messages as german } from './messages.de-CH';
 
 /** Any part of the catalogue, down to single texts. */
-type Part<T> = T extends string | number | ((...args: never[]) => unknown)
+export type Part<T> = T extends string | number | ((...args: never[]) => unknown)
   ? T
   : { readonly [K in keyof T]?: Part<T[K]> };
 
