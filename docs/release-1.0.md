@@ -100,4 +100,17 @@ Keine gemeldeten Fehler offen. Bekannte Lücken aus den Registern:
   - Service Worker: Prüfung, dass `navigateFallback` keine Dateien unter `/.well-known/` und keine Downloads abfängt (Test besteht für `security.txt`).
 - **Migration:** Eine Sicherung von 0.24.0, mit und ohne Passwort, muss sich in 1.0 zurückholen lassen. Sie liegt als erfundene Testdatei im Repo und prüft sie bis zum Release in jedem Lauf.
 
+### Stand nach Phase 1 (14.12.2026)
+
+| Lücke | Erledigt |
+| --- | --- |
+| Dependabot | Werkzeuge und Pages-Actions in einem PR, Zod 4 mit `error` statt `message` |
+| Tote Dateien, TD-05 | `preview.log` und der Listen-Parser gelöscht (ADR-0109); `*.log` steht in `.gitignore` |
+| Migration | Sicherungen von 0.24.0 mit und ohne Passwort als erfundene Testdateien; Unit-Test vergleicht jede Tabelle, E2E importiert beide |
+| Sicherheit | Import über 64 MB abgewiesen; CSP zusätzlich als `meta` in `index.html` (ADR-0100, Nachtrag) |
+| Offline | E2E startet die App nach dem ersten Besuch ohne Netz, zeigt Start, erfasst einen Artikel und öffnet Wissen |
+| Barrierefreiheit | Durchgang über 24 Seiten in vier Grössen, hell und dunkel: axe ohne Befund. Schalter, Datum-Chips, 1/2/3-Chips und Zurück-Links auf 44 px gebracht. E2E prüft Tippflächen auf 15 Seiten und jeden Tastatur-Stopp auf 5 Seiten |
+| TD-19 | Unit-Tests für Scan (10 → 84 %), Journal (61 → 97 %) und Quittung (56 → 62 %) |
+| TD-24 | bleibt offen: Wrangler als Abhängigkeit lädt jedem Install das workerd-Programm; die feste Version gehört in den Befehl im Cloudflare-Dashboard, das stellt Alban um |
+
 Repo umbenennen, Marke anmelden und die App für Suchmaschinen öffnen entscheidet nur Alban. Bis dahin bleibt `noindex`.
