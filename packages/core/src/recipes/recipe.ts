@@ -42,7 +42,7 @@ export const RecipeSchema = z
         (ingredient) =>
           ingredient.staple || ingredient.categories.length > 0 || ingredient.words.length > 0,
       ),
-    { message: 'Every ingredient but staples needs a category or a word to match food at home' },
+    { error: 'Every ingredient but staples needs a category or a word to match food at home' },
   );
 export type Recipe = z.infer<typeof RecipeSchema>;
 

@@ -75,10 +75,10 @@ export const PortioningSchema = z
     splits: z.array(z.int().min(2).max(12)).max(3),
   })
   .refine((portioning) => portioning.packs === undefined || portioning.unit === 'pcs', {
-    message: 'Pack sizes count pieces',
+    error: 'Pack sizes count pieces',
   })
   .refine((portioning) => portioning.sharedPack !== true || portioning.packs !== undefined, {
-    message: 'A shared pack needs its sizes',
+    error: 'A shared pack needs its sizes',
   });
 export type Portioning = z.infer<typeof PortioningSchema>;
 
@@ -124,13 +124,13 @@ export const CategorySchema = z
     tips: z.object({ de: z.array(z.string().min(1).max(140)).max(3) }),
   })
   .refine((category) => shelfLifeAt(category, category.defaultLocation) !== null, {
-    message: 'The default location needs a shelf life',
+    error: 'The default location needs a shelf life',
   })
   .refine((category) => category.isFood || category.group === 'non_food', {
-    message: 'Non-food categories belong to the non_food group',
+    error: 'Non-food categories belong to the non_food group',
   })
   .refine((category) => category.soldLoose !== true || category.afterOpeningDays !== undefined, {
-    message: 'Food sold loose needs a shelf life after opening',
+    error: 'Food sold loose needs a shelf life after opening',
   });
 export type Category = z.infer<typeof CategorySchema>;
 
