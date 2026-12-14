@@ -17,3 +17,6 @@ test-results/
 
 # Erzeugt von scripts/catalog/build.mjs, ein Produkt pro Zeile (ADR-0045)
 apps/web/public/catalog/
+
+# Backups as version 0.24.0 wrote them, one line each; never reformat (release 1.0)
+apps/web/src/data/fixtures/
