@@ -4,7 +4,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 
 **Pflege:** Wer ein ADR anlegt oder dessen Status ändert, führt diese Tabelle im selben PR nach. Ein abgelöstes ADR bleibt als Verlauf stehen, seine Statuszeile nennt das ADR, das es ablöst.
 
-**Stand:** 15.11.2026, 96 Entscheide.
+**Stand:** 14.12.2026, 109 Entscheide.
 
 | Nr. | Titel | Status | Datum |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0009](0009-backend-stack.md) | Backend-Stack und Betrieb (nach dem Muster von HUB-042) | angenommen; noch nicht umgesetzt (Meilenstein C) | 2026-11-06 |
 | [0010](0010-auth.md) | Registrierung und Login | angenommen; noch nicht umgesetzt (Meilenstein C) | 2026-11-06 |
 | [0011](0011-quantities-opening-outcomes.md) | Mengen, Öffnungsregel und Abschliessen mit Grund | angenommen; Punkt 5 abgelöst durch ADR-0046 | 2026-11-06 |
-| [0012](0012-bring-your-own-ai.md) | KI-Erkennung über die KI der Nutzer:innen («Bring your own AI») | teilweise abgelöst: Stufe 1 entfernt, Stufe 2 offen | 2026-11-06 |
+| [0012](0012-bring-your-own-ai.md) | KI-Erkennung über die KI der Nutzer:innen («Bring your own AI») | teilweise abgelöst: Stufe 1 entfernt, Parser gelöscht ([0109](0109-list-parser-removed.md)), Stufe 2 offen | 2026-11-06 |
 | [0013](0013-preview-deployments-cloudflare.md) | Vorschau-Deployments auf Cloudflare Workers | angenommen | 2026-11-06 |
 | [0014](0014-barcode-scanning.md) | Barcode- und QR-Scan im Browser (ZXing als WebAssembly, selbst gehostet) | angenommen | 2026-11-06 |
 | [0015](0015-licensing.md) | Lizenz proprietär | abgelöst durch [0102](0102-agpl-3-license.md) | 2026-11-06 |
@@ -116,3 +116,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0106](0106-calm-three-modes.md) | Ruhige Abstufung der drei Stufen «Einfach», «Normal» und «Erweitert» | angenommen | 2026-11-30 |
 | [0107](0107-back-step-without-second-movement.md) | Zurück durch das System ohne zweite Bewegung | angenommen | 2026-11-30 |
 | [0108](0108-extended-by-default.md) | Neue Personen starten in «Erweitert» | angenommen | 2026-11-30 |
+| [0109](0109-list-parser-removed.md) | Der ungenutzte Listen-Parser ist gelöscht | angenommen | 2026-12-14 |

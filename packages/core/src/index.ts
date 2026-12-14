@@ -44,7 +44,6 @@ export * from './catalog/perishability';
 export * from './catalog/receipt-words';
 export * from './value';
 export * from './quantity';
-export * from './import/ai-import';
 export * from './catalog/open-food-facts';
 export * from './metrics';
 export * from './achievements';

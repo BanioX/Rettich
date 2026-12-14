@@ -27,7 +27,7 @@ Der Name auf dem Bildschirm ändert sich, die Kennungen nicht (ADR-0032). Ein ne
 | Pakete | `fridgeai`, `@fridgeai/core`, `@fridgeai/web` | Imports, Lockfile |
 | Cloudflare-Projekt | `fridgeai` und damit die Web-Adresse | Adresse = Speicher im Browser. Die Adresse ist nicht Teil von 1.0; ändert sie später, braucht jede Person einmal Export und Import (ADR-0100) |
 
-Ebenfalls technisch und unverändert, ohne eigenen Test: die internen Ereignisnamen `rettich-extras-change` und `rettich-open-food-facts-change`, die Symbolnamen `rettich-*` der eigenen Lebensmittel-Symbole, der Schlüssel `"fridgeai": 1` im Listen-Import, der Name `RettichBot` des Katalog-Crawlers (ADR-0045) und das Repo `BanioX/Rettich` (Umbenennen macht nur Alban).
+Ebenfalls technisch und unverändert, ohne eigenen Test: die internen Ereignisnamen `rettich-extras-change` und `rettich-open-food-facts-change`, die Symbolnamen `rettich-*` der eigenen Lebensmittel-Symbole, der Name `RettichBot` des Katalog-Crawlers (ADR-0045) und das Repo `BanioX/Rettich` (Umbenennen macht nur Alban).
 
 ## 3. Wo der Name sichtbar steht
 
@@ -42,7 +42,6 @@ Ebenfalls technisch und unverändert, ohne eigenen Test: die internen Ereignisna
 | Dateinamen | `features/household/export-files.ts`, `ReportCard.tsx`, `CalendarReminder.tsx` | `rettich-JJJJ-MM-TT.json`, `rettich-bericht-….pdf`, `rettich-….ics` |
 | Kalender-Eintrag | `packages/core/src/calendar.ts` (`PRODID`), Titel im Katalog | «Rettich: … läuft morgen ab» |
 | App-Sperre (Passkey) | `app/lock/browser-device-unlock.ts` (`rp.name`, `user.name`) | «Rettich» im Dialog des Geräts; nur Anzeige, bestehende Passkeys bleiben gültig |
-| Listen-Import mit eigener KI | `packages/core/src/import/ai-import.ts` | «die App rettich» (Parser ungenutzt, TD-05) |
 | Schnittstelle | `packages/core/src/contract/operations.ts` (Beschreibungen DE/EN) | zwei Sätze |
 | Styleguide | `features/styleguide/StyleguidePage.tsx` | nur im Demo-Build |
 | Doku | README, CLAUDE.md, AGENTS.md, SECURITY.md, NOTICE, `docs/` (74 Dateien) | rund 360 Stellen; ADRs bleiben, wie sie geschrieben wurden |
