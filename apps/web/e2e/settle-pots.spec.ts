@@ -166,7 +166,8 @@ test('asks «Ohne Rettich im Abfall gelandet?» for food due today, and «Ja, ge
   );
 
   await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click();
-  await expect(page.getByText(/1 Rettung diesen Monat/)).toBeVisible();
+  // The «Bilanz» counts it among the rescued (ADR-0110: figures, no mascot).
+  await expect(page.getByText(/^1 Artikel kurz vor Ablauf/)).toBeVisible();
 });
 
 test('«Löschen» removes a wrong entry without an outcome, and «Rückgängig» restores it', async ({
