@@ -228,7 +228,7 @@ export function ReceiptReview({
             onChange={() => {
               onExcludedChange(!excluded);
             }}
-            className="size-6 shrink-0 accent-brand-700"
+            className="size-6 shrink-0 accent-action"
           />
           {t.exclude}
         </label>
@@ -242,9 +242,9 @@ export function ReceiptReview({
             {SHOPS.map((shop) => (
               <label
                 key={shop}
-                className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-600 ${
+                className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-semibold has-focus-visible:outline-2 has-focus-visible:outline-accent ${
                   receipt.retailer === shop
-                    ? 'border-brand-700 bg-brand-50 text-brand-800'
+                    ? 'border-accent bg-accent-tint text-accent'
                     : 'border-line bg-surface text-ink'
                 }`}
               >
@@ -264,7 +264,7 @@ export function ReceiptReview({
             ))}
           </div>
         </fieldset>
-        <p className={`text-sm ${receipt.sumCheck === 'ok' ? 'text-brand-800' : 'text-today'}`}>
+        <p className={`text-sm ${receipt.sumCheck === 'ok' ? 'text-accent' : 'text-today'}`}>
           {receipt.totalRappen === null
             ? t.noTotal
             : receipt.sumCheck === 'ok'
@@ -292,7 +292,7 @@ export function ReceiptReview({
                         }
                         onChange({ ...review, chosen });
                       }}
-                      className="size-6 shrink-0 accent-brand-700"
+                      className="size-6 shrink-0 accent-action"
                     />
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 block font-semibold break-words">
@@ -339,7 +339,7 @@ export function ReceiptReview({
   );
 }
 
-const TONES = { dearer: 'text-today', cheaper: 'text-brand-800', info: 'text-ink-muted' } as const;
+const TONES = { dearer: 'text-today', cheaper: 'text-accent', info: 'text-ink-muted' } as const;
 
 function PriceHint({ hint }: { hint: ReturnType<typeof priceHint> }) {
   return hint === null ? null : (

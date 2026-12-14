@@ -31,7 +31,7 @@ const kindOptions = DateKindSchema.options.map((value) => ({ value, label: t.dat
 const locationOptions = locationOrder.map((value) => ({ value, label: messages.locations[value] }));
 const sortedCategories = [...CATEGORIES].sort((a, b) => a.name.de.localeCompare(b.name.de, 'de'));
 const fieldClass = (invalid: boolean) =>
-  `min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600 ${
+  `min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-accent ${
     invalid ? 'border-today' : 'border-line'
   }`;
 
@@ -147,7 +147,7 @@ function EditItemForm({ item }: { item: InventoryItemView }) {
     <div className="space-y-6 pb-8">
       <Link
         to={detailPath}
-        className="inline-flex min-h-12 items-center gap-2 font-semibold text-brand-700"
+        className="inline-flex min-h-12 items-center gap-2 font-semibold text-accent"
       >
         <ArrowLeft size={20} aria-hidden="true" />
         {t.back}
@@ -291,7 +291,7 @@ function EditItemForm({ item }: { item: InventoryItemView }) {
           </p>
         </div>
 
-        <p role="status" className="font-semibold text-brand-800">
+        <p role="status" className="font-semibold text-accent">
           {status}
         </p>
 

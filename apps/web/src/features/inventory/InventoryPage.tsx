@@ -364,7 +364,7 @@ export function InventoryPage() {
     if (selection.active) {
       const picked = selection.ids.has(item.id);
       return (
-        <GroupedListItem key={item.id} inset="check" className={picked ? 'bg-brand-50' : ''}>
+        <GroupedListItem key={item.id} inset="check" className={picked ? 'bg-accent-tint' : ''}>
           <SelectableRow
             name={item.name}
             selected={picked}
@@ -433,7 +433,7 @@ export function InventoryPage() {
             <button
               type="button"
               onClick={selection.active ? selection.stop : selection.start}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 font-semibold text-brand-700 transition-colors hover:bg-surface-muted"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 font-semibold text-accent transition-colors hover:bg-surface-muted"
             >
               {selection.active ? t.select.done : t.select.enter}
             </button>
@@ -488,7 +488,7 @@ export function InventoryPage() {
                 }}
                 className={`flex min-h-12 min-w-0 flex-col items-center justify-center rounded-[0.625rem] px-1 text-center text-[0.8125rem] leading-tight hyphens-calm transition-colors ${
                   active
-                    ? 'bg-brand-700 font-semibold text-white shadow-card'
+                    ? 'bg-action font-semibold text-white shadow-card'
                     : 'font-medium text-ink hover:bg-surface'
                 }`}
               >
@@ -533,7 +533,7 @@ export function InventoryPage() {
             <p className="text-ink-muted">{t.empty}</p>
             <Link
               to={`/inventory/new?location=${selected}`}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-700 px-5 font-semibold text-white transition-colors hover:bg-brand-800 active:bg-brand-900"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-action px-5 font-semibold text-white transition-colors hover:bg-action-pressed active:bg-action-pressed"
             >
               <Plus size={20} aria-hidden="true" />
               {t.add}
@@ -554,7 +554,7 @@ export function InventoryPage() {
                       selection.selectAll(visible.map((item) => item.id));
                     }
                   }}
-                  className="inline-flex min-h-11 items-center rounded-xl font-semibold text-brand-700"
+                  className="inline-flex min-h-11 items-center rounded-xl font-semibold text-accent"
                 >
                   {allChosen ? t.select.none : t.select.all}
                 </button>
@@ -570,7 +570,7 @@ export function InventoryPage() {
                       onClick={() => {
                         setEditing(true);
                       }}
-                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-50 disabled:opacity-50"
+                      className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent-tint disabled:opacity-50"
                     >
                       {t.select.edit}
                     </button>

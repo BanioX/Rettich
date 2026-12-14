@@ -50,37 +50,38 @@ const sampleItems: { categoryId: string; name: string; meta: string; tone: Tone;
       categoryId: 'bakery-bread',
       name: 'Ruchbrot',
       meta: '500 g · Vorrat',
-      tone: 'fresh',
+      tone: 'neutral',
       label: 'in 5 Tagen',
     },
     {
       categoryId: 'frozen-vegetables',
       name: 'Erbsen',
       meta: '750 g · Tiefkühler',
-      tone: 'ice',
+      tone: 'neutral',
       label: 'bis März',
     },
     {
       categoryId: 'reserve-freeze-dried',
       name: 'Risotto gefriergetrocknet',
       meta: '120 g · Notvorrat',
-      tone: 'olive',
+      tone: 'neutral',
       label: 'bis 2051',
     },
   ];
 
 // Full class names so Tailwind can detect them (no string concatenation).
-const brandScale = [
-  'bg-brand-50',
-  'bg-brand-100',
-  'bg-brand-200',
-  'bg-brand-300',
-  'bg-brand-400',
-  'bg-brand-500',
-  'bg-brand-600',
-  'bg-brand-700',
-  'bg-brand-800',
-  'bg-brand-900',
+const swatches = [
+  'bg-action',
+  'bg-action-pressed',
+  'bg-accent',
+  'bg-accent-tint',
+  'bg-accent-tint-strong',
+  'bg-oat',
+  'bg-surface',
+  'bg-surface-muted',
+  'bg-silver',
+  'bg-ink-muted',
+  'bg-onyx',
 ] as const;
 
 const sampleToday = localDate('2026-11-06');
@@ -119,7 +120,7 @@ export function StyleguidePage() {
   return (
     <div className="space-y-10">
       <header>
-        <p className="text-sm font-semibold tracking-wide text-brand-700 uppercase">Styleguide</p>
+        <p className="text-sm font-semibold tracking-wide text-accent uppercase">Styleguide</p>
         <h1 className="mt-1 large-title">Heute retten</h1>
       </header>
 
@@ -144,7 +145,7 @@ export function StyleguidePage() {
       </section>
 
       <Card variant="tip" className="flex items-start gap-3">
-        <Leaf className="mt-0.5 shrink-0 text-brand-600" size={22} aria-hidden="true" />
+        <Leaf className="mt-0.5 shrink-0 text-accent" size={22} aria-hidden="true" />
         <p>
           <strong>Oft noch gut:</strong> Schauen, riechen, probieren. Das Mindesthaltbarkeitsdatum
           heisst nicht «entsorgen».
@@ -202,21 +203,17 @@ export function StyleguidePage() {
       <section className="space-y-3">
         <h2 className="font-display text-xl font-semibold">Status</h2>
         <div className="flex flex-wrap gap-2">
-          <StatusChip tone="fresh">frisch</StatusChip>
           <StatusChip tone="soon">in 2 Tagen</StatusChip>
           <StatusChip tone="today">heute</StatusChip>
           <StatusChip tone="danger">Nicht mehr verwenden</StatusChip>
-          <StatusChip tone="ice">eingefroren</StatusChip>
-          <StatusChip tone="wheat">Vorrat</StatusChip>
-          <StatusChip tone="olive">Notvorrat</StatusChip>
           <StatusChip tone="neutral">geteilt</StatusChip>
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-xl font-semibold">Smaragd</h2>
+        <h2 className="font-display text-xl font-semibold">Schwarz, Silber, Blau</h2>
         <div className="flex overflow-hidden rounded-xl border border-line">
-          {brandScale.map((swatch) => (
+          {swatches.map((swatch) => (
             <div key={swatch} className={`h-12 flex-1 ${swatch}`} title={swatch} />
           ))}
         </div>

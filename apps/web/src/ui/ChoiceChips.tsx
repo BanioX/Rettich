@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 interface ChoiceChipsProps<TValue extends string> {
   legend: string;
-  /** `danger`: chosen, the option is red instead of Smaragd («Entsorgt», ADR-0075). */
+  /** `danger`: chosen, the option is red instead of blue («Entsorgt», ADR-0075). */
   options: readonly { value: TValue; label: string; danger?: boolean }[];
   /** `null`: nothing chosen yet. */
   value: TValue | null;
@@ -14,8 +14,8 @@ interface ChoiceChipsProps<TValue extends string> {
 }
 
 const FOCUS =
-  'cursor-pointer font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600';
-const CHOSEN = 'bg-brand-700 text-white shadow-card';
+  'cursor-pointer font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent';
+const CHOSEN = 'bg-action text-white shadow-card';
 const CHOSEN_DANGER = 'bg-danger text-white shadow-card';
 
 /*
@@ -29,7 +29,7 @@ const LOOKS = {
   chips: {
     group: 'flex flex-wrap gap-2',
     option: `flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm whitespace-nowrap ${FOCUS}`,
-    chosen: `border-brand-700 ${CHOSEN}`,
+    chosen: `border-accent ${CHOSEN}`,
     chosenDanger: `border-danger ${CHOSEN_DANGER}`,
     idle: 'border-line bg-surface text-ink hover:bg-surface-muted',
   },

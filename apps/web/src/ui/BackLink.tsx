@@ -6,7 +6,7 @@ export function BackLink({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="relative -ml-1.5 inline-flex min-h-11 items-center gap-0.5 font-semibold text-brand-700"
+      className="relative -ml-1.5 inline-flex min-h-11 items-center gap-0.5 font-semibold text-accent"
     >
       <ChevronLeft size={24} aria-hidden="true" />
       {label}

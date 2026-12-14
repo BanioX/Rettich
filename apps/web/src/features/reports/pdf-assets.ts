@@ -33,7 +33,7 @@ function svgOf(icon: (typeof CATEGORY_ICONS)[string]): string {
   const host = document.createElement('div');
   const root = createRoot(host);
   flushSync(() => {
-    root.render(createElement(icon, { size: 96, strokeWidth: 1.75, color: '#14161a' }));
+    root.render(createElement(icon, { size: 96, strokeWidth: 1.75, color: '#05070b' }));
   });
   const markup = host.innerHTML;
   root.unmount();
@@ -64,7 +64,7 @@ async function foodPainter(): Promise<PdfPictures['food']> {
         await image.decode();
         context.fillStyle = '#ffffff';
         context.fillRect(0, 0, FOOD_PX, FOOD_PX);
-        context.fillStyle = '#e9ebed';
+        context.fillStyle = '#eceff3';
         context.beginPath();
         context.roundRect(0, 0, FOOD_PX, FOOD_PX, FOOD_PX * 0.28);
         context.fill();

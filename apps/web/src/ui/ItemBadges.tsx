@@ -24,10 +24,9 @@ function shortDay(day: string): string {
 }
 
 /**
- * Tones of the badges (docs/design.md): Eingefroren «Eis» filled, Aufgetaut ice on white with a
- * border, Geöffnet an outline in apricot (so it never looks like the filled «bald» chip), Fertigprodukt quiet
- * silver (neutral, no warning), Von der Theke «Oliv» filled, Selbst gemacht and Reste quiet silver
- * like Fertigprodukt (a fact, not a warning).
+ * Tones of the badges (docs/design.md, ADR-0075): every badge is a fact, not a warning, so all are
+ * silver and the symbol and word tell them apart. Eingefroren is filled with dark text, Aufgetaut
+ * and Geöffnet are outlined (so they never look like the filled «bald» chip), the rest are quiet.
  */
 const looks: Record<ItemBadge['kind'], Look> = {
   made: {
@@ -42,12 +41,12 @@ const looks: Record<ItemBadge['kind'], Look> = {
   },
   frozen: {
     icon: Snowflake,
-    classes: 'bg-ice-bg text-ice',
+    classes: 'bg-surface-muted text-ink',
     text: (badge) => messages.badges.frozen('on' in badge ? shortDay(badge.on) : ''),
   },
   thawed: {
     icon: Droplets,
-    classes: 'border border-ice bg-surface text-ice',
+    classes: 'border border-line bg-surface text-ink',
     text: () => messages.badges.thawed,
   },
   ready: {
@@ -57,12 +56,12 @@ const looks: Record<ItemBadge['kind'], Look> = {
   },
   opened: {
     icon: PackageOpen,
-    classes: 'border border-apricot bg-surface text-soon',
+    classes: 'border border-ink-muted bg-surface text-ink',
     text: () => messages.badges.opened,
   },
   loose: {
     icon: Store,
-    classes: 'bg-olive-bg text-olive',
+    classes: 'bg-surface-muted text-ink-muted',
     text: () => messages.badges.loose,
   },
 };

@@ -63,7 +63,7 @@ export function ReportViewPage() {
           onClick={() => {
             void navigate(-1);
           }}
-          className="relative -ml-1.5 inline-flex min-h-11 items-center gap-0.5 font-semibold text-brand-700"
+          className="relative -ml-1.5 inline-flex min-h-11 items-center gap-0.5 font-semibold text-accent"
         >
           <ChevronLeft size={24} aria-hidden="true" />
           {t.back}

@@ -33,7 +33,7 @@ export function RecentAchievements() {
       </ul>
       <Link
         to="/more/achievements"
-        className="mt-2 -mb-1 inline-flex min-h-11 items-center gap-0.5 font-semibold text-brand-700"
+        className="mt-2 -mb-1 inline-flex min-h-11 items-center gap-0.5 font-semibold text-accent"
       >
         {t.startAll}
         <ChevronRight size={18} aria-hidden="true" />

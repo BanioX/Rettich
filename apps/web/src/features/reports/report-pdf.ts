@@ -62,9 +62,9 @@ const GUTTER = 5;
 const HALF = (CONTENT - GUTTER) / 2;
 const MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 const LOCATION_COLOR: Record<'fridge' | 'freezer' | 'pantry' | 'reserve', Rgb> = {
-  fridge: C.smaragd,
-  freezer: C.smaragdMid,
-  pantry: C.smaragdSoft,
+  fridge: C.blue,
+  freezer: C.blueMid,
+  pantry: C.blueSoft,
   reserve: C.silver,
 };
 
@@ -160,7 +160,7 @@ function masthead(
   const logo = 10;
   const middle = y + logo / 2;
   if (pictures.logo === undefined) {
-    card(doc, { x: PAGE.margin, y, width: logo, height: logo }, C.smaragd, 2.6);
+    card(doc, { x: PAGE.margin, y, width: logo, height: logo }, C.onyx, 2.6);
   } else {
     roundedPicture(doc, pictures.logo, { x: PAGE.margin, y, size: logo }, 2.6);
   }
@@ -216,7 +216,7 @@ function hero({ doc, report, amount }: Context, y: number): number {
           { rappen: usedRappen, count: usedCount },
           { rappen: wastedRappen, count: wastedCount },
         );
-  ring(doc, center, 14, 3.8, share, C.onyxRaised, C.smaragdMid);
+  ring(doc, center, 14, 3.8, share, C.onyxRaised, C.blueMid);
   write(
     doc,
     share === null ? '–' : `${String(Math.round(share * 100))} %`,
@@ -266,15 +266,15 @@ function insights({ doc }: Context, report: Report, money: Money, y: number): nu
   const gap = 2.2;
   const text = wrapped.reduce((sum, rows) => sum + rows.length * lineHeight + gap, -gap);
   const height = pad + 4 + 5 + text + pad - 1.5;
-  card(doc, { x: PAGE.margin, y, width: CONTENT, height }, C.smaragdTint);
+  card(doc, { x: PAGE.margin, y, width: CONTENT, height }, C.blueTint);
   write(doc, t.insights, PAGE.margin + pad, y + pad + 4, {
     size: 12,
-    color: C.smaragdDeep,
+    color: C.blueDeep,
     bold: true,
   });
   let at = y + pad + 4 + 8;
   for (const rows of wrapped) {
-    doc.setFillColor(...C.smaragd);
+    doc.setFillColor(...C.blue);
     doc.circle(PAGE.margin + pad + 1, at - 1.25, 1, 'F');
     rows.forEach((row, index) => {
       write(doc, row, textX, at + index * lineHeight, { size: 10.5, color: C.ink });
@@ -340,7 +340,7 @@ function climate(ctx: Context, y: number): number {
     label: categoryById(entry.categoryId)?.name.de ?? entry.categoryId,
     value: entry.co2eGrams,
     display: pdfSafe(text(co2e(entry.co2eGrams))),
-    color: C.smaragd,
+    color: C.blue,
     icon: entry.categoryId,
   }));
   doc.setFont('helvetica', 'normal');
@@ -382,7 +382,7 @@ function climate(ctx: Context, y: number): number {
       quantity.value,
       x + 5,
       tilesTop + 16,
-      { size: 17, color: C.smaragd, bold: true },
+      { size: 17, color: C.blue, bold: true },
       width - 10,
     );
     write(
@@ -431,10 +431,10 @@ function climate(ctx: Context, y: number): number {
   }
   if (kehricht !== null) {
     const right = { x: PAGE.margin + HALF + GUTTER, y: at, width: HALF, height: below };
-    card(doc, right, C.smaragdTint);
+    card(doc, right, C.blueTint);
     write(doc, c.kehrichtTitle, right.x + 6, at + 9, {
       size: 10.5,
-      color: C.smaragdDeep,
+      color: C.blueDeep,
       bold: true,
     });
     sentence.forEach((row, index) => {
@@ -684,7 +684,7 @@ function places(ctx: Context, y: number): number {
     label: messages.priceMemory.shops[entry.retailer],
     value: entry.spentRappen,
     display: amount(entry.spentRappen),
-    color: C.smaragd,
+    color: C.blue,
   }));
   const height = 22 + Math.max(2, byPlace.length + 1, shops.length + 1) * 8.6;
   const start = section(doc, t.money, room(doc, y, height + 6));

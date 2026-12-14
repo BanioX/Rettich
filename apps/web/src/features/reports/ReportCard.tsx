@@ -1,4 +1,3 @@
-import { brand } from '@fridgeai/core';
 import { FileText } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -87,8 +86,7 @@ export function ReportCard() {
           detail,
         });
       }
-      const name =
-        kind === 'full' ? `${brand.filePrefix}-bericht` : `${brand.filePrefix}-quittung-${kind}`;
+      const name = kind === 'full' ? 'rettich-bericht' : `rettich-quittung-${kind}`;
       openReport({
         file: new File([blob], `${name}-${today}.pdf`, { type: 'application/pdf' }),
         title: t.reportTitle(t.kinds[kind].label, detail),
@@ -134,7 +132,7 @@ export function ReportCard() {
                 onChange={(event) => {
                   setDaysText(event.target.value.replace(/\D/g, ''));
                 }}
-                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600"
+                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-accent"
               />
             </div>
           ) : null}
@@ -148,7 +146,7 @@ export function ReportCard() {
       >
         {busy ? t.creating : t.create}
       </Button>
-      <p role="status" className="text-sm font-semibold text-brand-800">
+      <p role="status" className="text-sm font-semibold text-accent">
         {status}
       </p>
     </Card>

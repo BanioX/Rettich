@@ -1,6 +1,6 @@
 # ADR-0075: Eine Bedeutung pro Farbe
 
-- **Status:** angenommen
+- **Status:** angenommen; Farben nachgeführt am 14.12.2026 (Nachtrag, ADR-0112)
 - **Datum:** 2026-11-13
 - **Entscheid von:** Claude, auf Albans Wunsch («Premium Design, Simplicity», 13.11.2026)
 
@@ -27,3 +27,15 @@ Die Prüfung aller Bildschirme vom 13.11.2026 fand Farben ohne feste Bedeutung. 
 - Farbe sagt auf einen Blick, wo etwas zu tun ist. Die Bedeutung trägt weiter immer ein Wort.
 - Personen unterscheiden sich in der Zeile nur noch durch ihre Initialen.
 - `docs/design.md` und `docs/marke.md` nennen die Regel; die Werte stehen in `apps/web/src/index.css`.
+
+## Nachtrag 14.12.2026: ONESTRAND
+
+Die Regel bleibt, die Farben sind neu gebaut (ADR-0112, CLAUDE.md Arbeitsweise 10):
+
+1. **Blau statt Smaragd** heisst tun und gewählt. Statt einer Stufenskala (`basil-50` bis `basil-950`) gibt es Tokens nach Rolle: `action` `#0A6CFF` als Fläche mit weisser Schrift, `action-pressed` `#0558D6`, `accent` als Blau für Text, Links, Fokusring und gewählten Rand (hell `#0647B8`, dunkel `#5AA2FF`), `accent-tint` und `accent-tint-strong` für Hinweis-Karten, gewählte Zeile und aktiven Tab.
+2. **Schwarz statt Onyx** heisst Ergebnis: Text `#05070B`, nachts Grund `#000`, Flächen `#05070B`.
+3. **Rot und Bernstein** bleiben als dokumentierte Ausnahme, nur für den Status: Bernstein nur «bald», Rot nur «heute», abgelaufen und entsorgt. Grün gibt es nicht mehr (ADR-0111).
+4. **Alles andere ist Silber**, jetzt auch die Lagerorte (Kacheln, Symbole, Ziele von «Verschieben nach») und alle Abzeichen einer Zeile. Die Tokens `ice`, `wheat`, `olive` und `apricot` und die Töne `fresh`, `ice`, `wheat`, `olive` sind entfernt.
+5. **Bewiesen statt geprüft:** `pnpm contrast` rechnet jede Paarung hell und dunkel nach WCAG und läuft in der CI.
+
+Die PDF-Auszüge nutzen dieselben Werte (`PDF_COLOR` in `pdf-kit.ts`); die Logo-Kachel ohne Bild ist schwarz wie das Zeichen.

@@ -40,7 +40,7 @@ export function PhotoPicker({
     <div>
       <label
         htmlFor={id}
-        className={`inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-600 hover:bg-surface-muted ${
+        className={`inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent hover:bg-surface-muted ${
           disabled ? 'pointer-events-none opacity-50' : ''
         }`}
       >

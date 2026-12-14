@@ -1,8 +1,9 @@
 /**
  * Semantic tones of the design system (see docs/design.md).
- * Colour always comes with text: a tone never carries meaning on its own.
+ * Colour always comes with text: a tone never carries meaning on its own. Only status has colour
+ * (ADR-0075): amber for «bald», red for «heute», «abgelaufen» and «entsorgt»; the rest is silver.
  */
-export type Tone = 'fresh' | 'soon' | 'today' | 'danger' | 'ice' | 'wheat' | 'olive' | 'neutral';
+export type Tone = 'soon' | 'today' | 'danger' | 'neutral';
 
 interface ToneClasses {
   /** Background + text for chips and badges. */
@@ -10,12 +11,8 @@ interface ToneClasses {
 }
 
 export const toneClasses: Record<Tone, ToneClasses> = {
-  fresh: { chip: 'bg-brand-50 text-brand-700' },
   soon: { chip: 'bg-soon-bg text-soon' },
   today: { chip: 'bg-today-bg text-today' },
   danger: { chip: 'bg-danger text-white' },
-  ice: { chip: 'bg-ice-bg text-ice' },
-  wheat: { chip: 'bg-wheat-bg text-wheat' },
-  olive: { chip: 'bg-olive-bg text-olive' },
   neutral: { chip: 'bg-surface-muted text-ink-muted' },
 };

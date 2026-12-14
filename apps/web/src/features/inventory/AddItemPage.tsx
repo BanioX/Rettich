@@ -63,7 +63,7 @@ const boughtOptions = [
 ];
 const sortedCategories = [...CATEGORIES].sort((a, b) => a.name.de.localeCompare(b.name.de, 'de'));
 const fieldClass = (invalid: boolean, width = 'w-full') =>
-  `min-h-12 ${width} rounded-xl border bg-surface px-4 text-lg outline-none focus:border-brand-600 ${
+  `min-h-12 ${width} rounded-xl border bg-surface px-4 text-lg outline-none focus:border-accent ${
     invalid ? 'border-today' : 'border-line'
   }`;
 
@@ -390,7 +390,7 @@ export function AddItemPage() {
             <BarcodeScanner onCode={onCode} />
           </Card>
         ) : null}
-        <p aria-live="polite" className="font-semibold text-brand-800 empty:hidden">
+        <p aria-live="polite" className="font-semibold text-accent empty:hidden">
           {scanStatus}
         </p>
         {fromOpenFoodFacts ? (
@@ -419,19 +419,19 @@ export function AddItemPage() {
               photo.code === undefined ? null : (
                 <ul className="flex flex-wrap gap-2 text-sm">
                   {photoExpiry === null ? null : (
-                    <li className="rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-800">
+                    <li className="rounded-full bg-accent-tint px-3 py-1 font-semibold text-accent">
                       {tp.date(formatSwissDate(photoExpiry.expiresOn))}
                     </li>
                   )}
                   {photoAmount === undefined ? null : (
-                    <li className="rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-800">
+                    <li className="rounded-full bg-accent-tint px-3 py-1 font-semibold text-accent">
                       {tp.amount(
                         `${formatAmount(photoAmount.quantity)} ${messages.units[photoAmount.unit]}`,
                       )}
                     </li>
                   )}
                   {photo.code === undefined ? null : (
-                    <li className="rounded-full bg-brand-50 px-3 py-1 font-semibold text-brand-800">
+                    <li className="rounded-full bg-accent-tint px-3 py-1 font-semibold text-accent">
                       {tp.code}
                     </li>
                   )}
@@ -448,7 +448,7 @@ export function AddItemPage() {
                         onClick={() => {
                           pickSuggestion(suggestion);
                         }}
-                        className="min-h-11 rounded-xl border border-line bg-surface px-4 py-2 text-left font-semibold transition-colors hover:bg-brand-50"
+                        className="min-h-11 rounded-xl border border-line bg-surface px-4 py-2 text-left font-semibold transition-colors hover:bg-accent-tint"
                       >
                         {[suggestion.brand, suggestion.name, suggestion.packSize]
                           .filter(Boolean)
@@ -504,7 +504,7 @@ export function AddItemPage() {
 
         {simple || habit === undefined ? null : (
           <Card variant="tip" className="flex items-start gap-3">
-            <Lightbulb className="mt-0.5 shrink-0 text-brand-600" size={22} aria-hidden="true" />
+            <Lightbulb className="mt-0.5 shrink-0 text-accent" size={22} aria-hidden="true" />
             <p>
               <strong>{t.habit(habit.times, habit.names)}</strong>
               {habit.tip === undefined ? null : ` ${habit.tip}`}
@@ -548,7 +548,7 @@ export function AddItemPage() {
             }}
             onStatus={setPhotoStatus}
           />
-          <p aria-live="polite" className="text-sm font-semibold text-brand-800 empty:hidden">
+          <p aria-live="polite" className="text-sm font-semibold text-accent empty:hidden">
             {photoStatus}
           </p>
           <p className="text-sm text-today">{shown(errors.date)}</p>
@@ -562,7 +562,7 @@ export function AddItemPage() {
             setMoreOpen(event.currentTarget.open);
           }}
         >
-          <summary className="flex min-h-11 w-fit max-w-full cursor-pointer list-none items-center gap-2 font-semibold text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2">
+          <summary className="flex min-h-11 w-fit max-w-full cursor-pointer list-none items-center gap-2 font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-2">
             <span>{summary === '' ? t.more : t.moreWith(summary)}</span>
             <ChevronDown
               size={20}
@@ -624,7 +624,7 @@ export function AddItemPage() {
                           }}
                           className={`min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors ${
                             selected
-                              ? 'border-brand-700 bg-brand-700 text-white'
+                              ? 'border-accent bg-action text-white'
                               : 'border-line bg-surface text-ink hover:bg-surface-muted'
                           }`}
                         >
@@ -642,9 +642,9 @@ export function AddItemPage() {
                 {locationOrder.map((option) => (
                   <label
                     key={option}
-                    className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-1 text-center text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-brand-600 ${
+                    className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-1 text-center text-sm transition-colors has-focus-visible:outline-2 has-focus-visible:outline-accent ${
                       option === location
-                        ? 'bg-brand-700 font-semibold text-white shadow-card'
+                        ? 'bg-action font-semibold text-white shadow-card'
                         : 'font-medium text-ink hover:bg-surface'
                     }`}
                   >
@@ -743,7 +743,7 @@ export function AddItemPage() {
           </div>
         </details>
 
-        <p role="status" className="font-semibold text-brand-800">
+        <p role="status" className="font-semibold text-accent">
           {status}
         </p>
 

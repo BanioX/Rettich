@@ -47,7 +47,7 @@ import { RitualTargets } from './RitualTargets';
 const SIMPLE_LIMIT = 3;
 
 const MORE_LINK =
-  'inline-flex min-h-11 items-center font-semibold text-brand-800 underline-offset-4 hover:underline';
+  'inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline';
 
 export function TodayPage() {
   const { householdId, inventory, today } = useAppData();
@@ -157,12 +157,12 @@ export function TodayPage() {
       {simple ? (
         <Link
           to="/add/photo"
-          className="flex min-h-16 items-center gap-4 rounded-2xl bg-brand-700 px-5 py-3 text-white transition-colors hover:bg-brand-800"
+          className="flex min-h-16 items-center gap-4 rounded-2xl bg-action px-5 py-3 text-white transition-colors hover:bg-action-pressed"
         >
           <Camera size={28} aria-hidden="true" />
           <span>
             <span className="block text-lg font-semibold">{t.simple.shop}</span>
-            <span className="block text-sm text-white/85">{t.simple.shopHint}</span>
+            <span className="block text-sm text-white">{t.simple.shopHint}</span>
           </span>
         </Link>
       ) : null}
@@ -228,7 +228,7 @@ export function TodayPage() {
                       <button
                         type="button"
                         aria-label={messages.rescue.freezeLabel(item.name)}
-                        className="-mt-2 mr-4 mb-1 ml-auto flex min-h-11 w-fit items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-brand-700 transition-colors hover:bg-surface-muted"
+                        className="-mt-2 mr-4 mb-1 ml-auto flex min-h-11 w-fit items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-accent transition-colors hover:bg-surface-muted"
                         onClick={() => {
                           swipe.freeze(item);
                         }}

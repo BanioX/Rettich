@@ -61,7 +61,7 @@ jobs:
         if: steps.changes.outputs.code == 'true'
         run: pnpm lint
 
-      # Every pairing of text and ground in light and dark meets WCAG AA (index.css, ADR-0113).
+      # Every pairing of text and ground in light and dark meets WCAG AA (index.css, ADR-0075).
       - name: Contrast
         if: steps.changes.outputs.code == 'true'
         run: pnpm contrast

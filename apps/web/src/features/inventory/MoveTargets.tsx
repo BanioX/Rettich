@@ -49,9 +49,9 @@ export function MoveTargets({
               here ? 'text-ink-muted' : classes
             } ${busy && !here ? 'opacity-50' : ''} ${
               lifted
-                ? 'relative z-10 outline-2 outline-brand-600 motion-safe:scale-105'
+                ? 'relative z-10 outline-2 outline-accent motion-safe:scale-105'
                 : dragging && !here
-                  ? 'outline-2 -outline-offset-2 outline-dashed outline-brand-600'
+                  ? 'outline-2 -outline-offset-2 outline-dashed outline-accent'
                   : ''
             }`}
           >

@@ -1,11 +1,12 @@
 import type { StorageLocation } from '@fridgeai/core';
 import { Archive, Package, Refrigerator, Snowflake, type LucideIcon } from 'lucide-react';
 
+/** Every place is silver (ADR-0075); the symbol tells them apart. */
 export const locationStyle: Record<StorageLocation, { icon: LucideIcon; classes: string }> = {
-  fridge: { icon: Refrigerator, classes: 'bg-brand-50 text-brand-700' },
-  freezer: { icon: Snowflake, classes: 'bg-ice-bg text-ice' },
-  pantry: { icon: Package, classes: 'bg-wheat-bg text-wheat' },
-  reserve: { icon: Archive, classes: 'bg-olive-bg text-olive' },
+  fridge: { icon: Refrigerator, classes: 'bg-surface-muted text-ink' },
+  freezer: { icon: Snowflake, classes: 'bg-surface-muted text-ink' },
+  pantry: { icon: Package, classes: 'bg-surface-muted text-ink' },
+  reserve: { icon: Archive, classes: 'bg-surface-muted text-ink' },
 };
 
 interface LocationTileProps {

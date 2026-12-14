@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
-/** Silver ring (I), Smaragd ring on brand-50 (II), Onyx filled (III), dashed and open. */
-export type MedalLook = 'silver' | 'emerald' | 'onyx' | 'open';
+/** Silver ring (I), blue ring on the accent tint (II), Onyx filled (III), dashed and open. */
+export type MedalLook = 'silver' | 'blue' | 'onyx' | 'open';
 
 const SIZE = 56;
 const STROKE = 2.5;
@@ -10,10 +10,10 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 const LOOKS: Record<MedalLook, { ring: string; fill: string; icon: string }> = {
   silver: { ring: 'var(--color-silver)', fill: 'var(--color-surface)', icon: 'text-ink' },
-  emerald: {
-    ring: 'var(--color-brand-700)',
-    fill: 'var(--color-brand-50)',
-    icon: 'text-brand-700',
+  blue: {
+    ring: 'var(--color-accent)',
+    fill: 'var(--color-accent-tint)',
+    icon: 'text-accent',
   },
   onyx: { ring: 'var(--color-onyx)', fill: 'var(--color-onyx)', icon: 'text-white' },
   open: { ring: 'var(--color-silver)', fill: 'transparent', icon: 'text-ink-muted' },
@@ -65,7 +65,7 @@ export function Medal({ icon: Icon, look, fraction = 0, name, label, missing, ab
               cy={SIZE / 2}
               r={RADIUS}
               fill="none"
-              stroke="var(--color-brand-500)"
+              stroke="var(--color-accent)"
               strokeWidth={STROKE}
               strokeLinecap="round"
               strokeDasharray={`${String(CIRCUMFERENCE * fraction)} ${String(CIRCUMFERENCE)}`}

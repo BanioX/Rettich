@@ -11,7 +11,7 @@ const t = messages.recipes;
 const f = t.form;
 
 const fieldClass = (invalid: boolean) =>
-  `w-full rounded-xl border bg-surface px-4 py-3 text-lg outline-none focus:border-brand-600 ${
+  `w-full rounded-xl border bg-surface px-4 py-3 text-lg outline-none focus:border-accent ${
     invalid ? 'border-today' : 'border-line'
   }`;
 

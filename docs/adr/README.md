@@ -82,7 +82,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0072](0072-batch-add.md) | Mehrere auf einmal | angenommen | 2026-11-13 |
 | [0073](0073-attention.md) | Im Blick | angenommen | 2026-11-13 |
 | [0074](0074-calm-start.md) | Ruhiger Start | angenommen | 2026-11-13 |
-| [0075](0075-one-meaning-per-colour.md) | Eine Bedeutung pro Farbe | angenommen | 2026-11-13 |
+| [0075](0075-one-meaning-per-colour.md) | Eine Bedeutung pro Farbe | angenommen; Farben ONESTRAND seit 14.12.2026 | 2026-11-13 |
 | [0076](0076-more-in-groups.md) | «Mehr» in drei Gruppen | angenommen | 2026-11-13 |
 | [0077](0077-three-search-hits.md) | Drei Suchtreffer zuerst | angenommen | 2026-11-13 |
 | [0078](0078-one-photo-way.md) | Ein Weg für Fotos | angenommen | 2026-11-13 |

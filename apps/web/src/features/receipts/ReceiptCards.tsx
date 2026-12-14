@@ -111,7 +111,7 @@ export function ReceiptCards({
         </p>
         <div aria-hidden="true" className="mt-1 h-1 overflow-hidden rounded-full bg-surface-muted">
           <div
-            className="h-full rounded-full bg-brand-700 transition-[width]"
+            className="h-full rounded-full bg-action transition-[width]"
             style={{
               width: `${String(cards.length === 0 ? 100 : (position / cards.length) * 100)}%`,
             }}

@@ -30,7 +30,7 @@ export function AppLockSection() {
         id="lock-section-title"
         className="flex items-center gap-2 font-display text-xl font-semibold"
       >
-        <Lock size={22} aria-hidden="true" className="text-brand-700" />
+        <Lock size={22} aria-hidden="true" className="text-accent" />
         {t.title}
       </h2>
       <p className="text-ink-muted">{t.text}</p>
@@ -63,7 +63,7 @@ export function AppLockSection() {
           <p className="text-sm text-ink-muted">{t.turnOffHint}</p>
         </>
       ) : null}
-      <p role="status" className="font-semibold text-brand-800">
+      <p role="status" className="font-semibold text-accent">
         {status}
       </p>
     </section>

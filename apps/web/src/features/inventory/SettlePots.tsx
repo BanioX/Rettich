@@ -16,7 +16,7 @@ import {
 } from './drop-target';
 
 const pots: Record<SettleAction, { icon: LucideIcon; classes: string }> = {
-  eaten: { icon: CircleCheck, classes: 'bg-brand-50 text-brand-700' },
+  eaten: { icon: CircleCheck, classes: 'bg-accent-tint text-accent' },
   wasted: { icon: Trash2, classes: 'bg-today-bg text-today' },
   process: { icon: CookingPot, classes: 'bg-surface-muted text-ink' },
   rebuy: { icon: ShoppingBasket, classes: 'bg-surface-muted text-ink' },
@@ -67,9 +67,9 @@ export function SettlePots({
               disabled && !dragging ? 'opacity-50' : ''
             } ${
               lifted
-                ? 'relative z-10 outline-2 outline-brand-600 motion-safe:scale-105'
+                ? 'relative z-10 outline-2 outline-accent motion-safe:scale-105'
                 : dragging
-                  ? 'outline-2 -outline-offset-2 outline-dashed outline-brand-600'
+                  ? 'outline-2 -outline-offset-2 outline-dashed outline-accent'
                   : ''
             }`}
           >

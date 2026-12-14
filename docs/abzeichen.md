@@ -28,9 +28,9 @@
 
   | Stufe | Ring | Grund |
   | --- | --- | --- |
-  | I | Silber `#BABEC4` | Weiss |
-  | II | Smaragd `#135E42` | `basil-50` |
-  | III | Onyx `#0D1012` | Onyx, Symbol weiss |
+  | I | Silber `#AAB2BE` | Weiss |
+  | II | Blau `accent` | `accent-tint` |
+  | III | Schwarz `#05070B` | Schwarz, Symbol weiss |
 
   Einmalige Abzeichen nutzen Stufe II.
 - **Noch offen:** Ring gestrichelt in Silber, Symbol in `ink-muted`, darunter der Fortschritt («noch 3 Rettungen»). Ein Fortschrittsbogen im Ring zeigt, wie viel fehlt.

@@ -1,129 +1,139 @@
-// Proves the colours (docs/release-1.0.md, «Barrierefreiheit»): every pairing of text and ground
-// the app uses meets WCAG AA in light and dark mode. Text needs 4.5:1, focus rings and the edges
-// of controls 3:1 (WCAG 1.4.3, 1.4.11). The values come from apps/web/src/index.css, the one place
-// for colour, so a new colour cannot ship without passing here.
+// Proves the colour pairs of the design system (docs/design.md, ADR-0075): reads the tokens from
+// apps/web/src/index.css, light and dark, and checks every pair against its WCAG minimum.
+// Usage: pnpm contrast   (exit code 1 if a pair fails or a token is missing)
 import { readFileSync } from 'node:fs';
 
-const CSS_PATH = 'apps/web/src/index.css';
-const TEXT = 4.5;
-const EDGE = 3;
+const css = readFileSync(new URL('../apps/web/src/index.css', import.meta.url), 'utf8');
 
-/** [what, foreground class, background class, minimum]. Classes as in the components. */
-const PAIRS = [
-  ...['bg-oat', 'bg-surface', 'bg-surface-muted', 'bg-brand-50', 'bg-brand-100'].map((bg) => [
-    'Text',
-    'text-ink',
-    bg,
-    TEXT,
-  ]),
-  ...['bg-oat', 'bg-surface', 'bg-surface-muted', 'bg-brand-50'].map((bg) => [
-    'Nebentext',
-    'text-ink-muted',
-    bg,
-    TEXT,
-  ]),
-  ...['text-brand-600', 'text-brand-700', 'text-brand-800', 'text-brand-900'].flatMap((fg) =>
-    ['bg-oat', 'bg-surface', 'bg-brand-50'].map((bg) => ['Akzent als Schrift', fg, bg, TEXT]),
-  ),
-  ['Knopf', 'text-white', 'bg-brand-700', TEXT],
-  ['Knopf, gedrückt', 'text-white', 'bg-brand-800', TEXT],
-  ['Dunkle Karte', 'text-white', 'bg-onyx', TEXT],
-  ['Dunkle Karte, Nebentext', 'text-silver', 'bg-onyx', TEXT],
-  ['Bald', 'text-soon', 'bg-soon-bg', TEXT],
-  ['Bald', 'text-soon', 'bg-surface', TEXT],
-  ...['bg-today-bg', 'bg-surface', 'bg-oat'].map((bg) => ['Heute', 'text-today', bg, TEXT]),
-  ['Entsorgt', 'text-danger', 'bg-surface', TEXT],
-  ['Entsorgt, Fläche', 'text-white', 'bg-danger', TEXT],
-  ['Tiefkühler', 'text-ice', 'bg-ice-bg', TEXT],
-  ['Vorratsschrank', 'text-wheat', 'bg-wheat-bg', TEXT],
-  ['Notvorrat', 'text-olive', 'bg-olive-bg', TEXT],
-  ...['bg-oat', 'bg-surface'].map((bg) => ['Fokusring, Feldrand', 'outline-brand-600', bg, EDGE]),
-];
-
-// Comments go first: they would otherwise stick to the selector that follows them.
-const css = readFileSync(CSS_PATH, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-
-/** The body of the block that starts at `start` (the index of its opening brace). */
-function block(start) {
-  let depth = 0;
-  for (let index = start; index < css.length; index += 1) {
-    if (css[index] === '{') depth += 1;
-    if (css[index] === '}' && --depth === 0) return css.slice(start + 1, index);
+/** `--color-name: value;` declarations of one block: #rrggbb or `rgb(r g b / a)`. */
+function tokens(block) {
+  const map = new Map();
+  for (const [, name, value] of block.matchAll(/--color-([a-z0-9-]+):\s*([^;]+);/g)) {
+    map.set(name, value.trim().toLowerCase());
   }
-  throw new Error(`Unclosed block at ${String(start)} in ${CSS_PATH}`);
+  return map;
 }
 
-function tokens(body) {
-  return Object.fromEntries(
-    [...body.matchAll(/--color-([a-z0-9-]+):\s*([^;]+);/g)].map((match) => [match[1], match[2]]),
+const themeBlock = /@theme\s*\{([\s\S]*?)\n\}/.exec(css)?.[1];
+const darkBlock = /prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([\s\S]*?)\n\s{2}\}/.exec(
+  css,
+)?.[1];
+if (themeBlock === undefined || darkBlock === undefined) {
+  console.error('Could not find the @theme block or the dark :root block in index.css');
+  process.exit(1);
+}
+const light = tokens(themeBlock);
+const dark = new Map([...light, ...tokens(darkBlock)]);
+
+/** Red as text on the dark ground is set on `.text-today` and `.text-danger`, not on a token. */
+const darkRed = /\.text-danger\s*\{\s*color:\s*(#[0-9a-f]{6})/i.exec(css)?.[1]?.toLowerCase();
+if (darkRed === undefined) {
+  console.error('Could not find the dark red text colour (.text-danger) in index.css');
+  process.exit(1);
+}
+
+/** [r, g, b, alpha] of a token value. */
+function parse(value) {
+  const hex = /^#([0-9a-f]{6})$/.exec(value);
+  if (hex !== null) {
+    const n = Number.parseInt(hex[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1];
+  }
+  const rgb = /^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+))?\s*\)$/.exec(value);
+  if (rgb !== null) {
+    return [
+      Number(rgb[1]),
+      Number(rgb[2]),
+      Number(rgb[3]),
+      rgb[4] === undefined ? 1 : Number(rgb[4]),
+    ];
+  }
+  throw new Error(`Cannot read colour ${value}`);
+}
+
+/** A colour with alpha laid over an opaque background. */
+function over(foreground, background) {
+  const [r, g, b, a] = parse(foreground);
+  const [br, bg, bb] = parse(background);
+  return [r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a)];
+}
+
+function luminance([r, g, b]) {
+  const channel = (value) => {
+    const v = value / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function ratio(foreground, background) {
+  const [high, low] = [luminance(over(foreground, background)), luminance(parse(background))].sort(
+    (x, y) => y - x,
   );
-}
-
-const light = tokens(block(css.indexOf('{', css.indexOf('@theme'))));
-const darkBody = block(css.indexOf('{', css.indexOf('@media (prefers-color-scheme: dark)')));
-// Only the dark block's `:root` sets colour tokens; the rest of the block is text rules (below).
-const dark = { ...light, ...tokens(darkBody) };
-
-/** Rules in dark mode that give a text class another colour, e.g. `.text-brand-700 { … }`. */
-const darkText = {};
-for (const rule of darkBody.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-  const color = /(?:^|;)\s*color:\s*([^;]+);/.exec(rule[2]);
-  if (color === null) continue;
-  for (const selector of rule[1].split(',')) {
-    const name = selector.trim();
-    if (name.startsWith('.')) darkText[name.slice(1)] = color[1].trim();
-  }
-}
-
-function resolve(value, palette) {
-  const reference = /^var\(--color-([a-z0-9-]+)\)$/.exec(value.trim());
-  return reference === null ? value.trim() : resolve(palette[reference[1]], palette);
-}
-
-function colorOf(className, palette, overrides) {
-  if (className in overrides) return resolve(overrides[className], palette);
-  const name = className.replace(/^(text|bg|outline|border)-/, '');
-  if (name === 'white') return '#ffffff';
-  if (!(name in palette)) throw new Error(`No colour --color-${name} in ${CSS_PATH}`);
-  return resolve(palette[name], palette);
-}
-
-function luminance(hex) {
-  const match = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (match === null) throw new Error(`Not a six-digit hex colour: ${hex}`);
-  const channels = [0, 2, 4].map((offset) => {
-    const value = parseInt(match[1].slice(offset, offset + 2), 16) / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-}
-
-function ratio(a, b) {
-  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (high + 0.05) / (low + 0.05);
 }
 
+const WHITE = '#ffffff';
 const failures = [];
-const rows = PAIRS.map(([what, fg, bg, minimum]) => {
-  const cells = [
-    ['hell', light, {}],
-    ['dunkel', dark, darkText],
-  ].map(([mode, palette, overrides]) => {
-    const value = ratio(colorOf(fg, palette, overrides), colorOf(bg, palette, {}));
-    if (value < minimum) failures.push(`${what}: ${fg} auf ${bg}, ${mode} ${value.toFixed(2)}:1`);
-    return `${value.toFixed(2)}${value < minimum ? ' ✗' : ''}`;
-  });
-  return `${what.padEnd(32)} ${`${fg} / ${bg}`.padEnd(40)} ≥${String(minimum).padEnd(4)} ${cells
-    .map((cell) => cell.padStart(8))
-    .join(' ')}`;
-});
+let checked = 0;
 
-const header = `${'Paarung'.padEnd(32)} ${'Klassen'.padEnd(40)} ${'Ziel'.padEnd(5)}     hell   dunkel`;
-process.stdout.write(`${[header, ...rows].join('\n')}\n`);
+function check(mode, label, foreground, background, minimum) {
+  if (foreground === undefined || background === undefined) {
+    failures.push(`${mode}  ${label}: token missing`);
+    process.stdout.write(`FAIL ${mode.padEnd(5)} ${label}: token missing\n`);
+    return;
+  }
+  checked += 1;
+  const value = ratio(foreground, background);
+  const line = `${mode.padEnd(5)} ${label.padEnd(46)} ${value.toFixed(2).padStart(6)}  (min ${minimum})`;
+  if (value < minimum) failures.push(line);
+  process.stdout.write(`${value < minimum ? 'FAIL ' : 'ok   '}${line}\n`);
+}
+
+for (const [mode, t, red] of [
+  ['light', light, light.get('today')],
+  ['dark', dark, darkRed],
+]) {
+  for (const surface of ['oat', 'surface', 'surface-muted']) {
+    check(mode, `ink on ${surface}`, t.get('ink'), t.get(surface), 7);
+    check(mode, `ink-muted on ${surface}`, t.get('ink-muted'), t.get(surface), 4.5);
+    check(mode, `accent (blue text, link) on ${surface}`, t.get('accent'), t.get(surface), 4.5);
+    check(mode, `red text on ${surface}`, red, t.get(surface), 4.5);
+    check(mode, `soon on ${surface}`, t.get('soon'), t.get(surface), 4.5);
+    // The focus ring and the chosen border are graphics: 3:1.
+    check(mode, `focus ring (accent) on ${surface}`, t.get('accent'), t.get(surface), 3);
+  }
+  // The chosen segment on its track is a graphic: 3:1.
+  check(
+    mode,
+    'chosen segment (action) on surface-muted',
+    t.get('action'),
+    t.get('surface-muted'),
+    3,
+  );
+  // Fills with white text.
+  check(mode, 'white on action (button)', WHITE, t.get('action'), 4.5);
+  check(mode, 'white on action-pressed', WHITE, t.get('action-pressed'), 4.5);
+  check(mode, 'white on danger («Nicht mehr verwenden»)', WHITE, t.get('danger'), 4.5);
+  // The one dark card.
+  check(mode, 'white on onyx (dark card)', WHITE, t.get('onyx'), 7);
+  check(mode, 'silver on onyx', t.get('silver'), t.get('onyx'), 4.5);
+  // Tints with their text.
+  check(mode, 'accent on accent-tint (tip card)', t.get('accent'), t.get('accent-tint'), 4.5);
+  check(
+    mode,
+    'accent on accent-tint-strong (tab)',
+    t.get('accent'),
+    t.get('accent-tint-strong'),
+    4.5,
+  );
+  check(mode, 'ink on accent-tint', t.get('ink'), t.get('accent-tint'), 7);
+  check(mode, 'soon on soon-bg', t.get('soon'), t.get('soon-bg'), 4.5);
+  check(mode, 'red text on today-bg', red, t.get('today-bg'), 4.5);
+}
+
+process.stdout.write(`\n${String(checked)} pairs checked, ${String(failures.length)} failed.\n`);
 if (failures.length > 0) {
-  console.error(`\n${String(failures.length)} Paarung(en) unter WCAG AA:\n${failures.join('\n')}`);
+  console.error(`\nContrast too low:\n${failures.join('\n')}`);
   process.exit(1);
 }
-process.stdout.write(
-  `\nAlle ${String(PAIRS.length)} Paarungen erfüllen WCAG AA, hell und dunkel.\n`,
-);

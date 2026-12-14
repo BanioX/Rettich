@@ -77,8 +77,9 @@ export default defineConfig({
         display: 'standalone',
         start_url: '/',
         scope: '/',
-        theme_color: '#f3f4f6',
-        background_color: '#f3f4f6',
+        theme_color: '#f4f6f9',
+        // The splash screen shows the mark, which lives only on black (docs/marke.md).
+        background_color: '#000000',
         // PNGs from scripts/icons.ts: Android needs 192 and 512 px to offer «install».
         icons: [
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },

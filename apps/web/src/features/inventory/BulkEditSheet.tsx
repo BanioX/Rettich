@@ -120,7 +120,7 @@ export function BulkEditSheet({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-accent hover:bg-accent-tint"
           >
             {t.close}
           </button>

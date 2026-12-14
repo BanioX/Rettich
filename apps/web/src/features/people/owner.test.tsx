@@ -132,7 +132,7 @@ describe('inventory row: Gehört', () => {
     render(
       <AppDataProvider db={db}>
         <MemoryRouter>
-          <InventoryItemRow item={item} status={{ tone: 'fresh', label: 'Frisch' }} />
+          <InventoryItemRow item={item} status={{ tone: 'neutral', label: 'Frisch' }} />
         </MemoryRouter>
       </AppDataProvider>,
     );

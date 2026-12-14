@@ -79,7 +79,7 @@ export function WeekReview() {
         ) : (
           <p>
             {t.weekTip}{' '}
-            <Link to="/more/history?outcome=wasted" className="font-semibold text-brand-800">
+            <Link to="/more/history?outcome=wasted" className="font-semibold text-accent">
               {t.weekJournal}
             </Link>
           </p>

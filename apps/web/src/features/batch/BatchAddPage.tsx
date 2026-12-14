@@ -96,7 +96,7 @@ export function BatchAddPage() {
           autoComplete="off"
           rows={3}
           maxLength={500}
-          className="min-h-24 w-full rounded-xl border border-line bg-surface px-4 py-3 text-lg outline-none focus:border-brand-600"
+          className="min-h-24 w-full rounded-xl border border-line bg-surface px-4 py-3 text-lg outline-none focus:border-accent"
         />
         <p id={`${id}-hint`} className="text-sm text-ink-muted">
           {t.hint}
@@ -135,7 +135,7 @@ export function BatchAddPage() {
                     onClick={() => {
                       setRemoved((previous) => new Set(previous).add(row.key));
                     }}
-                    className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-600"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     <X size={20} aria-hidden="true" />
                   </button>

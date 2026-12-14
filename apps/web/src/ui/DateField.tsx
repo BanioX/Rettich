@@ -101,7 +101,7 @@ export function DateField({
           }}
           aria-invalid={invalid}
           aria-describedby={`${id}-hint`}
-          className={`min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums tracking-wide outline-none focus:border-brand-600 ${
+          className={`min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums tracking-wide outline-none focus:border-accent ${
             invalid ? 'border-today' : 'border-line'
           }`}
         />
@@ -134,7 +134,7 @@ export function DateField({
               }}
               className={`min-h-11 rounded-full border px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
                 selected
-                  ? 'border-brand-700 bg-brand-700 text-white'
+                  ? 'border-accent bg-action text-white'
                   : 'border-line bg-surface text-ink hover:bg-surface-muted'
               }`}
             >

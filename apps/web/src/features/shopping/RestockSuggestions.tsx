@@ -70,7 +70,7 @@ export function RestockSuggestions() {
                 onClick={() => {
                   void put(suggestion);
                 }}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-accent hover:bg-accent-tint"
               >
                 <Plus size={18} aria-hidden="true" />
                 {t.add}
@@ -79,7 +79,7 @@ export function RestockSuggestions() {
           ))}
         </ul>
         {failed ? (
-          <p role="status" className="text-sm font-semibold text-brand-800">
+          <p role="status" className="text-sm font-semibold text-accent">
             {t.failed}
           </p>
         ) : null}

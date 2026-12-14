@@ -68,7 +68,7 @@ export interface AchievementView {
   state: AchievementState;
 }
 
-const LOOKS = ['open', 'silver', 'emerald', 'onyx'] as const;
+const LOOKS = ['open', 'silver', 'blue', 'onyx'] as const;
 
 /** Everything the medal and the page say about one achievement. */
 export function viewOf(state: AchievementState, money: Money): AchievementView {
@@ -84,7 +84,7 @@ export function viewOf(state: AchievementState, money: Money): AchievementView {
           current,
           next,
         });
-  const look: MedalLook = state.tier === 0 ? 'open' : oneTime ? 'emerald' : LOOKS[state.tier];
+  const look: MedalLook = state.tier === 0 ? 'open' : oneTime ? 'blue' : LOOKS[state.tier];
   const reached = state.tier > 0 && state.reachedOn !== null;
   return {
     id: state.id,

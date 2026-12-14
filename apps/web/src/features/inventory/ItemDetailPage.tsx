@@ -131,7 +131,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
   const back = (
     <Link
       to={`/inventory${item === null ? '' : `?location=${item.location}`}`}
-      className="inline-flex min-h-12 items-center gap-2 font-semibold text-brand-700"
+      className="inline-flex min-h-12 items-center gap-2 font-semibold text-accent"
     >
       <ArrowLeft size={20} aria-hidden="true" />
       {t.back}
@@ -504,7 +504,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
               autoComplete="off"
               aria-invalid={otherInvalid}
               aria-describedby="other-amount-error"
-              className={`min-h-12 w-40 rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600 ${
+              className={`min-h-12 w-40 rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-accent ${
                 otherInvalid ? 'border-today' : 'border-line'
               }`}
             />
@@ -515,7 +515,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
         ) : (
           <button
             type="button"
-            className="-mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand-700"
+            className="-mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent"
             onClick={() => {
               setOtherOpen(true);
               if (wheel.length > 0) {
@@ -552,7 +552,7 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
             : 'flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1'
         }
       >
-        <p role="status" className="font-semibold text-brand-800">
+        <p role="status" className="font-semibold text-accent">
           {status}
         </p>
         {frozenFrom === null ? null : (
@@ -593,11 +593,11 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
             <>
               <span
                 aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-brand-700"
+                className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-accent"
               >
                 <MapPin size={20} />
               </span>
-              <span className="min-w-0 flex-1 font-semibold text-brand-700">{spotText.hold}</span>
+              <span className="min-w-0 flex-1 font-semibold text-accent">{spotText.hold}</span>
             </>
           ) : (
             <>

@@ -19,7 +19,7 @@ const PERIODS = [
   { value: 'all', label: t.periodAll },
 ] as const;
 
-const EXTERNAL_LINK = 'font-semibold text-brand-700 underline underline-offset-4';
+const EXTERNAL_LINK = 'font-semibold text-accent underline underline-offset-4';
 
 const SOURCE_LINKS = [
   { label: t.sources.clark, href: 'https://www.pnas.org/doi/full/10.1073/pnas.2120584119' },
@@ -37,12 +37,12 @@ const SOURCE_LINKS = [
 
 function Tile({ label, quantity }: { label: string; quantity: Quantity }) {
   return (
-    <li className="min-w-0 rounded-xl bg-brand-50 p-3">
+    <li className="min-w-0 rounded-xl bg-accent-tint p-3">
       <p className="text-sm text-ink-muted">{label}</p>
-      <p className="font-display text-2xl font-semibold text-brand-800 tabular-nums">
+      <p className="font-display text-2xl font-semibold text-accent tabular-nums">
         {quantity.value} <span className="text-base">{quantity.unit}</span>
       </p>
-      <p className="text-sm text-brand-800">{t.rescuedWord}</p>
+      <p className="text-sm text-accent">{t.rescuedWord}</p>
     </li>
   );
 }

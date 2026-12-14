@@ -55,7 +55,7 @@ export function DatePhotoButton({ today, onRead, onStatus, itemName }: DatePhoto
   const compact = itemName !== undefined;
   return (
     <label
-      className={`relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl text-ink transition-colors hover:bg-surface-muted has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600 ${
+      className={`relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl text-ink transition-colors hover:bg-surface-muted has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${
         compact ? 'min-w-11' : 'gap-2 border border-line bg-surface px-4 text-sm font-semibold'
       }`}
     >

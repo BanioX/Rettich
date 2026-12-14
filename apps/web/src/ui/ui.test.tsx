@@ -54,7 +54,7 @@ describe('design-system primitives', () => {
   });
 
   it('gives every tone a chip style', () => {
-    const tones: Tone[] = ['fresh', 'soon', 'today', 'danger', 'ice', 'wheat', 'olive', 'neutral'];
+    const tones: Tone[] = ['soon', 'today', 'danger', 'neutral'];
     for (const tone of tones) {
       render(<StatusChip tone={tone}>{tone}</StatusChip>);
       expect(toneClasses[tone].chip).not.toBe('');

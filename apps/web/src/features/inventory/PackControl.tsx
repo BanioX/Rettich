@@ -77,7 +77,7 @@ export function PackControl({
           disabled={busy}
           aria-label={t.packTap(left, start)}
           aria-haspopup="dialog"
-          className="-m-1 shrink-0 select-none rounded-full p-1 [-webkit-touch-callout:none] hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-600 active:scale-95 disabled:opacity-60"
+          className="-m-1 shrink-0 select-none rounded-full p-1 [-webkit-touch-callout:none] hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent active:scale-95 disabled:opacity-60"
           onPointerDown={() => {
             held.current = false;
             stop();
@@ -121,7 +121,7 @@ export function PackControl({
           disabled={busy}
           aria-label={t.packMore}
           aria-haspopup="dialog"
-          className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-brand-600"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-accent"
           onClick={() => {
             setMenu(true);
           }}
@@ -131,14 +131,14 @@ export function PackControl({
       </div>
       {/* Always there, so a screen reader hears what a tap did; the page keeps its one status. */}
       <div className={note === null ? 'sr-only' : 'flex items-center gap-x-3 text-sm'}>
-        <span aria-live="polite" className="font-semibold text-brand-800">
+        <span aria-live="polite" className="font-semibold text-accent">
           {note?.text ?? ''}
         </span>
         {note?.undoable === true ? (
           <button
             type="button"
             disabled={busy}
-            className="min-h-11 font-semibold text-brand-700 underline-offset-2 hover:underline"
+            className="min-h-11 font-semibold text-accent underline-offset-2 hover:underline"
             onClick={onUndo}
           >
             {t.undo}

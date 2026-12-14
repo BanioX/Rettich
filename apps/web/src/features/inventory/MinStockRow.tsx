@@ -113,7 +113,7 @@ export function MinStockRow({
                 commit();
               }
             }}
-            className={`min-h-12 w-28 rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600 ${
+            className={`min-h-12 w-28 rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-accent ${
               invalid ? 'border-today' : 'border-line'
             }`}
           />

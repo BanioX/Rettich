@@ -197,7 +197,7 @@ export function MatchPanel({ matching }: { matching: ReceiptMatching }) {
           : '';
   return (
     <div className="space-y-2">
-      <p role="status" className="text-sm font-semibold text-brand-800">
+      <p role="status" className="text-sm font-semibold text-accent">
         {status}
       </p>
       {matching.phase === 'idle' ? null : (
@@ -293,8 +293,8 @@ export function MatchRow({
             }}
             className={`inline-flex min-h-11 items-center gap-1 rounded-full px-4 text-sm font-semibold transition-colors ${
               decision === 'yes'
-                ? 'bg-brand-700 text-white'
-                : 'border border-line bg-surface text-brand-800 hover:bg-surface-muted'
+                ? 'bg-action text-white'
+                : 'border border-line bg-surface text-accent hover:bg-surface-muted'
             }`}
           >
             <Check size={16} aria-hidden="true" />
@@ -330,7 +330,7 @@ export function MatchRow({
         onClick={() => {
           matching.scan(index);
         }}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-brand-800 hover:bg-surface-muted"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-accent hover:bg-surface-muted"
       >
         <ScanBarcode size={16} aria-hidden="true" />
         {t.scan}
