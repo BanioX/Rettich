@@ -1,6 +1,7 @@
 import { RECIPES } from '@fridgeai/core';
 import { describe, expect, it } from 'vitest';
 import { recipeInLanguage } from './content';
+import { recipesEn } from './content/recipes.en';
 
 describe('built-in data in the app language (ADR-0116)', () => {
   it('leaves recipes German while the app speaks German', () => {
@@ -30,5 +31,19 @@ describe('built-in data in the app language (ADR-0116)', () => {
     if (recipe === undefined) throw new Error('no recipe');
     const text = { title: 'Title', ingredients: [], steps: [] };
     expect(recipeInLanguage(recipe, { [recipe.id]: text })).toBe(recipe);
+  });
+
+  it('has an English text for every recipe, line for line', () => {
+    expect(Object.keys(recipesEn)).toEqual(RECIPES.map((recipe) => recipe.id));
+    for (const recipe of RECIPES) {
+      const english = recipeInLanguage(recipe, recipesEn);
+      expect(english.title, recipe.id).not.toBe(recipe.title);
+      expect(english.steps, recipe.id).toEqual(recipesEn[recipe.id]?.steps);
+      english.ingredients.forEach((ingredient, index) => {
+        expect(ingredient.words).toEqual(
+          expect.arrayContaining([...(recipe.ingredients[index]?.words ?? [])]),
+        );
+      });
+    }
   });
 });
