@@ -1,0 +1,371 @@
+import type { CategoryText } from '@fridgeai/core';
+
+const LOOK = 'Often still fine: look, smell, taste.';
+
+/** English texts of the built-in categories (ADR-0116), part 1 of 3. */
+export const categoriesEn1: Readonly<Record<string, CategoryText>> = {
+  // Dairy
+  'dairy-milk': {
+    name: 'Milk',
+    tips: [
+      'Sour milk still works for baking: pancakes or cake.',
+      "Milk can be frozen. Don't fill the bottle to the top, it expands.",
+      LOOK,
+    ],
+    keywords: [
+      'milk',
+      'whole milk',
+      'semi-skimmed milk',
+      'skimmed milk',
+      'fresh milk',
+      'full fat milk',
+      'low fat milk',
+      'pasteurised milk',
+    ],
+  },
+  'dairy-uht-milk': {
+    name: 'UHT milk',
+    tips: [
+      'Keep it in the cupboard unopened; once opened, put it in the fridge and use it soon.',
+      LOOK,
+    ],
+    keywords: [
+      'uht milk',
+      'uht',
+      'long life milk',
+      'long-life milk',
+      'shelf-stable milk',
+      'shelf stable milk',
+    ],
+  },
+  'dairy-cream': {
+    name: 'Cream',
+    tips: [
+      'Freeze leftover cream in ice cube trays and add it to sauces later.',
+      'Shake cream in a jar and it turns into butter.',
+    ],
+    keywords: [
+      'cream',
+      'single cream',
+      'double cream',
+      'whipping cream',
+      'sour cream',
+      'coffee cream',
+      'heavy cream',
+      'half and half',
+    ],
+  },
+  'dairy-yoghurt': {
+    name: 'Yoghurt',
+    tips: [
+      'Yoghurt often keeps for days past the date. Look, smell, taste.',
+      'Works in pancakes, dressings and marinades for chicken.',
+    ],
+    keywords: [
+      'yoghurt',
+      'yogurt',
+      'yoghurts',
+      'yogurts',
+      'natural yoghurt',
+      'plain yogurt',
+      'fruit yoghurt',
+      'greek yoghurt',
+    ],
+  },
+  'dairy-butter': {
+    name: 'Butter',
+    tips: [
+      'Butter freezes well. Wrap your stock in portions.',
+      "Wrap it well so it doesn't pick up other smells.",
+    ],
+    keywords: [
+      'butter',
+      'salted butter',
+      'unsalted butter',
+      'cooking butter',
+      'spreadable butter',
+      'clarified butter',
+      'ghee',
+    ],
+  },
+  'dairy-cheese-hard': {
+    name: 'Hard cheese',
+    tips: [
+      'Grate leftover cheese and freeze it: ideal for gratins and macaroni cheese.',
+      'Cut mould off hard cheese generously; the rest is usually fine.',
+    ],
+    keywords: [
+      'cheese',
+      'hard cheese',
+      'gruyère',
+      'gruyere',
+      'emmental',
+      'appenzeller',
+      'parmesan',
+      'grana',
+      'sbrinz',
+      'raclette',
+      'cheddar',
+    ],
+  },
+  'dairy-cheese-soft': {
+    name: 'Quark & cream cheese',
+    tips: [
+      'Once opened, keep mozzarella in its brine and use it up quickly.',
+      'Quark or cream cheese with herbs makes a quick dip.',
+    ],
+    freezeNote: 'Quark turns grainy and separates. It still works for baking.',
+    keywords: [
+      'quark',
+      'cream cheese',
+      'soft cheese',
+      'mozzarella',
+      'cottage cheese',
+      'feta',
+      'ricotta',
+      'mascarpone',
+      'fresh cheese',
+    ],
+  },
+  'dairy-cheese-slices': {
+    name: 'Cheese slices',
+    tips: [
+      "Close an open pack of slices well so the edges don't dry out.",
+      'Spare slices go on toast, in a croque-monsieur or on a burger.',
+    ],
+    keywords: [
+      'cheese slices',
+      'sliced cheese',
+      'processed cheese',
+      'cheese singles',
+      'singles',
+      'sandwich cheese',
+      'burger cheese',
+      'toast cheese',
+    ],
+  },
+  'dairy-eggs': {
+    name: 'Eggs',
+    tips: [
+      'Freshness test: put an egg in water. If it sinks and lies flat, it is fresh.',
+      'Older eggs are good for hard-boiling and baking; always cook them through.',
+    ],
+    freezeNote: 'Eggs crack in their shells. Cracked open and beaten, they can be frozen.',
+    keywords: [
+      'eggs',
+      'egg',
+      'free-range eggs',
+      'free range eggs',
+      'organic eggs',
+      'box of eggs',
+      'half dozen eggs',
+      'dozen eggs',
+    ],
+  },
+  // Meat and fish
+  'meat-poultry': {
+    name: 'Chicken',
+    tips: [
+      "If you won't use it by the date, freeze it before then.",
+      'Store it at the bottom of the fridge so nothing drips onto other food.',
+    ],
+    keywords: [
+      'chicken',
+      'chicken breast',
+      'chicken thighs',
+      'chicken legs',
+      'chicken wings',
+      'poultry',
+      'chicken strips',
+      'turkey',
+    ],
+  },
+  'meat-minced': {
+    name: 'Mince',
+    tips: [
+      'Mince spoils quickly: use it on the day you buy it or freeze it.',
+      'Freeze it flat in portions so it thaws quickly.',
+    ],
+    keywords: [
+      'mince',
+      'minced meat',
+      'minced beef',
+      'beef mince',
+      'pork mince',
+      'ground beef',
+      'ground meat',
+      'ground pork',
+    ],
+  },
+  'meat-fresh': {
+    name: 'Fresh meat',
+    tips: [
+      'Freeze it before the date if you no longer need it.',
+      'Store it at the bottom of the fridge, well covered.',
+    ],
+    keywords: [
+      'meat',
+      'beef',
+      'pork',
+      'veal',
+      'steak',
+      'escalope',
+      'schnitzel',
+      'sliced meat',
+      'stewing meat',
+      'diced beef',
+    ],
+  },
+  'meat-coldcuts': {
+    name: 'Cold cuts',
+    tips: [
+      'Once opened, use within 2 to 3 days.',
+      'Cold cuts can be frozen, ideally with baking paper between the slices.',
+    ],
+    keywords: [
+      'cold cuts',
+      'cooked meats',
+      'sliced meats',
+      'ham',
+      'cured ham',
+      'salami',
+      'air-dried beef',
+      'mortadella',
+      'bacon',
+      'deli meat',
+    ],
+  },
+  'meat-sausage': {
+    name: 'Sausages',
+    tips: [
+      'Freeze sausages for grilling before the date if the barbecue is called off.',
+      'Leftover cervelat is good in a sausage salad.',
+    ],
+    keywords: [
+      'sausage',
+      'sausages',
+      'cervelat',
+      'bratwurst',
+      'frankfurter',
+      'wiener',
+      'hot dog',
+      'chipolata',
+      'bangers',
+    ],
+  },
+  'fish-fresh': {
+    name: 'Fresh fish',
+    tips: [
+      'Cook fresh fish on the day you buy it or the day after.',
+      "If you won't need it: freeze it before the date.",
+    ],
+    keywords: [
+      'fish',
+      'salmon',
+      'salmon fillet',
+      'trout',
+      'perch',
+      'whitefish',
+      'fish fillet',
+      'cod',
+      'pangasius',
+    ],
+  },
+  'fish-smoked-salmon': {
+    name: 'Smoked salmon',
+    tips: [
+      'Once opened, use it up the same day or the next.',
+      'Freeze it before the date; it thaws well for pasta or scrambled eggs.',
+    ],
+    keywords: ['smoked salmon', 'lox', 'smoked fish', 'gravlax'],
+  },
+  // Produce
+  'produce-salad': {
+    name: 'Salad & leafy greens',
+    tips: [
+      'Wilted lettuce crisps up again in cold water.',
+      'Spinach and wilted leaves go into soup, pasta or a smoothie.',
+    ],
+    freezeNote: 'Salad goes mushy when it thaws.',
+    keywords: [
+      'salad',
+      'lettuce',
+      'iceberg lettuce',
+      "lamb's lettuce",
+      'rocket',
+      'arugula',
+      'spinach',
+      'baby spinach',
+      'leafy greens',
+      'mixed leaves',
+    ],
+  },
+  'produce-tomatoes': {
+    name: 'Tomatoes',
+    tips: [
+      'Keep tomatoes at room temperature; in the fridge they lose flavour.',
+      'Soft tomatoes make a nice sauce or roast vegetables.',
+    ],
+    freezeNote: 'Tomatoes turn soft and watery when they thaw. Cooked or puréed they still work.',
+    keywords: [
+      'tomato',
+      'tomatoes',
+      'cherry tomatoes',
+      'vine tomatoes',
+      'plum tomatoes',
+      'cocktail tomatoes',
+      'cherry',
+    ],
+  },
+  'produce-cucumber': {
+    name: 'Cucumber',
+    tips: [
+      'Put a cut cucumber cut side down on a plate.',
+      'A soft cucumber still works in tzatziki or smoothies.',
+    ],
+    freezeNote: 'Cucumber is almost all water and goes soft when it thaws.',
+    keywords: ['cucumber', 'cucumbers', 'mini cucumbers', 'baby cucumbers', 'snack cucumbers'],
+  },
+  'produce-carrots': {
+    name: 'Carrots',
+    tips: [
+      'Put soft carrots in cold water and they firm up again.',
+      'Leftover carrots make soup or carrot cake.',
+    ],
+    keywords: ['carrot', 'carrots', 'bunched carrots', 'baby carrots', 'organic carrots'],
+  },
+  'produce-potatoes': {
+    name: 'Potatoes',
+    tips: [
+      'Store them somewhere dark and cool, but not in the fridge.',
+      'Cut away green patches and sprouts generously.',
+    ],
+    freezeNote: 'Raw potatoes go soft when they thaw. Cooked, they can be frozen.',
+    keywords: [
+      'potato',
+      'potatoes',
+      'waxy potatoes',
+      'floury potatoes',
+      'new potatoes',
+      'baby potatoes',
+      'raclette potatoes',
+      'spuds',
+    ],
+  },
+  'produce-onions': {
+    name: 'Onions & garlic',
+    tips: [
+      'Store them dry, dark and airy, not next to potatoes.',
+      'Chopped onions can be frozen raw.',
+    ],
+    keywords: [
+      'onion',
+      'onions',
+      'red onions',
+      'spring onions',
+      'shallots',
+      'garlic',
+      'garlic bulb',
+    ],
+  },
+};
