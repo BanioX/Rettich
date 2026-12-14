@@ -1,4 +1,4 @@
-import { appLanguage } from './language';
+import { startLanguage } from './language';
 import type { messages as german } from './messages.de-CH';
 
 /** The catalogue's shape with plain strings, so every language fills the same keys (ADR-0116). */
@@ -17,8 +17,8 @@ export type Messages = Widen<typeof german>;
  * a text waits until the one chosen catalogue is loaded; the other one never is.
  */
 export const messages: Messages =
-  appLanguage() === 'en'
+  startLanguage === 'en'
     ? (await import('./messages.en')).messages
     : (await import('./messages.de-CH')).messages;
 
-document.documentElement.lang = appLanguage();
+document.documentElement.lang = startLanguage;

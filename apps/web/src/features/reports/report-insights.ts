@@ -1,4 +1,4 @@
-import { categoryById, type Report } from '@fridgeai/core';
+import { categoryNameById, type Report } from '@fridgeai/core';
 import { messages } from '../../app/messages';
 import { CHF_MONEY, type Money } from '../../app/money-format';
 
@@ -12,7 +12,7 @@ export function reportInsights(report: Report, money: Money = CHF_MONEY): string
   const lines: string[] = [];
   const [top] = report.impact.topWasted;
   if (top !== undefined) {
-    const name = categoryById(top.categoryId)?.name.de ?? top.categoryId;
+    const name = categoryNameById(top.categoryId);
     lines.push(t.topWaste(name, top.count, money.format(top.valueRappen)));
   }
   const [reason] = report.impact.reasons;

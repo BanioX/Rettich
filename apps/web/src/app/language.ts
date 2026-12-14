@@ -31,6 +31,9 @@ export function appLanguage(): Language {
   return chosenLanguage() ?? 'de-CH';
 }
 
+/** The language this page loaded with; a new choice takes effect after the reload. */
+export const startLanguage: Language = appLanguage();
+
 /** What to offer at first start: English when the device does not prefer German. */
 export function suggestedLanguage(preferred: readonly string[] = navigator.languages): Language {
   const first = preferred[0]?.toLowerCase() ?? 'de';

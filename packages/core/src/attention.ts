@@ -1,3 +1,4 @@
+import { categoryTips } from './catalog/category-text';
 import { categoryById, fallbackCategory } from './catalog/match';
 import { isFreezable } from './catalog/category';
 import { perishabilityOf, shelfScore } from './catalog/perishability';
@@ -124,7 +125,7 @@ export function attentionOf(item: AttentionItem, context: AttentionContext): Att
   if (isFreezable(category) && item.location !== 'freezer') {
     return { reasons: shown, tip: { kind: 'freeze' } };
   }
-  const first = category.tips.de[0];
+  const first = categoryTips(category)[0];
   return first === undefined
     ? { reasons: shown }
     : { reasons: shown, tip: { kind: 'category', text: first } };

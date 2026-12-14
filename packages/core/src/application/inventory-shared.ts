@@ -1,3 +1,4 @@
+import { categoryName } from '../catalog/category-text';
 import { categoryById, fallbackCategory } from '../catalog/match';
 import type { Category } from '../catalog/category';
 import type { InventoryItemView } from '../contract/operations';
@@ -41,7 +42,7 @@ export function toView(
 ): InventoryItemView {
   const category = categoryOf(product);
   const spot = product?.spotId === undefined ? undefined : spots?.get(product.spotId);
-  const name = product?.name ?? category.name.de;
+  const name = product?.name ?? categoryName(category);
   // Own values (database, photo, manual) win; unprocessed fresh food gets an estimate, computed
   // here and never stored (ADR-0064).
   const estimate =

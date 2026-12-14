@@ -1,12 +1,12 @@
 import {
   brand,
-  categoryById,
+  categoryNameById,
   expiryStatus,
   FOOTPRINT_ATTRIBUTION,
-  formatSwissDate,
-  rappen,
   type FootprintSummary,
+  formatSwissDate,
   type LocalDate,
+  rappen,
   type Report,
   type ReportItem,
   type Retailer,
@@ -337,7 +337,7 @@ function climate(ctx: Context, y: number): number {
     [c.metrics.land, land(rescued.landM2)],
   ] as const;
   const top: BarRow[] = footprint.topCategories.slice(0, 3).map((entry) => ({
-    label: categoryById(entry.categoryId)?.name.de ?? entry.categoryId,
+    label: categoryNameById(entry.categoryId),
     value: entry.co2eGrams,
     display: pdfSafe(text(co2e(entry.co2eGrams))),
     color: C.smaragd,
@@ -630,7 +630,7 @@ function urgent(ctx: Context, y: number): number {
 function waste(ctx: Context, y: number): number {
   const { doc, report, amount, pictures } = ctx;
   const byCategory: BarRow[] = report.impact.topWasted.slice(0, 5).map((entry) => ({
-    label: categoryById(entry.categoryId)?.name.de ?? entry.categoryId,
+    label: categoryNameById(entry.categoryId),
     value: entry.valueRappen,
     display: amount(entry.valueRappen),
     color: C.today,

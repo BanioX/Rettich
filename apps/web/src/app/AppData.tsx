@@ -15,6 +15,7 @@ import {
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { browserClock, browserIds } from '../data/adapters';
 import { ensureLocalHousehold } from '../data/bootstrap';
+import { recipesInLanguage } from './content';
 import { startWithEssentials } from './extras';
 import { openFoodFactsAllowed, startWithoutOpenFoodFacts } from './open-food-facts-setting';
 import { appContext } from '../data/command';
@@ -124,7 +125,7 @@ export function AppDataProvider({ children, db }: { children: ReactNode; db?: Fr
           inventory,
           shopping: createShoppingUseCases(appContext(context)),
           household: createHouseholdHandlers(context),
-          recipes: createRecipeQueries(appContext(context)),
+          recipes: createRecipeQueries(appContext(context), recipesInLanguage),
           recipeCommands: createRecipeCommands(appContext(context)),
         });
       })

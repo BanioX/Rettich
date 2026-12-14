@@ -1,3 +1,4 @@
+import { categoryName } from '../catalog/category-text';
 import { CONTRACT_V1 } from '../contract/operations';
 import type { Id } from '../ids';
 import type { RecipeProvider } from '../ports';
@@ -47,7 +48,7 @@ export function createRecipeQueries(ctx: AppContext, provider: RecipeProvider = 
           itemId: item.id,
           quantity: item.quantity,
           unit: item.unit,
-          name: product?.name ?? category.name.de,
+          name: product?.name ?? categoryName(category),
           categoryId: category.id,
           expiresOn: item.expiresOn,
           expiryKind: item.expiryKind,
