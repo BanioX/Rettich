@@ -4,7 +4,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 
 **Pflege:** Wer ein ADR anlegt oder dessen Status ändert, führt diese Tabelle im selben PR nach. Ein abgelöstes ADR bleibt als Verlauf stehen, seine Statuszeile nennt das ADR, das es ablöst.
 
-**Stand:** 14.12.2026, 111 Entscheide.
+**Stand:** 14.12.2026, 112 Entscheide.
 
 | Nr. | Titel | Status | Datum |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0029](0029-price-memory.md) | Preisgedächtnis aus den eigenen Bons | angenommen | 2026-11-07 |
 | [0030](0030-pdf-reports.md) | Berichte als PDF, auf dem Gerät erzeugt | angenommen; Name «Auszüge» seit ADR-0047 | 2026-11-07 |
 | [0031](0031-tab-navigation.md) | Tab-Leiste – Start, Vorrat, ＋ Erfassen, Kochen, Mehr | angenommen; «Kochen» abgelöst durch «Wissen» (ADR-0040, ADR-0041) | 2026-11-07 |
-| [0032](0032-name-rettich.md) | Die App heisst «Rettich» | angenommen | 2026-11-07 |
+| [0032](0032-name-rettich.md) | Die App heisst «Rettich» | sichtbarer Name abgelöst durch ADR-0112 (14.12.2026); technische Namen gelten | 2026-11-07 |
 | [0033](0033-rescued-means-at-risk.md) | «Gerettet» heisst kurz vor Ablauf gegessen | angenommen; Zählregel abgelöst durch ADR-0039 | 2026-11-07 |
 | [0034](0034-three-layers.md) | Drei Schichten – Präsentation, Logik, Daten | angenommen | 2026-11-07 |
 | [0035](0035-premium-palette.md) | Premium-Palette – Smaragd, Silber, Onyx | angenommen | 2026-11-07 |
@@ -119,3 +119,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0109](0109-list-parser-removed.md) | Der ungenutzte Listen-Parser ist gelöscht | angenommen | 2026-12-14 |
 | [0110](0110-no-mascot.md) | Kein Maskottchen, die App zeigt Zahlen | angenommen | 2026-12-14 |
 | [0111](0111-only-waste-counts.md) | Nur Entsorgtes zählt | angenommen | 2026-12-14 |
+| [0112](0112-onestrand-food.md) | Onestrand Food: Marke ONESTRAND, Rettich bleibt technischer Name | angenommen | 2026-12-14 |

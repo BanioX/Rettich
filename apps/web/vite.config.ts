@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { brand } from '../../packages/core/src/brand.ts';
 import { ocrLanguage } from './scripts/ocr-language.ts';
 import { cspMeta, staticHeaders } from './scripts/static-headers.ts';
 
@@ -28,6 +29,11 @@ export default defineConfig({
     staticHeaders(new URL('public/_headers', import.meta.url)),
     cspMeta(new URL('public/_headers', import.meta.url)),
     ocrLanguage(),
+    // The name in the page head comes from the one place for the brand (ADR-0112).
+    {
+      name: 'brand-name',
+      transformIndexHtml: (html) => html.replaceAll('%BRAND_NAME%', brand.name),
+    },
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
@@ -61,8 +67,8 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: 'Rettich',
-        short_name: 'Rettich',
+        name: brand.name,
+        short_name: brand.name,
         description: 'Wissen, was im Kühlschrank ist, und nichts mehr wegwerfen.',
         lang: 'de-CH',
         display: 'standalone',
@@ -90,7 +96,7 @@ export default defineConfig({
           { name: 'Etwas erfassen', short_name: 'Erfassen', url: '/add' },
           { name: 'Kühlschrank-Check', short_name: 'Check', url: '/check' },
         ],
-        // «Teilen» → Rettich on Android: shared text lands in the shopping list field (ADR-0094).
+        // «Teilen» → the app on Android: shared text lands in the shopping list field (ADR-0094).
         share_target: {
           action: '/shopping',
           method: 'GET',

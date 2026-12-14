@@ -38,7 +38,7 @@ test('a rescue from an old backup shows the Klimabilanz on Start and in the full
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Kehricht' })).toBeVisible();
   await expect(page.getByText(/Säcken à 35 Liter/)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'So rechnet Rettich' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'So wird gerechnet' })).toBeVisible();
   await expect(
     page.getByText('Daten: Clark et al. (2022), PNAS, via Our World in Data, CC BY 4.0'),
   ).toBeVisible();

@@ -1,4 +1,4 @@
-import { formatSwissDate, type LocalDate } from '@fridgeai/core';
+import { brand, formatSwissDate, type LocalDate } from '@fridgeai/core';
 import type { jsPDF } from 'jspdf';
 import { messages } from '../../app/messages.de-CH';
 import {
@@ -58,9 +58,9 @@ export async function receiptPdf(
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   doc.setProperties({
-    title: `Rettich – ${spec.title}`,
+    title: `${brand.name} – ${spec.title}`,
     subject: options.detail,
-    creator: 'Rettich',
+    creator: brand.name,
   });
 
   const head = header(spec, options, options.pictures ?? {});
@@ -152,7 +152,7 @@ function header(
         roundedPicture(doc, pictures.logo, { x: CENTER - logo / 2, y, size: logo }, 3.8);
       }
       y += logo + 8;
-      write(doc, 'Rettich', CENTER, y, { size: 19, color: C.onyx, bold: true, align: 'center' });
+      write(doc, brand.name, CENTER, y, { size: 19, color: C.onyx, bold: true, align: 'center' });
       y += 5.5;
       write(doc, t.receipt.claim, CENTER, y, { ...mono(8.5, C.muted), align: 'center' });
       y += 7;

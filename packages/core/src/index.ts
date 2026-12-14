@@ -10,6 +10,7 @@ export type ContractVersion = typeof CONTRACT_VERSION;
 
 export * from './catalog/categories';
 export * from './catalog/category';
+export * from './brand';
 export * from './calendar';
 export * from './dates';
 export * from './feedback-ask';

@@ -20,9 +20,7 @@ test('closing food due today as «Verwertet» asks nothing and talks of no rescu
   await page.getByRole('button', { name: 'Speichern', exact: true }).click();
   await page.getByRole('link', { name: /Joghurt/ }).click();
 
-  await expect(page.getByRole('group', { name: 'Ohne Rettich im Abfall gelandet?' })).toHaveCount(
-    0,
-  );
+  await expect(page.getByRole('group', { name: /im Abfall gelandet\?/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Als verwertet speichern' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
   await expect(page.getByRole('status').filter({ hasText: 'Joghurt' })).toHaveText(

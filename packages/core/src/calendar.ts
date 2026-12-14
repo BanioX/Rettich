@@ -1,3 +1,4 @@
+import { brand } from './brand';
 import { addDays, HOME_TIME_ZONE } from './dates';
 import type { LocalDate } from './model/primitives';
 
@@ -96,7 +97,7 @@ export function calendarReminderFile(reminder: CalendarReminder): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Rettich//Erinnerung//DE',
+    `PRODID:-//${brand.name}//Erinnerung//DE`,
     'CALSCALE:GREGORIAN',
     ...ZURICH,
     'BEGIN:VEVENT',

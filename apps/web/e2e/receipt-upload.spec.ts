@@ -95,9 +95,7 @@ test('explains a PDF without text and one without articles', async ({ page }) =>
     mimeType: 'application/pdf',
     buffer: textPdf(['Vielen Dank fuer Ihren Besuch']),
   });
-  await expect(
-    page.getByText('Auf dieser Quittung hat Rettich keine Artikel gefunden.'),
-  ).toBeVisible();
+  await expect(page.getByText('Auf dieser Quittung wurden keine Artikel gefunden.')).toBeVisible();
   await page.getByLabel('PDF oder Foto wählen').setInputFiles({
     name: 'bild.pdf',
     mimeType: 'application/pdf',
@@ -353,7 +351,7 @@ test('files that cannot be shown are listed; one receipt left looks like a singl
     { name: 'zwei.pdf', mimeType: 'application/pdf', buffer: SECOND },
   ]);
   await expect(
-    page.getByText('leer.pdf: Auf dieser Quittung hat Rettich keine Artikel gefunden.'),
+    page.getByText('leer.pdf: Auf dieser Quittung wurden keine Artikel gefunden.'),
   ).toBeVisible();
   const review = page.getByRole('region', { name: /Musterdorf Bahnhof/ });
   await expect(page.getByRole('button', { name: '1 Artikel übernehmen' })).toHaveCount(2);

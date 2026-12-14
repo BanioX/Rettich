@@ -1,3 +1,4 @@
+import { brand } from '@fridgeai/core';
 import { FileText } from 'lucide-react';
 import { useId, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -86,7 +87,8 @@ export function ReportCard() {
           detail,
         });
       }
-      const name = kind === 'full' ? 'rettich-bericht' : `rettich-quittung-${kind}`;
+      const name =
+        kind === 'full' ? `${brand.filePrefix}-bericht` : `${brand.filePrefix}-quittung-${kind}`;
       openReport({
         file: new File([blob], `${name}-${today}.pdf`, { type: 'application/pdf' }),
         title: t.reportTitle(t.kinds[kind].label, detail),

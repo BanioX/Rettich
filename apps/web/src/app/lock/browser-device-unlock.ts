@@ -1,3 +1,4 @@
+import { brand } from '@fridgeai/core';
 import { DeviceUnlockError, type DeviceUnlock } from './device-unlock';
 
 const TIMEOUT_MS = 60_000;
@@ -46,8 +47,8 @@ async function register(): Promise<string> {
   try {
     const credential = await navigator.credentials.create({
       publicKey: {
-        rp: { name: 'Rettich' },
-        user: { id: randomBytes(16), name: 'Rettich', displayName: 'Rettich' },
+        rp: { name: brand.name },
+        user: { id: randomBytes(16), name: brand.name, displayName: brand.name },
         challenge: randomBytes(32),
         pubKeyCredParams: [
           { type: 'public-key', alg: -7 },

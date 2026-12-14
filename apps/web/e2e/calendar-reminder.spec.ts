@@ -15,9 +15,9 @@ test('an item can go into the calendar as a reminder for the evening before', as
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Im Kalender erinnern' }).click(),
   ]);
-  expect(file.suggestedFilename()).toBe('rettich-joghurt.ics');
+  expect(file.suggestedFilename()).toBe('onestrand-food-joghurt.ics');
   const text = await readFile(await file.path(), 'utf8');
   expect(text).toContain('BEGIN:VEVENT');
-  expect(text).toContain('SUMMARY:Rettich: Joghurt läuft morgen ab');
+  expect(text).toContain('SUMMARY:Onestrand Food: Joghurt läuft morgen ab');
   expect(text).toMatch(/DTSTART;TZID=Europe\/Zurich:\d{8}T180000/);
 });

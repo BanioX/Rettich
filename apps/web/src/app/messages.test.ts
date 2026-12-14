@@ -1,3 +1,4 @@
+import { brand } from '@fridgeai/core';
 import { describe, expect, it } from 'vitest';
 import { messages } from './messages.de-CH';
 
@@ -25,9 +26,10 @@ describe('messages.de-CH', () => {
     }
   });
 
-  it('writes the brand «Rettich» with a capital R (Alban, 8.11.2026; ADR-0032)', () => {
+  it('names the app only through the brand, never «Rettich» (ADR-0112)', () => {
+    expect(messages.appName).toBe(brand.name);
     for (const [path, text] of texts(messages, 'messages')) {
-      expect(text, path).not.toMatch(/(?<![\w/@.-])rettich(?![\w]|\.app|-bericht)/);
+      expect(text, path).not.toMatch(/rettich/i);
     }
   });
 

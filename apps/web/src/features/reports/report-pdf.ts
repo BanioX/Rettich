@@ -1,4 +1,5 @@
 import {
+  brand,
   categoryById,
   expiryStatus,
   FOOTPRINT_ATTRIBUTION,
@@ -101,9 +102,9 @@ export async function reportPdf(
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   doc.setProperties({
-    title: `Rettich – ${t.heading}`,
+    title: `${brand.name} – ${t.heading}`,
     subject: options.period,
-    creator: 'Rettich',
+    creator: brand.name,
   });
   const ctx: Context = {
     doc,
@@ -148,7 +149,7 @@ function room(doc: jsPDF, y: number, height: number): number {
 
 /**
  * The head of the detailed report, its own and not a receipt (Alban, 8.11.2026): the app icon
- * and «Rettich» on the left, the date on the right, a hairline, then the large title like in
+ * and the name on the left, the date on the right, a hairline, then the large title like in
  * the app.
  */
 function masthead(
@@ -163,7 +164,7 @@ function masthead(
   } else {
     roundedPicture(doc, pictures.logo, { x: PAGE.margin, y, size: logo }, 2.6);
   }
-  write(doc, 'Rettich', PAGE.margin + logo + 3.5, middle, {
+  write(doc, brand.name, PAGE.margin + logo + 3.5, middle, {
     size: 13,
     color: C.onyx,
     bold: true,

@@ -48,11 +48,11 @@ test('reads the nutrition table of a screenshot on the device and saves it', asy
     buffer: Buffer.from(dataUrl.split(',')[1] ?? '', 'base64'),
   });
 
-  await expect(
-    card.getByText('Das hat Rettich gelesen. Stimmt es mit der Packung überein?'),
-  ).toBeVisible({
-    timeout: 60_000,
-  });
+  await expect(card.getByText('Das wurde gelesen. Stimmt es mit der Packung überein?')).toBeVisible(
+    {
+      timeout: 60_000,
+    },
+  );
   const preview = card.getByRole('table', { name: 'pro 100 g' });
   await expect(preview.getByText('250 kcal')).toBeVisible();
   await expect(preview.getByText('8.5 g')).toBeVisible();

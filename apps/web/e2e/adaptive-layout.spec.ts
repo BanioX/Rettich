@@ -55,9 +55,7 @@ test('the width is used: lists side by side under «Wissen», calm tiles, chips 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/knowledge');
   const explain = await page.getByRole('heading', { level: 2, name: 'Kurz erklärt' }).boundingBox();
-  const everyday = await page
-    .getByRole('heading', { level: 2, name: 'Rettich im Alltag' })
-    .boundingBox();
+  const everyday = await page.getByRole('heading', { level: 2, name: 'Im Alltag' }).boundingBox();
   expect(everyday?.y).toBe(explain?.y);
   expect(everyday?.x ?? 0).toBeGreaterThan(explain?.x ?? 0);
 
@@ -81,7 +79,7 @@ test('the width is used: lists side by side under «Wissen», calm tiles, chips 
     .getByRole('heading', { level: 2, name: 'Kurz erklärt' })
     .boundingBox();
   const everydayPhone = await page
-    .getByRole('heading', { level: 2, name: 'Rettich im Alltag' })
+    .getByRole('heading', { level: 2, name: 'Im Alltag' })
     .boundingBox();
   expect(everydayPhone?.y ?? 0).toBeGreaterThan(explainPhone?.y ?? 0);
 });

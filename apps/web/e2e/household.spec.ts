@@ -27,7 +27,7 @@ test('exports the data, deletes everything after asking and imports the export a
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Alles exportieren (JSON)' }).click(),
   ]);
-  expect(json.suggestedFilename()).toMatch(/^rettich-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(json.suggestedFilename()).toMatch(/^onestrand-food-\d{4}-\d{2}-\d{2}\.json$/);
   const data = JSON.parse(await readFile(await json.path(), 'utf8')) as {
     format: string;
     items: unknown[];
@@ -60,8 +60,8 @@ test('exports the data, deletes everything after asking and imports the export a
     mimeType: 'application/json',
     buffer: Buffer.from('{"format":"other"}'),
   });
-  await expect(page.getByRole('status').filter({ hasText: 'kein Rettich-Export' })).toHaveText(
-    /^Diese Datei ist kein Rettich-Export\./,
+  await expect(page.getByRole('status').filter({ hasText: 'kein Export dieser App' })).toHaveText(
+    /^Diese Datei ist kein Export dieser App\./,
   );
   await picker.setInputFiles({
     name: json.suggestedFilename(),
@@ -108,7 +108,7 @@ test('protects the backup with a password and opens it again only with that pass
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Alles exportieren (JSON)' }).click(),
   ]);
-  expect(file.suggestedFilename()).toMatch(/^rettich-\d{4}-\d{2}-\d{2}-geschuetzt\.json$/);
+  expect(file.suggestedFilename()).toMatch(/^onestrand-food-\d{4}-\d{2}-\d{2}-geschuetzt\.json$/);
   const text = await readFile(await file.path(), 'utf8');
   expect(JSON.parse(text)).toMatchObject({ format: 'rettich-encrypted', version: 1 });
   expect(text).not.toContain('Quark');

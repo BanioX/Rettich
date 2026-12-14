@@ -70,7 +70,7 @@ export function AppShell() {
       >
         <div aria-hidden="true" className="hidden items-center gap-3 px-6 pb-6 lg:flex">
           <img src="/icon.svg" alt="" className="size-9 rounded-xl" />
-          <span className="font-display text-xl font-semibold">Rettich</span>
+          <span className="font-display text-xl font-semibold">{messages.appName}</span>
         </div>
         <ul className="mx-auto flex max-w-xl md:max-w-2xl lg:max-w-none lg:flex-col lg:gap-1 lg:px-3">
           {navItems.map(({ to, label, icon: Icon, primary = false }) => {

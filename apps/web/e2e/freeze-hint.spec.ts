@@ -15,7 +15,7 @@ async function addToFridge(page: Page, name: string) {
   await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
 }
 
-/** R2-1: salad does not freeze well, so Rettich asks first; both choices work. */
+/** R2-1: salad does not freeze well, so the app asks first; both choices work. */
 test('asks before freezing salad: «Lieber nicht» keeps it, «Trotzdem einfrieren» freezes it', async ({
   page,
 }) => {

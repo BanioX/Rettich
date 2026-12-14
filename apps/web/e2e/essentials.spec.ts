@@ -35,7 +35,7 @@ test.describe('a new person', () => {
       'href',
       '/add/photo',
     );
-    await expect(main.getByText('Willkommen bei Rettich')).toHaveCount(0);
+    await expect(main.getByText('Willkommen bei Onestrand Food')).toHaveCount(0);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     // The five tabs stay.
     await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(5);
@@ -142,12 +142,12 @@ test.describe('a new person under «Wissen»', () => {
     // «Einfach» (ADR-0101): only «Haltbarkeit A–Z».
     await page.goto('/knowledge');
     await expect(page.getByRole('heading', { level: 2, name: 'Haltbarkeit A–Z' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Rettich im Alltag' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'Im Alltag' })).toHaveCount(0);
 
     await page.goto('/settings/extras');
     await page.getByRole('radio', { name: /^Normal/ }).check();
     await page.goto('/knowledge');
-    await expect(page.getByRole('heading', { level: 2, name: 'Rettich im Alltag' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Im Alltag' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Rezepte' })).toHaveCount(0);
     await expect(page.getByText('Funktionen', { exact: true })).toBeVisible();
     await expect(page.getByText('Klimabilanz', { exact: true })).toHaveCount(0);
@@ -210,7 +210,7 @@ test.describe('a new person in Vorrat, on an item and under Erfassen', () => {
   });
 });
 
-test('a person who already uses Rettich keeps every function', async ({ page }) => {
+test('a person who already uses the app keeps every function', async ({ page }) => {
   await page.goto('/more');
   for (const shown of [/^Klimabilanz/, /^Wo ist was\?/]) {
     await expect(page.getByRole('main').getByRole('link', { name: shown })).toBeVisible();

@@ -39,10 +39,10 @@ test('creates a PDF report on the device, opens it in the app and shares it', as
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Teilen' }).click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/^rettich-bericht-\d{4}-\d{2}-\d{2}\.pdf$/);
+  expect(download.suggestedFilename()).toMatch(/^onestrand-food-bericht-\d{4}-\d{2}-\d{2}\.pdf$/);
   const pdf = await readFile(await download.path());
   expect(pdf.subarray(0, 5).toString('latin1')).toBe('%PDF-');
-  expect(pdf.toString('latin1')).toContain('Rettich');
+  expect(pdf.toString('latin1')).toContain('Onestrand Food');
   expect(pdf.length).toBeGreaterThan(2000);
   // The food pictures of the app, drawn as opaque JPEGs (ADR-0080), not emojis.
   expect(pdf.toString('latin1')).toContain('/DCTDecode');
@@ -64,5 +64,7 @@ test('creates a PDF report on the device, opens it in the app and shares it', as
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Teilen' }).click(),
   ]);
-  expect(receipt.suggestedFilename()).toMatch(/^rettich-quittung-expiring-\d{4}-\d{2}-\d{2}\.pdf$/);
+  expect(receipt.suggestedFilename()).toMatch(
+    /^onestrand-food-quittung-expiring-\d{4}-\d{2}-\d{2}\.pdf$/,
+  );
 });
