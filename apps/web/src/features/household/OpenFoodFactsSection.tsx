@@ -18,7 +18,7 @@ export function OpenFoodFactsSection() {
         id="off-section-title"
         className="flex items-center gap-2 font-display text-xl font-semibold"
       >
-        <Globe size={22} aria-hidden="true" className="text-basil-700" />
+        <Globe size={22} aria-hidden="true" className="text-brand-700" />
         {t.title}
       </h2>
       <Card className="space-y-2">

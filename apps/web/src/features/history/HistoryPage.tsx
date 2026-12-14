@@ -161,7 +161,7 @@ export function HistoryPage() {
         onChange={setShow}
         segmented
       />
-      <p role="status" className="font-semibold text-basil-800 empty:hidden">
+      <p role="status" className="font-semibold text-brand-800 empty:hidden">
         {status}
       </p>
       {shown === undefined || shown.length === 0 || show === 'all' ? null : (

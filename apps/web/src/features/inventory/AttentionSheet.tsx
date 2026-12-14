@@ -90,7 +90,7 @@ export function AttentionSheet({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-basil-700 hover:bg-basil-50"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50"
           >
             {t.close}
           </button>

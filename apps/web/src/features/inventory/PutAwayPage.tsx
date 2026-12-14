@@ -148,7 +148,7 @@ export function PutAwayPage() {
         );
       })}
 
-      <p role="status" className="text-sm font-semibold text-basil-800 empty:hidden">
+      <p role="status" className="text-sm font-semibold text-brand-800 empty:hidden">
         {status}
       </p>
 

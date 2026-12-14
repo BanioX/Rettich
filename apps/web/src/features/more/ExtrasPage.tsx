@@ -53,7 +53,7 @@ export function ExtrasPage() {
                   onChange={() => {
                     writeExtras(choose(extras, level));
                   }}
-                  className="size-5 shrink-0 accent-basil-700"
+                  className="size-5 shrink-0 accent-brand-700"
                 />
                 <span className="min-w-0">
                   <span className="block font-semibold">{t.levels[level].title}</span>

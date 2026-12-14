@@ -58,7 +58,7 @@ export interface SwipeSide {
 /** The two sides (Alban, 8.11.2026): their colour and icon are fixed. */
 const LOOK = {
   // Swiped to the left: the strip shows on the right. Smaragd, like every «done» in Rettich.
-  end: { icon: Check, className: 'bg-basil-700', align: 'right-0' },
+  end: { icon: Check, className: 'bg-brand-700', align: 'right-0' },
   // Swiped to the right: the strip shows on the left. Red, like «Abgelaufen».
   start: { icon: Trash2, className: 'bg-danger', align: 'left-0' },
 } satisfies Record<string, { icon: LucideIcon; className: string; align: string }>;

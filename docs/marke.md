@@ -24,10 +24,10 @@ Das App-Symbol ist das Logo: ein aufrechter weisser Rettich mit grünem Kraut au
 | Teil | Farbe |
 | --- | --- |
 | Grund | Smaragd `#135E42` |
-| Äussere Blätter | `#59A884` (basil-400) |
-| Mittleres Blatt | `#B4E0CA` (basil-200) |
+| Äussere Blätter | `#59A884` (brand-400) |
+| Mittleres Blatt | `#B4E0CA` (brand-200) |
 | Rübe | Elfenbein `#F8F6F1` |
-| Kragen | `#D7F1E3` (basil-100) |
+| Kragen | `#D7F1E3` (brand-100) |
 | Wurzelhärchen | `#D9D3C4`, Linie 7 von 512 |
 
 - **Festgelegt** (Alban, 7.11.2026: «Das vorherige Design war Welten besser, bleib dabei.»). Neu entworfen wird nur auf Albans Auftrag.

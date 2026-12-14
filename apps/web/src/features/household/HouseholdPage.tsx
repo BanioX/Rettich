@@ -181,7 +181,7 @@ export function HouseholdPage() {
               setProtect(event.target.checked);
               setPassword('');
             }}
-            className="size-6 shrink-0 accent-basil-700"
+            className="size-6 shrink-0 accent-brand-700"
           />
           {t.protect}
         </label>
@@ -291,7 +291,7 @@ export function HouseholdPage() {
             {t.deleteAll}
           </Button>
         )}
-        <p role="status" className="font-semibold text-basil-800">
+        <p role="status" className="font-semibold text-brand-800">
           {status}
         </p>
       </section>
@@ -307,7 +307,7 @@ export function HouseholdPage() {
           id="privacy-title"
           className="flex items-center gap-2 font-display text-xl font-semibold"
         >
-          <ShieldCheck size={22} aria-hidden="true" className="text-basil-700" />
+          <ShieldCheck size={22} aria-hidden="true" className="text-brand-700" />
           {t.privacy}
         </h2>
         <ul className="list-disc space-y-1.5 pl-5">

@@ -10,7 +10,7 @@ export function BigNumber({ value, label, onDark = false }: BigNumberProps) {
   return (
     <div>
       <p
-        className={`font-display text-4xl font-semibold tracking-tight tabular-nums ${onDark ? 'text-white' : 'text-basil-800'}`}
+        className={`font-display text-4xl font-semibold tracking-tight tabular-nums ${onDark ? 'text-white' : 'text-brand-800'}`}
       >
         {value}
       </p>

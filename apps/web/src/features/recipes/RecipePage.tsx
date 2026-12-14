@@ -35,7 +35,7 @@ function Rows({ title, rows }: { title: string; rows: Row[] }) {
           >
             <span
               aria-hidden="true"
-              className={`grid size-6 shrink-0 place-items-center rounded-full ${row.there ? 'bg-basil-700 text-white' : 'border border-line'}`}
+              className={`grid size-6 shrink-0 place-items-center rounded-full ${row.there ? 'bg-brand-700 text-white' : 'border border-line'}`}
             >
               {row.there ? <Check size={14} /> : null}
             </span>
@@ -198,7 +198,7 @@ export function RecipePage() {
             {t.toList}
           </Button>
         ) : null}
-        <p role="status" className="font-semibold text-basil-800">
+        <p role="status" className="font-semibold text-brand-800">
           {status}
         </p>
       </section>
@@ -211,7 +211,7 @@ export function RecipePage() {
         <h2 id="steps-title" className="text-xl font-semibold">
           {t.steps}
         </h2>
-        <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-basil-700">
+        <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-brand-700">
           {recipe.steps.map((step, index) => (
             <li key={`${String(index)}-${step}`}>{step}</li>
           ))}

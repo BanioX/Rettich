@@ -17,7 +17,7 @@ export function PlaceholderPage({
     <section>
       <h1 className="large-title">{title}</h1>
       <div className="mt-6 flex items-start gap-3 rounded-2xl border border-line bg-surface p-5 shadow-card">
-        <Sprout className="mt-0.5 shrink-0 text-basil-600" size={22} aria-hidden="true" />
+        <Sprout className="mt-0.5 shrink-0 text-brand-600" size={22} aria-hidden="true" />
         <div>
           <p className="text-ink-muted">{text}</p>
           {children}

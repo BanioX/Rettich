@@ -29,7 +29,7 @@ export function ClimateCard() {
   return (
     <Card className="space-y-2">
       <h2 className="flex items-center gap-2 font-display text-xl font-semibold">
-        <Leaf size={20} aria-hidden="true" className="text-basil-700" />
+        <Leaf size={20} aria-hidden="true" className="text-brand-700" />
         {t.title}
       </h2>
       <p>
@@ -45,7 +45,7 @@ export function ClimateCard() {
       </p>
       <Link
         to="/more/climate"
-        className="-mb-1 inline-flex min-h-11 items-center gap-0.5 font-semibold text-basil-700"
+        className="-mb-1 inline-flex min-h-11 items-center gap-0.5 font-semibold text-brand-700"
       >
         {t.cardLink}
         <ChevronRight size={18} aria-hidden="true" />

@@ -164,7 +164,7 @@ function NutritionPhoto({ item, intro }: { item: InventoryItemView; intro: strin
   return (
     <div className="space-y-3">
       <p className="text-sm text-ink-muted">{intro}</p>
-      <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink transition-colors hover:bg-surface-muted has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-basil-600">
+      <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 font-semibold text-ink transition-colors hover:bg-surface-muted has-disabled:cursor-not-allowed has-disabled:opacity-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600">
         <Camera size={20} aria-hidden="true" />
         {t.photo.choose}
         <input
@@ -181,7 +181,7 @@ function NutritionPhoto({ item, intro }: { item: InventoryItemView; intro: strin
           }}
         />
       </label>
-      <p role="status" className="text-sm font-semibold text-basil-800">
+      <p role="status" className="text-sm font-semibold text-brand-800">
         {status}
       </p>
       {preview === null ? null : (
@@ -257,7 +257,7 @@ export function ProductFacts({ item }: { item: InventoryItemView }) {
             {labels.map((label) => (
               <li
                 key={label}
-                className="rounded-full border border-line bg-basil-50 px-3 py-1 text-xs font-semibold text-ink"
+                className="rounded-full border border-line bg-brand-50 px-3 py-1 text-xs font-semibold text-ink"
               >
                 {t.labels[label]}
               </li>

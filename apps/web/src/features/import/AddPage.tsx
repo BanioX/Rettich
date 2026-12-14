@@ -31,7 +31,7 @@ export function AddPage() {
       <h1 className="large-title">{messages.pages.add}</h1>
 
       <CameraInput
-        className="flex min-h-44 flex-col justify-between gap-4 rounded-2xl bg-basil-700 p-5 text-white shadow-float transition-colors hover:bg-basil-800"
+        className="flex min-h-44 flex-col justify-between gap-4 rounded-2xl bg-brand-700 p-5 text-white shadow-float transition-colors hover:bg-brand-800"
         onPhotos={([file]) => {
           if (file !== undefined) {
             handOverPhoto(file);

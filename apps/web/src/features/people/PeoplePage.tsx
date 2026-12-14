@@ -12,7 +12,7 @@ import { useMembers } from './use-members';
 
 const t = messages.people;
 const inputClass =
-  'min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-basil-600';
+  'min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-brand-600';
 
 /** Why a name was refused, in words. */
 function problemOf(error: unknown): string {
@@ -257,7 +257,7 @@ export function PeoplePage() {
         </form>
       </section>
 
-      <p role="status" className="font-semibold text-basil-800 empty:hidden">
+      <p role="status" className="font-semibold text-brand-800 empty:hidden">
         {status}
       </p>
       <p role="alert" className="text-today empty:hidden">

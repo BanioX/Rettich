@@ -52,7 +52,7 @@ function Bar({ rescued, wasted }: Pick<BarRow, 'rescued' | 'wasted'>) {
       <g clipPath={`url(#${clip})`}>
         <rect width={WIDTH} height={HEIGHT} fill="var(--color-surface-muted)" />
         {parts.rescued > 0 ? (
-          <rect width={parts.rescued} height={HEIGHT} fill="var(--color-basil-600)" />
+          <rect width={parts.rescued} height={HEIGHT} fill="var(--color-brand-600)" />
         ) : null}
         {parts.wasted > 0 ? (
           <rect x={wastedX} width={parts.wasted} height={HEIGHT} fill="var(--color-danger)" />
@@ -79,7 +79,7 @@ export function FootprintBars({ rows }: { rows: readonly BarRow[] }) {
             <p className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="font-semibold">{row.label}</span>
               <span className="text-sm tabular-nums">
-                <span className="text-basil-800">
+                <span className="text-brand-800">
                   {row.rescuedText} {t.rescuedWord}
                 </span>
                 {' · '}

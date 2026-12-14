@@ -134,7 +134,7 @@ export function ReportCard() {
                 onChange={(event) => {
                   setDaysText(event.target.value.replace(/\D/g, ''));
                 }}
-                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-basil-600"
+                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600"
               />
             </div>
           ) : null}
@@ -148,7 +148,7 @@ export function ReportCard() {
       >
         {busy ? t.creating : t.create}
       </Button>
-      <p role="status" className="text-sm font-semibold text-basil-800">
+      <p role="status" className="text-sm font-semibold text-brand-800">
         {status}
       </p>
     </Card>

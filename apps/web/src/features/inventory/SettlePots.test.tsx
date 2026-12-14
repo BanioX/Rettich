@@ -44,7 +44,7 @@ describe('SettlePots', () => {
     renderPots({});
     const classes = screen.getByRole('button', { name: 'Löschen' }).className;
     expect(classes).not.toContain('text-today');
-    expect(classes).not.toContain('basil-50');
+    expect(classes).not.toContain('brand-50');
   });
 
   it('calls the handler of the tapped pot', async () => {

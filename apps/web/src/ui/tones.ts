@@ -10,7 +10,7 @@ interface ToneClasses {
 }
 
 export const toneClasses: Record<Tone, ToneClasses> = {
-  fresh: { chip: 'bg-basil-50 text-basil-700' },
+  fresh: { chip: 'bg-brand-50 text-brand-700' },
   soon: { chip: 'bg-soon-bg text-soon' },
   today: { chip: 'bg-today-bg text-today' },
   danger: { chip: 'bg-danger text-white' },

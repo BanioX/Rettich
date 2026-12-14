@@ -16,7 +16,7 @@ export function RecipeRow({ id, title, detail }: { id: string; title: string; de
         <div className="flex min-h-15 items-center gap-3 py-2.5 pr-3 pl-4">
           <span
             aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-muted text-basil-700"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-muted text-brand-700"
           >
             <ChefHat size={22} />
           </span>
@@ -66,12 +66,12 @@ function AddRecipeRow() {
         <div className="flex min-h-15 items-center gap-3 py-2.5 pr-3 pl-4">
           <span
             aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-xl bg-basil-50 text-basil-700"
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"
           >
             <Plus size={22} />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-semibold text-basil-700">{t.addRecipe}</p>
+            <p className="font-semibold text-brand-700">{t.addRecipe}</p>
             <p className="text-sm text-ink-muted">{t.addRecipeText}</p>
           </div>
           <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-ink-muted/60" />
