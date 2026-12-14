@@ -36,7 +36,7 @@ Ebenfalls technisch und unverändert, ohne eigenen Test: die internen Ereignisna
 | Texte der App | `apps/web/src/app/messages.de-CH.ts` | `appName` und rund 80 Sätze mit «Rettich» |
 | Titel im Browser, Home-Bildschirm | `apps/web/index.html` (`title`, `apple-mobile-web-app-title`) | «Rettich» |
 | Manifest | `apps/web/vite.config.ts` (`name`, `short_name`, Verknüpfungen, Teilen-Ziel) | «Rettich» |
-| App-Zeichen | `apps/web/public/icon.svg`, PNGs aus `apps/web/scripts/icons.ts` | Rettich auf Smaragd |
+| App-Zeichen | `apps/web/public/icon.svg`, PNGs aus `apps/web/scripts/icons.ts` | Möbiusband von ONESTRAND auf Schwarz, erzeugt aus BanioX/onestrand |
 | PDF-Auszüge | `features/reports/report-pdf.ts`, `receipt-pdf.ts`, `pdf-kit.ts` | Wortmarke, Logo, Titel, Ersteller, Fusszeile |
 | Dateinamen | `features/household/export-files.ts`, `ReportCard.tsx`, `CalendarReminder.tsx` | `rettich-JJJJ-MM-TT.json`, `rettich-bericht-….pdf`, `rettich-….ics` |
 | Kalender-Eintrag | `packages/core/src/calendar.ts` (`PRODID`), Titel im Katalog | «Rettich: … läuft morgen ab» |

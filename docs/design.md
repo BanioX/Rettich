@@ -118,9 +118,8 @@ Systemschrift nach Apples Human Interface Guidelines (ADR-0021): SF Pro auf Appl
 ## Icons und Lebensmittel
 
 - **Icons:** Lucide (ISC-Lizenz), Linienstärke 1.75, 22 px in der Navigation.
-- **App-Symbol** (`apps/web/public/icon.svg`): ein aufrechter weisser Rettich mit grünem Kraut auf Smaragd `#135e42`. Die PNG-Symbole entstehen mit `node scripts/icons.ts`.
-  - **Festgelegt** (Alban, 7.11.2026): «Das vorherige Design war Welten besser, bleib dabei.» Der gekippte Entwurf «Radish Pop» ist verworfen.
-  - Nur auf Albans Auftrag neu entwerfen. PNGs neu zeichnen mit `node apps/web/scripts/icons.ts`.
+- **App-Zeichen** (ADR-0112, [`marke.md`](marke.md)): das Möbiusband von ONESTRAND, nur auf Schwarz. Es entsteht aus der Geometrie von [BanioX/onestrand](https://github.com/BanioX/onestrand) (`site/assets/js/strand-core.js`), nie von Hand: `node apps/web/scripts/icons.ts <pfad-zu-onestrand>` schreibt `icon.svg` (das Band als Fläche auf schwarzer Kachel: Favicon, Seitenleiste, Sperre, PDF), `favicon-32.png` und das Band in 3D als `apple-touch-icon.png` (180 px), `icon-192.png`, `icon-512.png` und `icon-maskable-512.png` (in der 80-%-Schutzzone).
+  - Nur neu erzeugen, wenn sich das Zeichen in BanioX/onestrand ändert.
 - **Lebensmittel:** ein feines Liniensymbol pro Kategorie in einer silbernen Kachel (`FoodIcon`, ADR-0080): Lucide, wo es passt, sonst eigene Zeichnungen im selben 24-px-Raster und Strich (`food-icon-nodes.ts`). Keine Emojis in der App. Hat ein Produkt ein Packungsbild, ersetzt es das Symbol.
 
 ## Muster (werden mit den Features gebaut)
