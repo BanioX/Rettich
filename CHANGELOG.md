@@ -2,6 +2,39 @@
 
 Alle Änderungen an Rettich (bis 7.11.2026 FridgeAI), neueste zuerst. Wird mit `pnpm release` erzeugt (ADR-0017).
 
+## [0.25.0] – 2026-12-14
+
+### Neu
+
+- only what is thrown away counts ([#384](https://github.com/BanioX/Rettich/pull/384))
+- remove the growing radish from Start ([#379](https://github.com/BanioX/Rettich/pull/379))
+- new persons start in «Erweitert» ([#370](https://github.com/BanioX/Rettich/pull/370))
+
+### Behoben
+
+- every control is 44 px to tap, with tests for taps and focus ([#380](https://github.com/BanioX/Rettich/pull/380))
+- a size limit for imports and the CSP on every host ([#377](https://github.com/BanioX/Rettich/pull/377))
+- a step back in the history plays no view transition again ([#371](https://github.com/BanioX/Rettich/pull/371))
+
+### Dokumentation
+
+- close Phase 1, three lessons and the rebuild rule ([#383](https://github.com/BanioX/Rettich/pull/383))
+- scope of 1.0 and a guard for the technical names ([#373](https://github.com/BanioX/Rettich/pull/373))
+
+### Tests
+
+- unit tests for the journal and receipt pieces ([#382](https://github.com/BanioX/Rettich/pull/382))
+- unit tests for the barcode scan ([#381](https://github.com/BanioX/Rettich/pull/381))
+- the app opens and works without a network ([#378](https://github.com/BanioX/Rettich/pull/378))
+- backups from 0.24.0 come back ([#376](https://github.com/BanioX/Rettich/pull/376))
+
+### Wartung
+
+- remove the unused list parser and a stray log ([#375](https://github.com/BanioX/Rettich/pull/375))
+- dev tooling, Pages actions and Zod 4 error option ([#374](https://github.com/BanioX/Rettich/pull/374))
+- bump actions/deploy-pages from 4 to 5 ([#365](https://github.com/BanioX/Rettich/pull/365))
+- bump the runtime group across 1 directory with 4 updates ([#352](https://github.com/BanioX/Rettich/pull/352))
+
 ## [0.24.0] – 2026-11-30
 
 ### Neu
