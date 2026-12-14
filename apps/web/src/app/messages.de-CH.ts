@@ -1907,7 +1907,7 @@ export const messages = {
     unknownProduct: 'Produkt noch unbekannt: Gib den Namen ein. Beim nächsten Scan ist es bekannt.',
     /** ADR-0096: said after an unknown barcode while Open Food Facts is off. */
     withoutOpenFoodFacts:
-      'Mit «Open Food Facts» unter «Mehr › Deine Daten» kennt die App mehr Barcodes.',
+      'Mit «Open Food Facts» unter «Einstellungen › Deine Daten» kennt die App mehr Barcodes.',
     attribution: 'Daten: Open Food Facts (ODbL)',
     foundWithDate: (code: string, date: string) => `Barcode ${code} erkannt, haltbar bis ${date}.`,
   },
