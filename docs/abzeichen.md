@@ -26,16 +26,16 @@
 - **Medaille:** rund, 56 px, darin ein Lucide-Symbol (Linie 1.75). Name darunter, 13 px, 600.
 - **Stufen:** Viele Abzeichen haben drei Stufen.
 
-  | Stufe | Ring | Grund | Wie beim Maskottchen |
-  | --- | --- | --- | --- |
-  | I | Silber `#BABEC4` | Weiss | |
-  | II | Smaragd `#135E42` | `basil-50` | |
-  | III | Onyx `#0D1012` | Onyx, Symbol weiss | wie «Vorbild» |
+  | Stufe | Ring | Grund |
+  | --- | --- | --- |
+  | I | Silber `#BABEC4` | Weiss |
+  | II | Smaragd `#135E42` | `basil-50` |
+  | III | Onyx `#0D1012` | Onyx, Symbol weiss |
 
   Einmalige Abzeichen nutzen Stufe II.
 - **Noch offen:** Ring gestrichelt in Silber, Symbol in `ink-muted`, darunter der Fortschritt («noch 3 Rettungen»). Ein Fortschrittsbogen im Ring zeigt, wie viel fehlt.
 - **Ort:**
-  - auf Start unter «Dein Rettich» die drei zuletzt freigeschalteten;
+  - auf Start die drei zuletzt freigeschalteten;
   - unter «Mehr» die Seite «Abzeichen» mit allen, nach Familie geordnet.
 - **Barrierefrei:** Jede Medaille hat einen Text wie «Resteküche, Stufe II, freigeschaltet am 4.12.2026». Fortschritt steht als Text, nicht nur als Bogen.
 

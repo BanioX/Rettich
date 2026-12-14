@@ -41,27 +41,13 @@ Das App-Symbol ist das Logo: ein aufrechter weisser Rettich mit grünem Kraut au
 - umfärben, Verlauf, Schatten, Rahmen, Glanz oder 3D;
 - ein Gesicht, Arme oder Sprechblasen: Rettich bleibt eine Pflanze, keine Comicfigur;
 - strecken, beschneiden, Teile weglassen;
-- die Rübe ohne den Smaragd-Grund als Logo (ohne Grund nur als Maskottchen, siehe 2.3).
+- die Rübe ohne den Smaragd-Grund.
 
 ### Wortmarke und Kombination
 
 - **Wortmarke:** «Rettich» in der Systemschrift (SF Pro auf Apple), Gewicht 700, Laufweite −1 %. Onyx auf hellem Grund, Weiss auf Smaragd oder Onyx. Für Grafiken ausserhalb von Apple-Geräten Inter 700 (OFL, siehe 4).
 - **Kombination:** Bildmarke links, Wortmarke rechts, mittig auf einer Achse. Höhe der Wortmarke (Versalhöhe) gleich 40 % der Symbolhöhe, Abstand ein Viertel der Symbolhöhe.
 - **Mit Claim:** Der Claim steht unter der Wortmarke, Gewicht 400, in Onyx oder Nebentext-Grau `#5B6168`, nie grösser als die Wortmarke.
-
-### Maskottchen: dein Rettich
-
-Auf Start wächst «Dein Rettich» mit jeder bestätigten Rettung im Monat ([ADR-0043](adr/0043-growing-rettich.md)):
-
-| Stufe | ab Rettungen | Bild |
-| --- | --- | --- |
-| Samen | 0 | nur der Ring |
-| Keimling | 1 | erstes Blatt |
-| Jungpflanze | 3 | drei Blätter |
-| Rettich | 6 | sechs Blätter |
-| Vorbild | 10 | volle Pflanze, Grund Onyx statt Smaragd |
-
-Das Maskottchen darf in Beiträgen den Fortschritt zeigen («Keimling», «Vorbild»). Es spricht nicht und hat kein Gesicht.
 
 ## 3. Farben
 
@@ -165,7 +151,7 @@ Rettich folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-desig
   - Elendsbilder zum Thema Hunger;
   - fremde Logos prominent im Bild.
 - **Hunger und Verluste** zeigen wir mit Zahlen und Quelle, nicht mit Bildern von Not.
-- **Illustration:** nur die Bildmarke, das Maskottchen und Lucide-Symbole.
+- **Illustration:** nur die Bildmarke und Lucide-Symbole.
 
 ## 7. Sprache und Ton
 

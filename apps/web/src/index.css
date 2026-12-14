@@ -189,22 +189,6 @@
   animation: slice-b 350ms ease-out forwards;
 }
 
-/* The newest leaf of the Rettich on Start grows out of its crown (ADR-0043). */
-@keyframes leaf-grow {
-  from {
-    transform: scale(0.2);
-    opacity: 0;
-  }
-}
-@utility leaf-grow {
-  /* The bottom middle of the leaf is where it meets the crown. */
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  @media (prefers-reduced-motion: no-preference) {
-    animation: leaf-grow 600ms ease-out;
-  }
-}
-
 /* The ritual on Start (ADR-0084): a rescue pops and sends leaves flying, a loss drops into the bin.
    prefers-reduced-motion (above) shortens all of it to nothing, the card simply appears. */
 @keyframes moment-in {

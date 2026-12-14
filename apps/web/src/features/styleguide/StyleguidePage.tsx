@@ -10,7 +10,6 @@ import { ItemRow } from '../../ui/ItemRow';
 import { LocationTile } from '../../ui/LocationTile';
 import { StatusChip } from '../../ui/StatusChip';
 import type { Tone } from '../../ui/tones';
-import { RettichGrowth } from '../today/RettichGrowth';
 import { ShopBadge } from '../../ui/ShopBadge';
 
 /*
@@ -181,15 +180,6 @@ export function StyleguidePage() {
             ] as const
           ).map((shop) => (
             <ShopBadge key={shop} retailer={shop} size={48} />
-          ))}
-        </Card>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="font-display text-xl font-semibold">Dein Rettich</h2>
-        <Card className="space-y-4">
-          {[0, 1, 3, 6, 10].map((rescues) => (
-            <RettichGrowth key={rescues} rescues={rescues} />
           ))}
         </Card>
       </section>
