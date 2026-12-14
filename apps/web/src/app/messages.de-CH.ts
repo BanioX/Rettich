@@ -1519,6 +1519,8 @@ export const messages = {
     importConfirm: 'Ja, übernehmen',
     importInvalid:
       'Diese Datei ist kein Rettich-Export. Nimm die JSON-Datei von «Alles exportieren».',
+    importTooLarge:
+      'Diese Datei ist grösser als 64 MB und darum keine Sicherung. Nimm die JSON-Datei von «Alles exportieren».',
     deleteAll: 'Alles löschen',
     deleteQuestion:
       'Wirklich alles löschen? Vorrat, Liste, Statistik und Einstellungen sind danach weg. Das lässt sich nicht rückgängig machen.',

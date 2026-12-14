@@ -52,3 +52,36 @@ export function staticHeaders(file: URL): Plugin {
     },
   };
 }
+
+/**
+ * The Content-Security-Policy of `public/_headers` as a `<meta>` in the built HTML. Hosts without
+ * own headers (GitHub Pages, ADR-0100) then still enforce it; on Cloudflare both say the same.
+ * `frame-ancestors` only works as a header, so the meta leaves it out (the header keeps it).
+ * Only at build: the dev server needs inline scripts for hot reload.
+ */
+export function cspMeta(file: URL): Plugin {
+  return {
+    name: 'fridgeai:csp-meta',
+    apply: 'build',
+    transformIndexHtml() {
+      return [
+        { tag: 'meta', attrs: metaCsp(readFileSync(file, 'utf8')), injectTo: 'head-prepend' },
+      ];
+    },
+  };
+}
+
+/** The attributes of the CSP meta tag for the `/*` rule of a `_headers` file. */
+export function metaCsp(headersFile: string): { 'http-equiv': string; content: string } {
+  const all = parseHeadersFile(headersFile).find(({ pattern }) => pattern.test('/index.html'));
+  const policy = all?.headers.find(([name]) => name === 'Content-Security-Policy')?.[1];
+  if (policy === undefined) {
+    throw new Error('public/_headers has no Content-Security-Policy for every path');
+  }
+  const content = policy
+    .split(';')
+    .map((part) => part.trim())
+    .filter((part) => part !== '' && !part.startsWith('frame-ancestors'))
+    .join('; ');
+  return { 'http-equiv': 'Content-Security-Policy', content };
+}

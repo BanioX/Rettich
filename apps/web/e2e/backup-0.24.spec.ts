@@ -31,3 +31,15 @@ for (const [name, password] of [
     await expect(page.getByText('Eier')).toBeVisible();
   });
 }
+
+test('refuses a file larger than any backup without reading it', async ({ page }) => {
+  await page.goto('/settings/data');
+  // Built in the browser: sending 64 MB through the test driver would only slow the test.
+  await page.getByLabel('Exportdatei wählen').evaluate((input: HTMLInputElement) => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([new Uint8Array(64 * 1024 * 1024 + 1)], 'gross.json'));
+    input.files = transfer.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page.getByRole('status').filter({ hasText: 'grösser als 64 MB' })).toBeVisible();
+});

@@ -1,5 +1,12 @@
 import type { LocalDate } from '@fridgeai/core';
 
+/**
+ * The largest file «Importieren» reads. A backup with many spot photos (each at most 450'000
+ * characters, ADR-0056) stays far below; a larger file is no backup of this app, and reading it
+ * whole could stall a phone.
+ */
+export const MAX_BACKUP_BYTES = 64 * 1024 * 1024;
+
 /** «rettich-2026-11-06.json»: the date tells exports apart; a suffix marks protected ones. */
 export const exportFileName = (today: LocalDate, extension: 'json', suffix?: string) =>
   `rettich-${today}${suffix === undefined ? '' : `-${suffix}`}.${extension}`;
