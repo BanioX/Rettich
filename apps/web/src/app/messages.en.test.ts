@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { messages as german } from './messages.de-CH';
-import { ENGLISH_READY, english, messages } from './messages.en';
+import { english, messages } from './messages.en';
 
 /** Every text of a catalogue as `path → value`; a function counts as one text. */
 function leaves(value: unknown, path = ''): Map<string, unknown> {
@@ -25,8 +25,8 @@ describe('the English catalogue (ADR-0116)', () => {
     expect(extra).toEqual([]);
   });
 
-  it('is offered only once every text is translated', () => {
-    expect(ENGLISH_READY).toBe(missing.length === 0);
+  it('fills every key of the German catalogue', () => {
+    expect(missing).toEqual([]);
   });
 
   it('keeps the shape of every text: a function stays a function', () => {
@@ -35,10 +35,9 @@ describe('the English catalogue (ADR-0116)', () => {
     }
   });
 
-  it('never names the technical name and falls back to German where a text is missing', () => {
+  it('never names the technical name', () => {
     expect(JSON.stringify(english)).not.toMatch(/Rettich/);
     expect(messages.navLabel).toBe('Main navigation');
-    const [path] = missing;
-    if (path !== undefined) expect(leaves(messages).get(path)).toBe(germanTexts.get(path));
+    expect(messages.locale).toBe('en-GB');
   });
 });

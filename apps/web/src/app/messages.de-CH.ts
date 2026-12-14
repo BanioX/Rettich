@@ -9,6 +9,8 @@ export interface MissingExtra {
 
 export const messages = {
   appName: brand.name,
+  /** Dates and months in this language (ADR-0116). */
+  locale: 'de-CH',
   navLabel: 'Hauptnavigation',
   nav: {
     start: 'Start',
@@ -36,6 +38,7 @@ export const messages = {
     extras: 'Funktionen',
     settings: 'Einstellungen',
     about: `Über ${brand.name}`,
+    language: 'Sprache',
   },
   placeholder: 'Kommt bald.',
   loading: 'Wird geladen …',
@@ -1178,6 +1181,12 @@ export const messages = {
     device: 'Auf diesem Gerät',
     app: 'App',
     aboutDetail: 'Version, Quelltext und Lizenz',
+  },
+  /** «Sprache» (ADR-0116): each language named in itself, so anyone finds theirs. */
+  language: {
+    intro: 'Die App spricht Deutsch oder Englisch. Beim Wechsel lädt sie neu, deine Daten bleiben.',
+    choose: 'Sprache · Language',
+    names: { 'de-CH': 'Deutsch', en: 'English' },
   },
   /** «Über» (ADR-0115): who made the app, under which licence, and where its source is. */
   about: {

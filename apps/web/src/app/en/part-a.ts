@@ -29,6 +29,7 @@ export const englishA: Part<Messages> = {
     extras: 'Features',
     settings: 'Settings',
     about: `About ${brand.name}`,
+    language: 'Language',
   },
   errors: {
     title: 'Something went wrong',

@@ -21,6 +21,7 @@ const ROUTES = [
   '/settings/people',
   '/settings/data',
   '/settings/extras',
+  '/settings/language',
   '/settings/about',
 ];
 

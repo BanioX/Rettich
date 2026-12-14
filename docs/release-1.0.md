@@ -80,7 +80,7 @@ Keine gemeldeten Fehler offen. Bekannte Lücken aus den Registern:
 | TD-01 Seiten lesen über `useLiveQuery` | mittel | bleibt, bis Sync kommt (bewusst) |
 | TD-02 Produktsuche und Import in `data/` | mittel | bleibt; kein Umbau im Freeze |
 | TD-05 Listen-Parser ungenutzt | tief | Frist Ende 2026: löschen (Freeze, keine neue Funktion), ADR |
-| TD-07 nur ein Textkatalog | mittel | **wird abgebaut** (Englisch) |
+| TD-07 nur ein Textkatalog | mittel | **abgebaut**: Deutsch und Englisch (ADR-0116) |
 | TD-09 Schätzwerte nur in CHF | mittel | bleibt, 1.0 ist für die Schweiz |
 | TD-10 Node 22 lokal | tief | CI mit Node 24 bleibt massgebend |
 | TD-19 wenig Unit-Tests für Quittung, Scan, Journal | mittel | **vor 1.0**: Komponententests der Kernabläufe |
@@ -122,5 +122,6 @@ Keine gemeldeten Fehler offen. Bekannte Lücken aus den Registern:
 | 3. App-Zeichen | das Band von ONESTRAND in Elfenbein und Mint auf Smaragd (#387, ADR-0114) |
 | Markenbuch | `docs/marke.md` neu für Onestrand Food: Wortmarke, Haus und App, Versprechen von 1.0, englische Wortliste, Rechte (#395) |
 | «Über» | Seite unter «Einstellungen» mit Zeichen, Wortmarke, Version, Link zum Quelltext, Lizenz und Urheberzeile (ADR-0115) |
+| 4. Deutsch und Englisch | Wahl beim ersten Start und unter «Einstellungen › Sprache»; Textkatalog, Kategorien, Rezepte, Datumsformate und Eingabe auf Englisch; nur die gewählte Sprache wird geladen (ADR-0116) |
 
 Repo umbenennen, Marke anmelden und die App für Suchmaschinen öffnen entscheidet nur Alban. Bis dahin bleibt `noindex`.
