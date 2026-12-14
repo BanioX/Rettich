@@ -1,6 +1,6 @@
 # ADR-0043: Der wachsende Rettich auf Start, mit «Vorbild» als Meilenstein
 
-- **Status:** angenommen
+- **Status:** abgelöst durch [ADR-0110](0110-no-mascot.md) (14.12.2026)
 - **Datum:** 2026-11-08
 - **Entscheid von:** Alban («Rettich wächst ist cool», «Vorbild?»), Umsetzung Claude
 

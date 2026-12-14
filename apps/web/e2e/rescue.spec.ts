@@ -53,7 +53,4 @@ test('counts a rescue only when the person confirms it on the brink', async ({ p
   // at risk was rescued.
   await expect(page.getByRole('img', { name: /^Verwertet: 100 %/ })).toBeVisible();
   await expect(page.getByText(/100 % gerettet von allem, was knapp wurde/)).toBeVisible();
-  // The Rettich grew its first leaf (ADR-0043).
-  await expect(page.getByRole('img', { name: 'Dein Rettich: Keimling, 1 Blatt' })).toBeVisible();
-  await expect(page.getByText('1 Rettung diesen Monat · noch 2 bis Jungpflanze')).toBeVisible();
 });

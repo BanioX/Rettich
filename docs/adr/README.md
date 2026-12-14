@@ -4,7 +4,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 
 **Pflege:** Wer ein ADR anlegt oder dessen Status ändert, führt diese Tabelle im selben PR nach. Ein abgelöstes ADR bleibt als Verlauf stehen, seine Statuszeile nennt das ADR, das es ablöst.
 
-**Stand:** 14.12.2026, 109 Entscheide.
+**Stand:** 14.12.2026, 110 Entscheide.
 
 | Nr. | Titel | Status | Datum |
 | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0040](0040-no-recipes.md) | Rezepte und der Tab «Kochen» fallen weg | angenommen; teilweise abgelöst durch ADR-0048 | 2026-11-08 |
 | [0041](0041-knowledge-tab.md) | Tab «Wissen» statt «Kochen» | angenommen | 2026-11-08 |
 | [0042](0042-rescue-reward.md) | Die Belohnung nach «Gerettet»: nüchtern, mit Betrag und Food Fact | angenommen | 2026-11-08 |
-| [0043](0043-growing-rettich.md) | Der wachsende Rettich auf Start, mit «Vorbild» als Meilenstein | angenommen | 2026-11-08 |
+| [0043](0043-growing-rettich.md) | Der wachsende Rettich auf Start, mit «Vorbild» als Meilenstein | abgelöst durch 0110 | 2026-11-08 |
 | [0044](0044-swelper.md) | Rettich ist der erste Kontext des SWELPER | angenommen | 2026-11-08 |
 | [0045](0045-retailer-catalog.md) | Produktdaten der Händler sammeln (höflicher Crawler) | angenommen; `retail-ch.json` noch ungenutzt (TD-16) | 2026-11-08 |
 | [0046](0046-awareness-verwertet-entsorgt.md) | Rettich ist eine Awareness-App: «verwertet» und «entsorgt» | angenommen | 2026-11-08 |
@@ -117,3 +117,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0107](0107-back-step-without-second-movement.md) | Zurück durch das System ohne zweite Bewegung | angenommen | 2026-11-30 |
 | [0108](0108-extended-by-default.md) | Neue Personen starten in «Erweitert» | angenommen | 2026-11-30 |
 | [0109](0109-list-parser-removed.md) | Der ungenutzte Listen-Parser ist gelöscht | angenommen | 2026-12-14 |
+| [0110](0110-no-mascot.md) | Kein Maskottchen, die App zeigt Zahlen | angenommen | 2026-12-14 |

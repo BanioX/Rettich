@@ -157,7 +157,6 @@ export const messages = {
           text: 'Wisch nach links, wenn du etwas verwertet hast, nach rechts, wenn du es entsorgt hast. Rettich zeigt dir, wie viel du rettest.',
         },
       ],
-      growth: 'Mit jeder Rettung wächst er.',
     },
     /** «Bilanz November» (ADR-0047): what this month closed, like a statement. */
     impactTitle: (month: string) => `Bilanz ${month}`,
@@ -168,21 +167,6 @@ export const messages = {
     weekTip: 'Was du entsorgt hast, steht im Journal. Dort siehst du, was sich wiederholt.',
     weekJournal: 'Im Journal ansehen',
     weekSeen: 'Gesehen',
-    growth: {
-      title: 'Dein Rettich',
-      stages: {
-        seed: 'Samen',
-        sprout: 'Keimling',
-        young: 'Jungpflanze',
-        grown: 'Rettich',
-        model: 'Vorbild',
-      },
-      rescues: (count: number) =>
-        count === 1 ? '1 Rettung diesen Monat' : `${String(count)} Rettungen diesen Monat`,
-      next: (missing: number, stage: string) => `noch ${String(missing)} bis ${stage}`,
-      label: (stage: string, leaves: number) =>
-        `Dein Rettich: ${stage}, ${leaves === 1 ? '1 Blatt' : `${String(leaves)} Blätter`}`,
-    },
     /** «Seit deinem ersten Monat» (ADR-0050): full months only, said plainly either way. */
     impactSince: {
       less: (percent: number, now: string, first: string) =>

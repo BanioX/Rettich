@@ -8,7 +8,6 @@ import { messages } from '../../app/messages.de-CH';
 import { Card } from '../../ui/Card';
 import { OutcomeRings } from '../../ui/OutcomeRings';
 import { ringShare } from '../../ui/ring-share';
-import { RettichGrowth } from './RettichGrowth';
 
 const t = messages.today;
 
@@ -17,8 +16,7 @@ const monthName = (day: LocalDate) =>
   messages.reports.monthNames[Number(day.slice(5, 7)) - 1] ?? '';
 
 /**
- * «Bilanz November» (step 6, US-06, ADR-0047): the growing Rettich (ADR-0043), then «Verwertet»
- * and «Entsorgt» as two rings (ADR-0046), and below what was rescued: confirmed rescues of food
+ * «Bilanz November» (step 6, US-06, ADR-0047): «Verwertet» and «Entsorgt» as two rings (ADR-0046), and below what was rescued: confirmed rescues of food
  * at risk (ADR-0033, ADR-0039). Hidden until something was closed in the period.
  */
 export function ImpactCard({ from, to }: { from: LocalDate; to: LocalDate }) {
@@ -46,9 +44,6 @@ export function ImpactCard({ from, to }: { from: LocalDate; to: LocalDate }) {
       <h2 className="text-center font-display text-xl font-semibold">
         {t.impactTitle(monthName(from))}
       </h2>
-      <div className="mt-3">
-        <RettichGrowth rescues={stats.savedCount} centered />
-      </div>
       <div className="mt-4">
         <OutcomeRings
           used={{

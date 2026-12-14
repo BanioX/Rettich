@@ -8,7 +8,6 @@ import { GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { factFor } from '../knowledge/food-facts';
 import { CameraInput } from '../../ui/CameraInput';
 import { handOverPhoto } from '../photo/photo-handover';
-import { RettichGrowth } from './RettichGrowth';
 
 const t = messages.today.intro;
 
@@ -28,8 +27,7 @@ function WayLink({ to, icon: Icon, label }: { to: string; icon: LucideIcon; labe
 /**
  * Start before the first item (Alban, 8.11.2026: «Wenn ich noch nichts drin hab sieht Start nach
  * nix aus»): the promise on the one onyx card with the ways in (receipt, photo, barcode, typing),
- * how Rettich works in three steps, the Rettich that grows with every rescue, and a food fact of
- * the day.
+ * how Rettich works in three steps, and a food fact of the day.
  */
 export function StartIntro() {
   const { today } = useAppData();
@@ -108,11 +106,6 @@ export function StartIntro() {
           ))}
         </GroupedList>
       </section>
-
-      <Card className="space-y-3">
-        <RettichGrowth rescues={0} centered />
-        <p className="text-center text-sm text-ink-muted">{t.growth}</p>
-      </Card>
 
       <Card variant="tip">
         <strong>{messages.knowledge.didYouKnow}</strong> {factFor(today)}
