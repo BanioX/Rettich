@@ -17,3 +17,6 @@ test-results/
 # Cloudflare Wrangler
 .wrangler/
 .dev.vars*
+
+# Logs of local runs (preview, e2e)
+*.log
