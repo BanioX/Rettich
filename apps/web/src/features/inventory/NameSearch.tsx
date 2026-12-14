@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { GroupedList, GroupedListItem } from '../../ui/GroupedList';
 

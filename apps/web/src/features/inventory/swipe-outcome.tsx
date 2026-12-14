@@ -7,7 +7,7 @@ import {
 import { Undo2 } from 'lucide-react';
 import { useCallback, useState, type ReactNode } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { describeDate } from '../../ui/date-text';
 import { formatQuantity } from '../../ui/quantity-text';
 import type { SwipeSide } from '../../ui/SwipeAction';

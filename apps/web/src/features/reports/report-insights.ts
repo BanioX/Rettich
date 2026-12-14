@@ -1,5 +1,5 @@
 import { categoryById, type Report } from '@fridgeai/core';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { CHF_MONEY, type Money } from '../../app/money-format';
 
 const t = messages.reports.insights;

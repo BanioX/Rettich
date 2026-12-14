@@ -1,7 +1,7 @@
 import { Info, ShieldCheck, SlidersHorizontal, Users } from 'lucide-react';
 import { useState } from 'react';
 import { extrasLevel, isShown, useExtras } from '../../app/extras';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { MenuList, type MenuEntry } from '../../ui/MenuList';
 import { SETTINGS_ORIGINS, settingsOrigin } from '../../ui/SettingsButton';

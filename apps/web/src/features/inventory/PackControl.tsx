@@ -1,7 +1,7 @@
 import type { PackLeft } from '@fridgeai/core';
 import { Check, Ellipsis, Trash2, Undo2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { PackRing } from '../../ui/PackRing';
 import { formatPieces } from '../../ui/quantity-text';

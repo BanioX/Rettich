@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { formatQuantity } from '../../ui/quantity-text';
 import { FoodIcon } from '../../ui/FoodIcon';
 

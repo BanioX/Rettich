@@ -4,7 +4,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { AchievementToast } from '../features/achievements/AchievementToast';
 import { useAppBadge } from './app-badge';
 import { isParked } from './parked';
-import { messages } from './messages.de-CH';
+import { messages } from './messages';
 import { useEdgeSwipeBack } from './use-edge-swipe-back';
 
 interface NavItem {

@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { useMoney, type Money } from '../../app/money';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';

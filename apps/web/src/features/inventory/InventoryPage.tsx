@@ -11,7 +11,7 @@ import { Plus, ShoppingBasket, Undo2 } from 'lucide-react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { SwipeAction } from '../../ui/SwipeAction';
 import { Card } from '../../ui/Card';

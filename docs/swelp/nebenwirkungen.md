@@ -30,6 +30,7 @@ Was der Code ausserhalb seiner selbst bewirkt: ans Netz senden, auf dem Gerät s
 | SE-35 | localStorage | `fridgeai:extras` | Welche Funktionen dieses Gerät zeigt: «Einfach», «Erweitert» an oder aus und jede Gruppe; nur Anzeige, nicht im Export (ADR-0095, ADR-0099) | bis zum Löschen der Website-Daten |
 | SE-37 | sessionStorage | `fridgeai:settings-from` | Tab, auf dem das Zahnrad getippt wurde; «Zurück» in den Einstellungen führt dorthin, nicht im Export (ADR-0098) | bis der Tab zu ist |
 | SE-38 | localStorage | `fridgeai:unpark` | Holt geparkte Funktionen zurück («all» oder eine Liste); nur für Entwicklung und E2E, die Live-App setzt ihn nie (ADR-0101) | bis zum Löschen der Website-Daten |
+| SE-39 | localStorage | `fridgeai:language` | Sprache der App auf diesem Gerät: «de-CH» oder «en»; ohne Wahl Deutsch, nicht im Export (ADR-0116) | bis zum Löschen der Website-Daten |
 
 ## Geräte-Funktionen
 

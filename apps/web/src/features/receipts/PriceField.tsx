@@ -1,6 +1,6 @@
 import type { Rappen } from '@fridgeai/core';
 import { useState } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useMoney } from '../../app/money';
 
 const t = messages.receiptUpload;

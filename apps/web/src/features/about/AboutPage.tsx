@@ -1,6 +1,6 @@
 import { brand } from '@fridgeai/core';
 import { Code, ExternalLink } from 'lucide-react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { appVersion } from '../../app/version';
 import { BackLink } from '../../ui/BackLink';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';

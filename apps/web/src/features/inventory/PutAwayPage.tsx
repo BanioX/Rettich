@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { useExtra } from '../../app/extras';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { locationStyle } from '../../ui/LocationTile';

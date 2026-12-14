@@ -35,7 +35,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { useShownGroups, useSimple } from '../../app/extras';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { PriceMemoryNote } from '../receipts/PriceMemoryNote';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';

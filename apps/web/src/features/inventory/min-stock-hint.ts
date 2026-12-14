@@ -1,4 +1,4 @@
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 /**
  * The calm line «Steht jetzt auf «Nachkaufen».» after outcomes that the minimum stock put on the

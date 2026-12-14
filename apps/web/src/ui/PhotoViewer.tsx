@@ -1,7 +1,7 @@
 import { Maximize2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 const t = messages.photoViewer;
 

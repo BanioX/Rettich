@@ -13,7 +13,7 @@ import {
   type StorageLocation,
 } from '@fridgeai/core';
 import type { jsPDF } from 'jspdf';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { CHF_MONEY, type Money } from '../../app/money-format';
 import { expiryBadge } from '../../ui/expiry-badge';
 import { formatQuantity } from '../../ui/quantity-text';

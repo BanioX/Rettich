@@ -1,5 +1,5 @@
 import { Globe } from 'lucide-react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { setOpenFoodFacts, useOpenFoodFacts } from '../../app/open-food-facts-setting';
 import { Card } from '../../ui/Card';
 import { Switch } from '../../ui/Switch';

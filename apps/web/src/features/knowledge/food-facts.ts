@@ -1,4 +1,4 @@
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 const FACTS = messages.knowledge.facts;
 

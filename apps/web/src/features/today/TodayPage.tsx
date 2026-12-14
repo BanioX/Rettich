@@ -18,7 +18,7 @@ import { useAppData } from '../../app/AppData';
 import { isParked } from '../../app/parked';
 import { useExtras, isShown } from '../../app/extras';
 import { useMoney } from '../../app/money';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Card } from '../../ui/Card';
 import { expiryBadge } from '../../ui/expiry-badge';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';

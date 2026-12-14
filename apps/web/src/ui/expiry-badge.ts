@@ -4,7 +4,7 @@ import {
   type LocalDate,
   type StorageLocation,
 } from '@fridgeai/core';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 import type { Tone } from './tones';
 
 const t = messages.expiry;

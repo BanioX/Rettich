@@ -8,7 +8,7 @@ import {
   type LocalDate,
   type ReportPeriod,
 } from '@fridgeai/core';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 const t = messages.reports;
 

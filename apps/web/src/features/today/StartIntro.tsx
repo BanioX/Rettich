@@ -2,7 +2,7 @@ import { Camera, FileText, Plus, ScanBarcode, type LucideIcon } from 'lucide-rea
 import { Link, useNavigate } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { DEV_TOOLS } from '../../app/dev-tools';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Card } from '../../ui/Card';
 import { GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { factFor } from '../knowledge/food-facts';

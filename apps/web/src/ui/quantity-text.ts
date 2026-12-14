@@ -1,5 +1,5 @@
 import { displayQuantity, formatDecimal, type Unit } from '@fridgeai/core';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 const GLYPHS: Record<string, string> = {
   '1/2': '½',

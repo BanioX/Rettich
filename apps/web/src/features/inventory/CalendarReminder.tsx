@@ -8,7 +8,7 @@ import {
   type StorageLocation,
 } from '@fridgeai/core';
 import { CalendarPlus } from 'lucide-react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 
 const t = messages.itemDetail;

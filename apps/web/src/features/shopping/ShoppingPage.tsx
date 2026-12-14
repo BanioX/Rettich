@@ -10,7 +10,7 @@ import { PackagePlus, Plus, Share, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useExtra } from '../../app/extras';
 import { BackLink } from '../../ui/BackLink';
 import { Button } from '../../ui/Button';

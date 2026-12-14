@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { locationStyle } from '../../ui/LocationTile';
 import { toneClasses } from '../../ui/tones';
 import type { LocationCount } from './location-counts';

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 const t = messages.climate;
 

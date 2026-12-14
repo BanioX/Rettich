@@ -9,7 +9,7 @@ import {
   Store,
   type LucideIcon,
 } from 'lucide-react';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 interface Look {
   icon: LucideIcon;

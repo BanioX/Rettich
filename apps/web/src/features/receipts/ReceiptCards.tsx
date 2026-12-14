@@ -2,7 +2,7 @@ import { formatSwissDate, shelfLifeAt, type LocalDate } from '@fridgeai/core';
 import { ChevronRight, X } from 'lucide-react';
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useMoney } from '../../app/money';
 import { Button } from '../../ui/Button';
 import { ChoiceChips } from '../../ui/ChoiceChips';

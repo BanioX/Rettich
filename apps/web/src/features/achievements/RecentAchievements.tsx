@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Card } from '../../ui/Card';
 import { Medal } from '../../ui/Medal';
 import { ACHIEVEMENT_ICONS } from './achievement-view';

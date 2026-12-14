@@ -1,5 +1,5 @@
 import type { PortionChoice, Unit } from '@fridgeai/core';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { formatQuantity, fractionGlyph } from '../../ui/quantity-text';
 
 /** Chip text: «½», «¼ · 75 g» for amounts, «2 Stk.», «alles». */

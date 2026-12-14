@@ -1,5 +1,5 @@
 import { OwnerSchema, type MemberView, type Owner } from '@fridgeai/core';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { ChoiceChips } from '../../ui/ChoiceChips';
 
 /**

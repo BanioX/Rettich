@@ -6,7 +6,7 @@ import {
   Trash2,
   type LucideIcon,
 } from 'lucide-react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import {
   dropKey,
   sameTarget,

@@ -1,7 +1,7 @@
 import { adviseFreezing, type FreezeAdvice, type FreezeCandidate } from '@fridgeai/core';
 import { Snowflake } from 'lucide-react';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { createPortal } from 'react-dom';
 

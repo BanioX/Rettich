@@ -1,7 +1,7 @@
 import type { InventoryItemView } from '@fridgeai/core';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { applySpot, bulkText, stillClosed, type BulkChanges } from './bulk-edit';
 
 /** The toast stays this long, like the move toast. */

@@ -2,7 +2,7 @@ import type { Id, InventoryItemView } from '@fridgeai/core';
 import { Undo2 } from 'lucide-react';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { onListHint } from './min-stock-hint';
 import { outcomeText, planOutcome, rebuyText } from './settle';
 import { useToastTimer } from './use-toast-timer';

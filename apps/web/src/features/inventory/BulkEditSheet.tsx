@@ -6,7 +6,7 @@ import type {
   StorageLocation,
 } from '@fridgeai/core';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useShownGroups } from '../../app/extras';
 import { Button } from '../../ui/Button';
 import { ChoiceChips } from '../../ui/ChoiceChips';

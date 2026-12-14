@@ -3,7 +3,7 @@ import { Check, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { ZoomablePhoto } from '../../ui/PhotoViewer';
 import { shelfSuggestions } from './fridge-shelves';

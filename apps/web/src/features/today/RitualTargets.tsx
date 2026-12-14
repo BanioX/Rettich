@@ -1,6 +1,6 @@
 import { ShoppingBasket, Trash2 } from 'lucide-react';
 import { createPortal } from 'react-dom';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { dropKey, sameTarget, type DropTarget } from '../inventory/drop-target';
 
 const t = messages.ritual;

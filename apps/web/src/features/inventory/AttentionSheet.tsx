@@ -1,7 +1,7 @@
 import type { Attention, AttentionReason } from '@fridgeai/core';
 import { CalendarClock, Coins, Hourglass, Repeat, type LucideIcon } from 'lucide-react';
 import { useEffect, useRef, type KeyboardEvent } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useMoney } from '../../app/money';
 import { createPortal } from 'react-dom';
 
