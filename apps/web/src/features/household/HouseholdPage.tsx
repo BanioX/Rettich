@@ -23,7 +23,7 @@ import {
 import { AppLockSection } from './AppLockSection';
 import { OpenFoodFactsSection } from './OpenFoodFactsSection';
 import { FeedbackList } from './FeedbackList';
-import { exportFileName, saveFile } from './export-files';
+import { exportFileName, MAX_BACKUP_BYTES, saveFile } from './export-files';
 import { PasswordField } from './PasswordField';
 import { UnlockBackup } from './UnlockBackup';
 
@@ -83,6 +83,9 @@ export function HouseholdPage() {
       }
       setPending(null);
       setLocked(null);
+      if (file.size > MAX_BACKUP_BYTES) {
+        return t.importTooLarge;
+      }
       let json: unknown;
       try {
         json = JSON.parse(await file.text());

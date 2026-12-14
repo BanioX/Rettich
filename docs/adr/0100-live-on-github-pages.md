@@ -20,3 +20,7 @@ Die Live-App lief bisher nur auf Cloudflare Workers (ADR-0013). Unter der eigene
 - Pages setzt keine Sicherheits-Header (CSP und Co.); die Cloudflare-Adresse behält sie. Sobald die Domain über Cloudflare läuft, können sie zurückkommen.
 - Das zweite Repo mit dem Abzug wird nach der Umstellung nicht mehr gebraucht.
 - Daten liegen pro Adresse im Browser: Wer wechselt, exportiert und importiert einmal (ADR-0020).
+
+## Nachtrag (14.12.2026): CSP auch auf Pages
+
+Der Build schreibt die Content-Security-Policy aus `public/_headers` zusätzlich als `<meta>` in `index.html` (`cspMeta` in `apps/web/scripts/static-headers.ts`, Test `apps/web/src/csp-meta.test.ts`). So gilt sie auch auf Pages. Ohne Header bleiben dort `frame-ancestors`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` und `X-Robots-Tag`; `meta robots` steht weiter im HTML.

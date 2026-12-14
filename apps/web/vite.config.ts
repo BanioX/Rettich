@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { ocrLanguage } from './scripts/ocr-language.ts';
-import { staticHeaders } from './scripts/static-headers.ts';
+import { cspMeta, staticHeaders } from './scripts/static-headers.ts';
 
 export default defineConfig({
   build: {
@@ -26,6 +26,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     staticHeaders(new URL('public/_headers', import.meta.url)),
+    cspMeta(new URL('public/_headers', import.meta.url)),
     ocrLanguage(),
     VitePWA({
       registerType: 'autoUpdate',
