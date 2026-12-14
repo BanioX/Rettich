@@ -113,4 +113,11 @@ Keine gemeldeten Fehler offen. Bekannte Lücken aus den Registern:
 | TD-19 | Unit-Tests für Scan (10 → 84 %), Journal (61 → 97 %) und Quittung (56 → 62 %) |
 | TD-24 | bleibt offen: Wrangler als Abhängigkeit lädt jedem Install das workerd-Programm; die feste Version gehört in den Befehl im Cloudflare-Dashboard, das stellt Alban um |
 
+### Stand nach Phase 2 und 3 (14.12.2026)
+
+| Punkt | Erledigt |
+| --- | --- |
+| 1. Name | «Onestrand Food» aus `packages/core/src/brand.ts` auf jeder Fläche (#386, ADR-0112) |
+| 2. Farben | Schwarz, Silber, Blau in Hell und Dunkel, Rot und Bernstein nur als Status (#392, ADR-0113); Token `brand-*` (#389); Beweis mit `pnpm contrast` in der CI (#391) |
+
 Repo umbenennen, Marke anmelden und die App für Suchmaschinen öffnen entscheidet nur Alban. Bis dahin bleibt `noindex`.

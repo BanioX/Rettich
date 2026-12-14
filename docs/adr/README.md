@@ -42,7 +42,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0032](0032-name-rettich.md) | Die App heisst «Rettich» | sichtbarer Name abgelöst durch ADR-0112 (14.12.2026); technische Namen gelten | 2026-11-07 |
 | [0033](0033-rescued-means-at-risk.md) | «Gerettet» heisst kurz vor Ablauf gegessen | angenommen; Zählregel abgelöst durch ADR-0039 | 2026-11-07 |
 | [0034](0034-three-layers.md) | Drei Schichten – Präsentation, Logik, Daten | angenommen | 2026-11-07 |
-| [0035](0035-premium-palette.md) | Premium-Palette – Smaragd, Silber, Onyx | angenommen | 2026-11-07 |
+| [0035](0035-premium-palette.md) | Premium-Palette – Smaragd, Silber, Onyx | abgelöst durch ADR-0113 (14.12.2026) | 2026-11-07 |
 | [0036](0036-receipt-open-food-facts.md) | Bon mit Open Food Facts abgleichen | angenommen; Reihenfolge ergänzt durch ADR-0045 (zuerst der mitgelieferte Katalog) | 2026-11-07 |
 | [0037](0037-shop-names.md) | Namen der Läden in der App, und «Quittung» statt «Bon» | angenommen | 2026-11-07 |
 | [0038](0038-perishability.md) | Haltbarkeits-Stufe pro Kategorie, und neue Kategorien für Saucen und Dips | angenommen | 2026-11-08 |
@@ -120,3 +120,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0110](0110-no-mascot.md) | Kein Maskottchen, die App zeigt Zahlen | angenommen | 2026-12-14 |
 | [0111](0111-only-waste-counts.md) | Nur Entsorgtes zählt | angenommen | 2026-12-14 |
 | [0112](0112-onestrand-food.md) | Onestrand Food: Marke ONESTRAND, Rettich bleibt technischer Name | angenommen | 2026-12-14 |
+| [0113](0113-onestrand-colours.md) | Farben von ONESTRAND: Schwarz, Silber, Blau | angenommen | 2026-12-14 |
