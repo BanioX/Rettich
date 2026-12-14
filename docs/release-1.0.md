@@ -25,7 +25,7 @@ Der Name auf dem Bildschirm ändert sich, die Kennungen nicht (ADR-0032). Ein ne
 | Sicherung | Format `fridgeai-export`, Schnittstelle `v1` | alte Sicherungen kommen zurück |
 | Sicherung mit Passwort | Format `rettich-encrypted` | alte verschlüsselte Sicherungen öffnen sich |
 | Pakete | `fridgeai`, `@fridgeai/core`, `@fridgeai/web` | Imports, Lockfile |
-| Cloudflare-Projekt | `fridgeai` und damit die Web-Adresse | Adresse = Speicher im Browser |
+| Cloudflare-Projekt | `fridgeai` und damit die Web-Adresse | Adresse = Speicher im Browser. Die Adresse ist nicht Teil von 1.0; ändert sie später, braucht jede Person einmal Export und Import (ADR-0100) |
 
 Ebenfalls technisch und unverändert, ohne eigenen Test: die internen Ereignisnamen `rettich-extras-change` und `rettich-open-food-facts-change`, die Symbolnamen `rettich-*` der eigenen Lebensmittel-Symbole, der Schlüssel `"fridgeai": 1` im Listen-Import, der Name `RettichBot` des Katalog-Crawlers (ADR-0045) und das Repo `BanioX/Rettich` (Umbenennen macht nur Alban).
 
