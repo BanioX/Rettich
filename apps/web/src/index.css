@@ -98,6 +98,7 @@
   /* Green and red as text need a lighter tone on the dark ground; as a fill with white text
      (buttons, the chosen segment, «Nicht mehr verwenden») they stay as they are. */
   .text-brand-600,
+  .text-brand-600,
   .text-brand-700,
   .text-brand-800,
   .text-brand-900 {
