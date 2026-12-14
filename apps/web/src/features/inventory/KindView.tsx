@@ -1,6 +1,6 @@
 import { CalendarClock, LayoutGrid } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import type { InventoryView } from './inventory-view';
 import { KIND_ICONS, type Kind } from './item-kinds';
 import { IconTile } from '../../ui/FoodIcon';

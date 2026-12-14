@@ -1,6 +1,6 @@
 import type { Retailer } from '@fridgeai/core';
 import type { jsPDF } from 'jspdf';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import type { Tone } from '../../ui/tones';
 
 /**

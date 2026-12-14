@@ -2,7 +2,7 @@ import { parseScannedCode, type OperationOutput } from '@fridgeai/core';
 import { Check, ScanBarcode, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useOpenFoodFacts } from '../../app/open-food-facts-setting';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';

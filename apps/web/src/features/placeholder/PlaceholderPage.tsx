@@ -1,6 +1,6 @@
 import { Sprout } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 interface PlaceholderPageProps {
   title: string;

@@ -32,7 +32,7 @@ import {
 import { shippedCatalog } from '../data/local-catalog';
 import { requestPersistentStorage } from '../data/persistence';
 import { fetchProductImage } from '../data/product-images';
-import { messages } from './messages.de-CH';
+import { messages } from './messages';
 
 export interface AppData {
   db: FridgeDb;

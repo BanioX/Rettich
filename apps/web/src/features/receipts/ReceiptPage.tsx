@@ -1,4 +1,4 @@
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { ReceiptUpload } from './ReceiptUpload';
 

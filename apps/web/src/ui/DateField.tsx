@@ -7,7 +7,7 @@ import {
   type StorageLocation,
 } from '@fridgeai/core';
 import { useId, useState } from 'react';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 import { CalendarButton } from './CalendarButton';
 import { describeDate, describeRelative, nextDateText } from './date-text';
 

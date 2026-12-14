@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Camera, ListPlus, PencilLine, Receipt, ScanBarcode, Soup } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useExtra, useSimple } from '../../app/extras';
 import { CameraInput } from '../../ui/CameraInput';
 import { Card } from '../../ui/Card';

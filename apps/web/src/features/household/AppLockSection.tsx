@@ -1,6 +1,6 @@
 import { Lock } from 'lucide-react';
 import { useState } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useAppLock, type LockOutcome } from '../../app/lock/lock-context';
 import type { LockAfter } from '../../app/lock/lock-settings';
 import { ChoiceChips } from '../../ui/ChoiceChips';

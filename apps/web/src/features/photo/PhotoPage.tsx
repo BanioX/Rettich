@@ -2,7 +2,7 @@ import { Camera, ImageUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { CameraInput } from '../../ui/CameraInput';
 import { Card } from '../../ui/Card';

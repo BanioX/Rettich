@@ -1,6 +1,6 @@
 import { Camera } from 'lucide-react';
 import { useId, useState, type ChangeEvent } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { downscalePhoto, PhotoError } from './photo';
 
 /**

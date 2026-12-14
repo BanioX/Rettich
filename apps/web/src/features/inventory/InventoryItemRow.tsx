@@ -1,7 +1,7 @@
 import { itemBadges, type InventoryItemView } from '@fridgeai/core';
 import { useAppData } from '../../app/AppData';
 import { isShown, useExtras } from '../../app/extras';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { ItemBadges } from '../../ui/ItemBadges';
 import { ItemRow } from '../../ui/ItemRow';
 import { OwnerMark } from '../people/OwnerMark';

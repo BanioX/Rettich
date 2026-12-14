@@ -21,7 +21,7 @@ Der Name auf dem Bildschirm ändert sich, die Kennungen nicht (ADR-0032). Ein ne
 | Was | Wert | Warum |
 | --- | --- | --- |
 | Datenbank auf dem Gerät | `fridgeai` (IndexedDB) | sonst leerer Speicher |
-| Speicher-Schlüssel | `fridgeai:*` (zwölf Schlüssel) | sonst sind Einstellungen weg |
+| Speicher-Schlüssel | `fridgeai:*` (dreizehn Schlüssel) | sonst sind Einstellungen weg |
 | Sicherung | Format `fridgeai-export`, Schnittstelle `v1` | alte Sicherungen kommen zurück |
 | Sicherung mit Passwort | Format `rettich-encrypted` | alte verschlüsselte Sicherungen öffnen sich |
 | Pakete | `fridgeai`, `@fridgeai/core`, `@fridgeai/web` | Imports, Lockfile |

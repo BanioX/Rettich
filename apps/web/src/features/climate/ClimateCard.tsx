@@ -2,7 +2,7 @@ import { startOfMonth } from '@fridgeai/core';
 import { ChevronRight, Leaf } from 'lucide-react';
 import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Card } from '../../ui/Card';
 import { co2e, food, text, water } from './climate-format';
 import { SINCE_START, useFootprint } from './use-footprint';

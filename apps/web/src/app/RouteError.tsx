@@ -2,7 +2,7 @@ import { RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouteError } from 'react-router';
 import { Button } from '../ui/Button';
-import { messages } from './messages.de-CH';
+import { messages } from './messages';
 import { isStaleBuildError, mayReloadForUpdate, reloadForUpdate } from './new-version';
 
 const t = messages.errors;

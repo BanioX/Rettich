@@ -29,7 +29,7 @@ import { ChevronDown, Lightbulb } from 'lucide-react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { useMoney } from '../../app/money';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { openFoodFactsAllowed } from '../../app/open-food-facts-setting';
 import { useExtra, useSimple } from '../../app/extras';
 import { BackLink } from '../../ui/BackLink';

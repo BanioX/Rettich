@@ -1,6 +1,6 @@
 import { brand, formatSwissDate, type LocalDate } from '@fridgeai/core';
 import type { jsPDF } from 'jspdf';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import {
   barcode,
   card,

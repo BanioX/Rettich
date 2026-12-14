@@ -1,4 +1,4 @@
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { EXTRA_GROUPS, useExtras, writeExtras, type ExtrasState } from '../../app/extras';
 import { BackLink } from '../../ui/BackLink';
 import { GroupedList, GroupedListItem } from '../../ui/GroupedList';

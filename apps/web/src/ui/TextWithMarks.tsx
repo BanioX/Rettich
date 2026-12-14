@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react';
 import { Fragment } from 'react';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 /** In running text, `{i}` stands for the info mark of «Im Blick» (ADR-0073). */
 export const INFO_MARK = '{i}';

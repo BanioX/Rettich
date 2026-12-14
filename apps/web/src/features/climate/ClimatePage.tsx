@@ -1,7 +1,7 @@
 import { categoryById, startOfMonth } from '@fridgeai/core';
 import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useMoney } from '../../app/money';
 import { BackLink } from '../../ui/BackLink';
 import { Card } from '../../ui/Card';

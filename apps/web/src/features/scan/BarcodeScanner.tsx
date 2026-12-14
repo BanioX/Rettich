@@ -1,6 +1,6 @@
 import { Camera, Flashlight, FlashlightOff, ImageUp } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { loadCodeReader } from './barcode';
 import { openScanCamera, setTorch, tuneForCodes } from './camera';

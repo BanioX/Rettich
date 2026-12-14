@@ -3,7 +3,7 @@ import { PlaceholderPage } from '../features/placeholder/PlaceholderPage';
 import { TodayPage } from '../features/today/TodayPage';
 import { AppShell } from './AppShell';
 import { RouteError } from './RouteError';
-import { messages } from './messages.de-CH';
+import { messages } from './messages';
 import { withPageTransitions } from './page-transition';
 
 /** An old link `/recipes/<id>` opens the same recipe under «Wissen». */

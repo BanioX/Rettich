@@ -3,7 +3,7 @@ import { CommandError } from '@fridgeai/core';
 import { Trash2, UserPlus } from 'lucide-react';
 import { useId, useState, type SyntheticEvent } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { Button } from '../../ui/Button';
 import { GroupedList, GroupedListItem, GROUPED_ROW_LINK } from '../../ui/GroupedList';

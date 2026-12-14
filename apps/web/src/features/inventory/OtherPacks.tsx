@@ -2,7 +2,7 @@ import { expiryStatus, soonThresholdFor, type InventoryItemView } from '@fridgea
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { expiryBadge } from '../../ui/expiry-badge';
 import { InventoryItemRow } from './InventoryItemRow';

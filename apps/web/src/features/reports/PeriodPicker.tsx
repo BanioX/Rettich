@@ -1,6 +1,6 @@
 import { formatSwissDate, parseDateInput, type LocalDate } from '@fridgeai/core';
 import { useId, useState } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { CalendarButton } from '../../ui/CalendarButton';
 import { ChoiceChips } from '../../ui/ChoiceChips';
 import { nextDateText } from '../../ui/date-text';

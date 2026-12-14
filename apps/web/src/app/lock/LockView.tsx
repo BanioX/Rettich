@@ -1,7 +1,7 @@
 import { ScanFace } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../ui/Button';
-import { messages } from '../messages.de-CH';
+import { messages } from '../messages';
 import { useAppLock, type LockOutcome } from './lock-context';
 
 const t = messages.appLock;

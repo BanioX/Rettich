@@ -11,7 +11,7 @@ import {
 import { Camera, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 
 const t = messages.productFacts;

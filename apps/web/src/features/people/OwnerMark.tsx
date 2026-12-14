@@ -1,4 +1,4 @@
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { OwnerBadge } from '../../ui/OwnerBadge';
 import { useMembers } from './use-members';
 

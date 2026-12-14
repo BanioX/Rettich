@@ -14,7 +14,7 @@ import {
 } from '@fridgeai/core';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useMoney } from '../../app/money';
 import { GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { ShopBadge } from '../../ui/ShopBadge';

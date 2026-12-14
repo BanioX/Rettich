@@ -1,7 +1,7 @@
 import type { Id } from '@fridgeai/core';
 import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { ChoiceChips } from '../../ui/ChoiceChips';
 
 const t = messages.minStock;

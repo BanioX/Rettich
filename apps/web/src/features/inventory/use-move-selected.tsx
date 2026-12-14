@@ -1,7 +1,7 @@
 import { CommandError, type InventoryItemView, type StorageLocation } from '@fridgeai/core';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { useFreezeHint } from './FreezeHint';
 
 /** The toast stays this long, like the swipe toast. */

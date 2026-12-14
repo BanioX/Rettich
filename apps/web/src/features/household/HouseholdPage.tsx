@@ -10,7 +10,7 @@ import {
   WrongPasswordError,
   type EncryptedBackup,
 } from '../../app/backup-crypto';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';

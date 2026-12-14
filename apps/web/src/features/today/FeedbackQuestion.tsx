@@ -2,7 +2,7 @@ import { addDays, shouldAskFeedback, toLocalDate, type LocalDate } from '@fridge
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useState } from 'react';
 import { useAppData } from '../../app/AppData';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 

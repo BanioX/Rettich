@@ -3,7 +3,7 @@ import { browserClock, browserIds } from '../data/adapters';
 import { ensureLocalHousehold } from '../data/bootstrap';
 import type { FridgeDb } from '../data/db';
 import { createInventoryHandlers } from '../data/handlers';
-import { messages } from './messages.de-CH';
+import { messages } from './messages';
 
 type SeedItem = Omit<
   OperationInput<'inventory.addItem'>,

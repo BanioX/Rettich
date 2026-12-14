@@ -1,6 +1,6 @@
 import { LockOpen } from 'lucide-react';
 import { useState, type SyntheticEvent } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { PasswordField } from './PasswordField';

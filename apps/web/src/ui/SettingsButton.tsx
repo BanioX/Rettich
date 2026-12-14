@@ -1,6 +1,6 @@
 import { Settings } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 const KEY = 'fridgeai:settings-from';
 

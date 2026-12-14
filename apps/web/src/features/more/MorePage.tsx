@@ -14,7 +14,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { extrasLevel, isShown, useExtras, type ExtraGroup } from '../../app/extras';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { isParked, type Parked } from '../../app/parked';
 import { Card } from '../../ui/Card';
 import { MenuList, type MenuEntry } from '../../ui/MenuList';

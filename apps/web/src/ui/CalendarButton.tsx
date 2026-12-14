@@ -1,6 +1,6 @@
 import { parseDateInput, type LocalDate } from '@fridgeai/core';
 import { CalendarDays } from 'lucide-react';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 /**
  * Desktop browsers open the picker only through `showPicker()`. On iPhone the tap itself reaches

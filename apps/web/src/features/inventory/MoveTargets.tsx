@@ -1,5 +1,5 @@
 import type { StorageLocation } from '@fridgeai/core';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { locationStyle } from '../../ui/LocationTile';
 import { dropKey, sameTarget, type DropTarget } from './drop-target';
 import { locationOrder } from './item-meta';

@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { useAppData } from '../../app/AppData';
 import { isShown, useExtras, type ExtraGroup } from '../../app/extras';
 import { isParked, type Parked } from '../../app/parked';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import { Card } from '../../ui/Card';
 import { GROUPED_ROW_LINK, GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { ScoreRing } from '../../ui/ScoreRing';

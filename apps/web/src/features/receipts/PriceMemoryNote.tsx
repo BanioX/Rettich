@@ -2,7 +2,7 @@ import { formatSwissDate } from '@fridgeai/core';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useAppData } from '../../app/AppData';
 import { useMoney } from '../../app/money';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 const t = messages.priceMemory;
 const PER = { pcs: '', g: '/kg', ml: '/l' } as const;

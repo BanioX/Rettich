@@ -6,7 +6,7 @@ import {
 } from '@fridgeai/core';
 import { Camera } from 'lucide-react';
 import { useState } from 'react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 const t = messages.addItem.datePhoto;
 const MAX_BYTES = 15 * 1024 * 1024;

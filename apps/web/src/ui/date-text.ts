@@ -1,5 +1,5 @@
 import { daysBetween, type LocalDate } from '@fridgeai/core';
-import { messages } from '../app/messages.de-CH';
+import { messages } from '../app/messages';
 
 function groupDigits(digits: string): string {
   let text = digits.slice(0, 2);

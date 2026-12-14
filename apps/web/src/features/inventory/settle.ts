@@ -1,5 +1,5 @@
 import { shouldAskStillGood } from '@fridgeai/core';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 
 type Settleable = Parameters<typeof shouldAskStillGood>[0];
 

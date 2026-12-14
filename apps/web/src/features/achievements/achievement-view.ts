@@ -26,7 +26,7 @@ import {
   TrendingDown,
   type LucideIcon,
 } from 'lucide-react';
-import { messages } from '../../app/messages.de-CH';
+import { messages } from '../../app/messages';
 import type { Money } from '../../app/money-format';
 import type { MedalLook } from '../../ui/Medal';
 
