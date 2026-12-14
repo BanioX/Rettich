@@ -180,4 +180,17 @@ describe('parseShoppingText', () => {
     const [line] = parseShoppingText('x'.repeat(120));
     expect(line?.name.length).toBe(80);
   });
+
+  it('reads English sentences too (ADR-0116)', () => {
+    expect(parseShoppingText('I need 3 apples, a bread and 500 grams of mince')).toEqual([
+      { name: 'Apples', quantity: 3, unit: 'pcs' },
+      { name: 'Bread', quantity: 1, unit: 'pcs' },
+      { name: 'Mince', quantity: 500, unit: 'g' },
+    ]);
+    expect(parseShoppingText('two litres milk, half a melon, a few lemons')).toEqual([
+      { name: 'Milk', quantity: 2, unit: 'l' },
+      { name: 'Melon', quantity: 0.5, unit: 'pcs' },
+      { name: 'Lemons' },
+    ]);
+  });
 });
