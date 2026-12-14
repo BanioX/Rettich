@@ -2,6 +2,7 @@ import { brand } from '@fridgeai/core';
 import type { Messages } from './messages';
 import { messages as german } from './messages.de-CH';
 import { englishA } from './en/part-a';
+import { englishB } from './en/part-b';
 
 /** Any part of the catalogue, down to single texts. */
 export type Part<T> = T extends string | number | ((...args: never[]) => unknown)
@@ -19,6 +20,7 @@ export const english: Part<Messages> = {
   placeholder: 'Coming soon.',
   loading: 'Loading …',
   ...englishA,
+  ...englishB,
   notFound: {
     title: 'Page not found',
     text: 'This page does not exist.',
