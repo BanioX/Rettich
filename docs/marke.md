@@ -1,19 +1,24 @@
-# Rettich – Markenbuch
+# Onestrand Food – Markenbuch
 
-> Für alle, die Rettich nach aussen zeigen, auch andere KI-Werkzeuge. Die Werte stammen aus der App (`apps/web/src/index.css`, [`design.md`](design.md)) und den Entscheiden [ADR-0021](adr/0021-apple-design-language.md) (Apple-Design), [ADR-0046](adr/0046-awareness-verwertet-entsorgt.md) (verwertet/entsorgt), [ADR-0047](adr/0047-names-like-a-private-bank.md) (Namen) und [ADR-0049](adr/0049-public-repo-noindex.md) (nicht in Suchmaschinen). Stand 11.11.2026.
+> Für alle, die Onestrand Food nach aussen zeigen, auch andere KI-Werkzeuge. Die Werte stammen aus der App (`packages/core/src/brand.ts`, `apps/web/src/index.css`, [`design.md`](design.md)) und den Entscheiden [ADR-0112](adr/0112-onestrand-food.md) (Name), [ADR-0114](adr/0114-food-keeps-smaragd.md) (Farben und Zeichen), [ADR-0021](adr/0021-apple-design-language.md) (Apple-Design), [ADR-0046](adr/0046-awareness-verwertet-entsorgt.md) (verwertet/entsorgt), [ADR-0047](adr/0047-names-like-a-private-bank.md) (Namen) und [ADR-0049](adr/0049-public-repo-noindex.md) (nicht in Suchmaschinen). Stand 14.12.2026, Version 1.0.
 
 ## 1. Kern
 
 | | |
 | --- | --- |
-| **Name** | Rettich, mit grossem R, sonst klein. Gelesen als «rett' ich». Nie RETTICH, nie rettich im Text, nie mehr «FridgeAI» |
-| **Claim** | «Wirf kein Geld in den Abfall.» (mit Punkt, ohne Ausrufezeichen) |
-| **Ein Satz** | Rettich ist der Mitbewohner, der weiss, was im Kühlschrank ist. |
+| **Name** | Onestrand Food. Im Text so geschrieben: grosses O, grosses F, sonst klein. Nie «OneStrand», «Onestrand food», «OS Food» |
+| **Wortmarke** | ONESTRAND FOOD, nur als gesetzte Wortmarke in weiten Grossbuchstaben (siehe 2), nie im Fliesstext |
+| **Haus** | ONESTRAND, immer in Grossbuchstaben. Onestrand Food ist ein Produkt des Hauses |
+| **Technischer Name** | Rettich: Repo, Pakete, Datenbank und Speicher-Schlüssel (ADR-0032, ADR-0112). Nie auf einer Fläche, die Menschen sehen; früher hiess die App so |
+| **Claim** | «Wirf kein Geld in den Abfall.» Englisch: «Don't throw money in the bin.» (mit Punkt, ohne Ausrufezeichen) |
+| **Ein Satz** | Onestrand Food ist der Mitbewohner, der weiss, was im Kühlschrank ist. |
 | **Was es ist** | Eine App für Schweizer Haushalte, WGs und Paare. Sie liest Quittungen, kennt den Vorrat, zeigt, was heute weg muss, und zieht Bilanz in Franken |
-| **Haltung** | Rettich zählt Franken, nicht Kalorien. Eine Awareness-App, kein Ernährungstagebuch |
+| **Haltung** | Die App zählt Franken, nicht Kalorien. Eine Awareness-App, kein Ernährungstagebuch. Es zählt, was im Abfall landet (ADR-0111) |
 | **Drei Werte** | **Ruhig** (keine Alarme, kein Moralfinger) · **Genau** (Franken auf den Rappen, Fakten mit Quelle) · **Diskret** (kein Konto, der Vorrat bleibt auf dem Gerät) |
 
-Rettich spricht wie eine gute Schweizer Privatbank: ruhig, genau, mit wenigen, klassischen Wörtern. Der Vorrat ist Geld; Rettich führt darüber Buch.
+Onestrand Food spricht wie eine gute Schweizer Privatbank: ruhig, genau, mit wenigen, klassischen Wörtern. Der Vorrat ist Geld; die App führt darüber Buch.
+
+Der Name steht im Code an einer Stelle, in `packages/core/src/brand.ts`. Wer ihn auf einer Fläche braucht, liest ihn dort (`brand.name`, `brand.wordmark`, `brand.claim`); ein Test hält den Textkatalog frei von «Rettich».
 
 ## 2. Logo
 
@@ -41,9 +46,14 @@ Das App-Symbol ist das Logo: das Möbiusband von ONESTRAND in den Farben der App
 
 ### Wortmarke und Kombination
 
-- **Wortmarke:** «Rettich» in der Systemschrift (SF Pro auf Apple), Gewicht 700, Laufweite −1 %. Onyx auf hellem Grund, Weiss auf Smaragd oder Onyx. Für Grafiken ausserhalb von Apple-Geräten Inter 700 (OFL, siehe 4).
-- **Kombination:** Bildmarke links, Wortmarke rechts, mittig auf einer Achse. Höhe der Wortmarke (Versalhöhe) gleich 40 % der Symbolhöhe, Abstand ein Viertel der Symbolhöhe.
-- **Mit Claim:** Der Claim steht unter der Wortmarke, Gewicht 400, in Onyx oder Nebentext-Grau `#5B6168`, nie grösser als die Wortmarke.
+- **Wortmarke:** «ONESTRAND FOOD» in Grossbuchstaben, Systemschrift (SF Pro auf Apple), Gewicht 600, Laufweite +0.32 em wie die Namen des Hauses. Onyx auf hellem Grund, Weiss auf Smaragd oder Onyx. Für Grafiken ausserhalb von Apple-Geräten Inter 600 (OFL, siehe 4).
+- **Kombination:** Bildmarke links, Wortmarke rechts, mittig auf einer Achse. Versalhöhe der Wortmarke gleich 25 % der Symbolhöhe, Abstand ein Drittel der Symbolhöhe.
+- **Mit Claim:** Der Claim steht unter der Wortmarke, in gewöhnlicher Schreibweise, Gewicht 400, Onyx oder Nebentext-Grau `#5B6168`, nie grösser als die Wortmarke.
+- **In der App** steht der Name in gewöhnlicher Schreibweise («Willkommen bei Onestrand Food»); die Wortmarke gehört auf Titelseiten, Auszüge, Grafiken und die Seite «Über».
+
+### Haus und App
+
+ONESTRAND ist das Haus: Schwarz, Silber und Blau, über dem Titel «HUMAN × MACHINE». Diese Farben bleiben beim Haus. Onestrand Food trägt dieselbe Form, das Band, in den Farben der Lebensmittel: Smaragd, Silber, Onyx (ADR-0114). Wo beide nebeneinander stehen, steht das Haus darüber, klein und in seinen Farben, die App darunter in ihren: «ONESTRAND» über «ONESTRAND FOOD», nie gemischt.
 
 ## 3. Farben
 
@@ -62,7 +72,7 @@ Drei Töne tragen die Marke: **Smaragd, Silber, Onyx** (Alban, 7.11.2026). Verte
 | **Linie** | `#DBDEE2` | Haarlinien |
 | **Silber hell** | `#BABEC4` | Schrift und Linien auf Onyx (10.2:1) |
 | **Nebentext** | `#5B6168` | Quellen, Untertitel (5.7:1 auf Silber) |
-| **Elfenbein** | `#F8F6F1` | nur die Rübe im Logo |
+| **Elfenbein** | `#F8F6F1` | nur der Strang des Menschen im Logo |
 
 ### Smaragd-Stufen
 
@@ -115,7 +125,7 @@ Drei Töne tragen die Marke: **Smaragd, Silber, Onyx** (Alban, 7.11.2026). Verte
 
 ## 5. Form, Raster, Bewegung
 
-Rettich folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-design-language.md)).
+Onestrand Food folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-design-language.md)).
 
 - **Radien:**
   - 10 px Segment;
@@ -130,7 +140,7 @@ Rettich folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-desig
 - **Ausrichtung:** In einer Fläche steht alles auf einer Achse, entweder mittig oder an einer gemeinsamen Kante. Text wird nie angeschnitten.
 - **Eine Hauptaktion pro Fläche,** Knopf in Smaragd mit weisser Schrift, Touch-Ziel mindestens 44 px.
 - **Symbole:** [Lucide](https://lucide.dev) (ISC), Linie 1.75, runde Enden, 22–24 px, dazu eigene Lebensmittel-Symbole im selben Strich (ADR-0080). Keine Emojis, weder in der App noch in Marken-Grafiken.
-- **Bewegung:** 150–200 ms, ease-out, ohne Federn und ohne Effekthascherei. `prefers-reduced-motion` schaltet Bewegung ab. Die eine Geste, die Rettich ausmacht: wischen, nach links «Verwertet» (Smaragd), nach rechts «Entsorgt» (Rot).
+- **Bewegung:** 150–200 ms, ease-out, ohne Federn und ohne Effekthascherei. `prefers-reduced-motion` schaltet Bewegung ab. Die eine Geste, die die App ausmacht: wischen, nach links «Verwertet» (Smaragd), nach rechts «Entsorgt» (Rot).
 
 ## 6. Bildsprache
 
@@ -158,8 +168,8 @@ Rettich folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-desig
 3. **Ruhig:** keine Ausrufezeichen, keine Superlative, keine Grossbuchstaben zum Schreien, kein Countdown-Druck.
 4. **Keine Modewörter:** Smart, Insights, Hub, Magic, Journey, Game Changer, revolutionär, KI-powered, next level, «Food Waste» im Text (siehe 8).
 5. **Kein Englisch,** wo es ein gutes deutsches Wort gibt.
-6. **Kein Moralfinger:** Rettich hilft, er tadelt nicht. Entsorgen ist eine Tatsache, kein Versagen.
-7. **Zahlen nur mit Quelle,** Behauptungen über Rettich nur, wenn die App sie heute erfüllt (siehe 8).
+6. **Kein Moralfinger:** Die App hilft, sie tadelt nicht. Entsorgen ist eine Tatsache, kein Versagen.
+7. **Zahlen nur mit Quelle,** Behauptungen über die App nur, wenn die App sie heute erfüllt (siehe 8).
 8. **Kurz:** ein Gedanke pro Satz, Verben statt Substantive.
 
 ### Wortliste
@@ -170,7 +180,6 @@ Rettich folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-desig
 | verwertet, verwerten | gegessen, aufgegessen, verbraucht (als Titel) |
 | entsorgt, entsorgen | weggeworfen, wegwerfen, Abfall machen |
 | Heute retten | Läuft ab, Dringend, Achtung |
-| gerettet (selbst bestätigt) | gespart (ohne Beleg) |
 | Bilanz | Statistik, Dashboard, Wirkung |
 | Auszüge, Gesamtauszug | Reports, Berichte als PDF |
 | Journal | Verlauf, History |
@@ -183,10 +192,10 @@ Rettich folgt Apples Human Interface Guidelines ([ADR-0021](adr/0021-apple-desig
 ### Beispielsätze
 
 - «Wirf kein Geld in den Abfall.»
-- «Rettich weiss, was du zu Hause hast, was bald abläuft und was du rettest.»
-- «Quittung hochladen. Rettich liest Artikel, Preise und Laden.»
+- «Onestrand Food weiss, was du zu Hause hast und was bald abläuft.»
+- «Quittung hochladen. Die App liest Artikel, Preise und Laden.»
 - «Heute retten: Joghurt, Spinat, Rahm.»
-- «Gerettet: Joghurt, CHF 2.10.»
+- «Joghurt: als verwertet gespeichert.»
 - «Bilanz November: 23 Artikel verwertet, 2 entsorgt.»
 - «Kein Konto. Dein Vorrat bleibt auf deinem Gerät.»
 - «Nichts entsorgt.» (statt «Super gemacht!»)
@@ -206,7 +215,7 @@ Diese Fakten sind geprüft und stehen auch in der App («Wusstest du schon?»). 
 | Weltweit landen rund 19 % der Lebensmittel, die im Laden und zu Hause ankommen, im Abfall. | UNEP 2024 |
 | Rund 60 % der Lebensmittel, die weltweit im Abfall landen, kommen aus Haushalten. | UNEP 2024 |
 | Haushalte entsorgen weltweit jeden Tag mindestens eine Milliarde Mahlzeiten. | UNEP 2024 |
-| Die Klimawirkung, das entnommene Süsswasser und die Landfläche je Kilogramm Lebensmittel sind für 57'000 Produkte geschätzt (Rettich nutzt davon 51 Produktarten, ohne Energiewerte, die es dort nicht gibt). | Clark et al. 2022, PNAS, via Our World in Data, CC BY 4.0: Nennung Pflicht («Daten: Clark et al. (2022), PNAS, via Our World in Data, CC BY 4.0») |
+| Die Klimawirkung, das entnommene Süsswasser und die Landfläche je Kilogramm Lebensmittel sind für 57'000 Produkte geschätzt (die geparkte Klimabilanz nutzt davon 51 Produktarten, ohne Energiewerte, die es dort nicht gibt). | Clark et al. 2022, PNAS, via Our World in Data, CC BY 4.0: Nennung Pflicht («Daten: Clark et al. (2022), PNAS, via Our World in Data, CC BY 4.0») |
 | Für den Preisvergleich der Abfallgebühren rechnet der Preisüberwacher mit einem 35-Liter-Sack zu 4,89 kg. | Preisüberwacher, Erläuterungen zum Preisvergleich Abfall |
 | In Horgen und Maur kostete 2024 eine Rolle mit zehn 35-Liter-Säcken CHF 16.00, also CHF 1.60 je Sack (eine Gemeinde unter vielen, die Gebühren sind verschieden). | Gemeinde Horgen, Gemeinde Maur |
 | Lebensmittelverluste und -abfälle verursachen 8 bis 10 % der weltweiten Treibhausgase. | UNEP 2024 |
@@ -216,24 +225,27 @@ Diese Fakten sind geprüft und stehen auch in der App («Wusstest du schon?»). 
 
 Tipps ohne Zahlen (frei verwendbar): Brot vom Vortag wird zu Fotzelschnitten; Kräuter halten im Wasserglas länger; Äpfel und Bananen getrennt lagern; Fleisch und Fisch unten über das Gemüsefach; welke Rüebli in kaltem Wasser; Mindestens haltbar bis heisst nicht «entsorgen».
 
-### Was Rettich heute kann (darf beworben werden)
+### Was Onestrand Food 1.0 kann (darf beworben werden)
 
-- Quittungen von Coop, Migros, Aldi, Lidl und Denner hochladen (PDF, Screenshot, Foto), auf dem Gerät auslesen, in den Vorrat legen.
-- Barcode scannen, Produkt suchen, Artikel mit dem Namen erfassen; Ablaufdatum wird vorgeschlagen.
+- Quittungen von zehn Schweizer Läden hochladen (PDF, Screenshot, Foto), auf dem Gerät auslesen, in den Vorrat legen (ADR-0103).
+- Barcode scannen, Produkt suchen, Artikel mit dem Namen erfassen; Ablaufdatum wird vorgeschlagen. Der Katalog mit rund 147'000 Schweizer Produkten liegt auf dem Gerät.
 - Vorrat nach Kühlschrank, Tiefkühler, Vorratsschrank und Notvorrat.
 - «Heute retten»: was in den nächsten drei Tagen abläuft.
 - Wischen: verwertet oder entsorgt, mit «Rückgängig».
 - Bilanz in Franken, Auszüge als PDF wie ein Kontoauszug, Journal.
-- Klimabilanz: CO₂e, Wasser und Fläche von dem, was du gerettet hast, als Schätzung mit Quelle; keine Energiewerte. Nie «klimaneutral» oder «netto null».
 - Nachkaufen: ein Satz wird zur Liste, auch diktiert.
 - Wissen: Haltbarkeit A–Z, «Kurz erklärt», Rezepte mit «Da» und «Fehlt».
-- Kein Konto, offline nutzbar, Daten exportieren und löschen.
+- Erinnerung im eigenen Kalender, als Datei, ohne Server.
+- Kein Konto, offline nutzbar, Daten exportieren und löschen, Sicherung mit Passwort, App-Sperre mit Face ID.
+- Offener Quelltext (GNU AGPLv3).
 
 ### Was wir nicht behaupten
 
-- **«Spare CHF 600 mit Rettich»:** Die CHF 600 sind der Verlust eines Durchschnittshaushalts (WWF), keine gemessene Ersparnis.
-- **«Nichts verlässt dein Gerät»:** Barcode und Produktsuche fragen Open Food Facts. Richtig ist: «Kein Konto. Dein Vorrat bleibt auf deinem Gerät. Quittungen liest Rettich auf dem Gerät.»
-- **Noch nicht vorhanden:** Erinnerungen, Widgets, App Store und Google Play, Teilen und Abrechnen im Haushalt, KI-Assistent.
+- **«Spare CHF 600 mit Onestrand Food»:** Die CHF 600 sind der Verlust eines Durchschnittshaushalts (WWF), keine gemessene Ersparnis.
+- **«Gerettet» als Zahl:** Die App zählt, was im Abfall landet, nicht, was gerettet wurde (ADR-0111).
+- **«Nichts verlässt dein Gerät»:** Mit dem Schalter «Open Food Facts» fragen Barcode und Produktsuche dort nach (ADR-0096). Richtig ist: «Kein Konto. Dein Vorrat bleibt auf deinem Gerät. Quittungen liest die App auf dem Gerät.»
+- **Geparkt, also nicht bewerben:** Klimabilanz und Abzeichen (ADR-0101). Nie «klimaneutral» oder «netto null».
+- **Noch nicht vorhanden:** Erinnerungen als Mitteilung, Widgets, App Store und Google Play, Teilen und Abrechnen im Haushalt, KI-Assistent, Sync zwischen Geräten.
 - **Keine Partnerschaft** mit Läden oder Organisationen andeuten.
 - **Keine Nutzerzahlen und keine Bewertungen,** solange es keine gemessenen gibt.
 
@@ -242,3 +254,31 @@ Tipps ohne Zahlen (frei verwendbar): Brot vom Vortag wird zu Fotzelschnitten; Kr
 - Läden werden **nur beschreibend** genannt («liest Quittungen von Coop, Migros, Aldi, Lidl und Denner»), nie als Partner, nie mit ihren Logos.
 - Die **Laden-Buchstaben** der App (ein Buchstabe in der Farbe des Schilds) erscheinen nur in echten App-Screens neben dem Ladennamen, nie als eigene Grafik, nie gross, nie in Titeln.
 - Andere Apps werden weder genannt noch schlechtgemacht. Open Food Facts wird als Quelle genannt, wo seine Daten zu sehen sind.
+
+## 10. Englisch
+
+Ab 1.0 spricht die App auch Englisch. Dieselben Regeln: eine Person mit «you», ruhig, ohne Ausrufezeichen, ohne Modewörter. Britische Schreibweise (colour, centre, «bin»), Geld wie auf Deutsch («CHF 2.10»), Datum «Fri, 6 Nov 2026».
+
+| Deutsch | Englisch |
+| --- | --- |
+| Wirf kein Geld in den Abfall. | Don't throw money in the bin. |
+| Quittung | receipt |
+| Vorrat | stock |
+| Kühlschrank, Tiefkühler, Vorratsschrank, Notvorrat | fridge, freezer, cupboard, emergency supply |
+| verwertet, entsorgt | used, binned |
+| Heute retten | Use today |
+| Bilanz | Balance |
+| Auszüge, Gesamtauszug | Statements, full statement |
+| Journal | Journal |
+| Nachkaufen | Buy again |
+| Wissen | Know-how |
+| Deine Daten | Your data |
+| Wusstest du schon? | Did you know? |
+
+Der Name bleibt in jeder Sprache «Onestrand Food», die Wortmarke «ONESTRAND FOOD».
+
+## 11. Rechte
+
+- **Quelltext:** GNU AGPLv3 (`AGPL-3.0-only`, [`LICENSE`](../LICENSE), [`NOTICE`](../NOTICE), ADR-0102). Wer die App verändert und im Netz anbietet, legt den Quelltext offen und nennt Alban Hyseni als Urheber.
+- **Name und Zeichen:** Die Lizenz gibt keine Rechte an den Namen ONESTRAND und Onestrand Food und an der Bildmarke (das Band, auch die App-Symbole in `apps/web/public`). Eine Abwandlung trägt einen eigenen Namen und ein eigenes Symbol.
+- Ob und wo die Marke angemeldet wird, entscheidet nur Alban.
