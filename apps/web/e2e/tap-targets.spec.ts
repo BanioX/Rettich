@@ -21,6 +21,7 @@ const ROUTES = [
   '/settings/people',
   '/settings/data',
   '/settings/extras',
+  '/settings/about',
 ];
 
 test.use({ viewport: { width: 390, height: 844 } });

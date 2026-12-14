@@ -23,6 +23,7 @@ test('dark mode: the main screens pass the accessibility check, contrast include
     '/more/history',
     '/knowledge',
     '/settings',
+    '/settings/about',
   ]) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

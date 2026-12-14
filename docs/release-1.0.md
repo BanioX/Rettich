@@ -120,5 +120,7 @@ Keine gemeldeten Fehler offen. Bekannte Lücken aus den Registern:
 | 1. Name | «Onestrand Food» aus `packages/core/src/brand.ts` auf jeder Fläche (#386, ADR-0112) |
 | 2. Farben | Smaragd, Silber, Onyx bleiben (#394, ADR-0114). Blau (#392, ADR-0113) war einen halben Tag drin. Token `brand-*` (#389); jede Paarung von Schrift und Grund prüft `pnpm contrast` in der CI (#391) |
 | 3. App-Zeichen | das Band von ONESTRAND in Elfenbein und Mint auf Smaragd (#387, ADR-0114) |
+| Markenbuch | `docs/marke.md` neu für Onestrand Food: Wortmarke, Haus und App, Versprechen von 1.0, englische Wortliste, Rechte (#395) |
+| «Über» | Seite unter «Einstellungen» mit Zeichen, Wortmarke, Version, Link zum Quelltext, Lizenz und Urheberzeile (ADR-0115) |
 
 Repo umbenennen, Marke anmelden und die App für Suchmaschinen öffnen entscheidet nur Alban. Bis dahin bleibt `noindex`.

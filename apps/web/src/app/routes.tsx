@@ -201,6 +201,12 @@ export const routes: RouteObject[] = [
           Component: (await import('../features/more/ExtrasPage')).ExtrasPage,
         }),
       },
+      {
+        path: 'settings/about',
+        lazy: async () => ({
+          Component: (await import('../features/about/AboutPage')).AboutPage,
+        }),
+      },
       // Before the gear (ADR-0098) these lived under «Mehr»: old links and bookmarks still open them.
       { path: 'more/people', element: <Navigate to="/settings/people" replace /> },
       { path: 'more/data', element: <Navigate to="/settings/data" replace /> },
