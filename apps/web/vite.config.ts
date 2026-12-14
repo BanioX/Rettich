@@ -37,7 +37,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      // The home-screen icons (the band in 3D, ADR-0112) are fetched by the system when the app is
+      // The home-screen icons (the band on Smaragd, ADR-0114) are fetched by the system when the app is
       // added; the app itself only shows icon.svg, which is precached with the other SVGs.
       includeManifestIcons: false,
       workbox: {
