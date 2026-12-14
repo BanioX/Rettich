@@ -4,6 +4,7 @@ import { messages as german } from './messages.de-CH';
 import { englishA } from './en/part-a';
 import { englishB } from './en/part-b';
 import { englishC } from './en/part-c';
+import { englishD } from './en/part-d';
 
 /** Any part of the catalogue, down to single texts. */
 export type Part<T> = T extends string | number | ((...args: never[]) => unknown)
@@ -23,6 +24,7 @@ export const english: Part<Messages> = {
   ...englishA,
   ...englishB,
   ...englishC,
+  ...englishD,
   notFound: {
     title: 'Page not found',
     text: 'This page does not exist.',
