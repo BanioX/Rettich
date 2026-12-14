@@ -11,7 +11,25 @@ export const test = base.extend<{
   noOpenFoodFacts: undefined;
   newPerson: boolean;
   allExtras: undefined;
+  /** `test.use({ language: null })`: no language chosen yet, as at first start (ADR-0116). */
+  language: 'de-CH' | 'en' | null;
+  chooseLanguage: undefined;
 }>({
+  language: ['de-CH', { option: true }],
+  /** Every test speaks German unless it says otherwise; set only when nothing is chosen yet. */
+  chooseLanguage: [
+    async ({ context, language }, provide) => {
+      if (language !== null) {
+        await context.addInitScript((chosen) => {
+          if (window.localStorage.getItem('fridgeai:language') === null) {
+            window.localStorage.setItem('fridgeai:language', chosen);
+          }
+        }, language);
+      }
+      await provide(undefined);
+    },
+    { auto: true },
+  ],
   /** `test.use({ newPerson: true })`: start like a new person, with the essentials (ADR-0095). */
   newPerson: [false, { option: true }],
   /**

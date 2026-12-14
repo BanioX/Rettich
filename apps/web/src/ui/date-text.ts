@@ -36,7 +36,7 @@ export function nextDateText(
   return { text: raw, autoFormatting: /^\d*$/.test(raw) };
 }
 
-const longDate = new Intl.DateTimeFormat('de-CH', {
+const longDate = new Intl.DateTimeFormat(messages.locale, {
   weekday: 'short',
   day: 'numeric',
   month: 'short',

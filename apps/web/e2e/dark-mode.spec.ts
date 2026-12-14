@@ -23,6 +23,7 @@ test('dark mode: the main screens pass the accessibility check, contrast include
     '/more/history',
     '/knowledge',
     '/settings',
+    '/settings/language',
     '/settings/about',
   ]) {
     await page.goto(path);

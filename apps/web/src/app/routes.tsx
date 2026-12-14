@@ -202,6 +202,12 @@ export const routes: RouteObject[] = [
         }),
       },
       {
+        path: 'settings/language',
+        lazy: async () => ({
+          Component: (await import('../features/settings/LanguagePage')).LanguagePage,
+        }),
+      },
+      {
         path: 'settings/about',
         lazy: async () => ({
           Component: (await import('../features/about/AboutPage')).AboutPage,

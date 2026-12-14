@@ -30,6 +30,7 @@ test('no page scrolls sideways on a phone, even with a long «Schnell erfassen»
     '/more/history',
     '/settings',
     '/settings/data',
+    '/settings/language',
     '/settings/about',
     '/more/spots',
     '/shopping',

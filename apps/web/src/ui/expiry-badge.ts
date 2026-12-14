@@ -9,12 +9,12 @@ import type { Tone } from './tones';
 
 const t = messages.expiry;
 
-const monthYear = new Intl.DateTimeFormat('de-CH', {
+const monthYear = new Intl.DateTimeFormat(messages.locale, {
   month: 'long',
   year: 'numeric',
   timeZone: 'UTC',
 });
-const monthOnly = new Intl.DateTimeFormat('de-CH', { month: 'long', timeZone: 'UTC' });
+const monthOnly = new Intl.DateTimeFormat(messages.locale, { month: 'long', timeZone: 'UTC' });
 
 function toUtcDate(date: LocalDate): Date {
   const [year = 0, month = 1, day = 1] = date.split('-').map(Number);

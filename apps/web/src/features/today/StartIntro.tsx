@@ -8,6 +8,7 @@ import { GroupedList, GroupedListItem } from '../../ui/GroupedList';
 import { factFor } from '../knowledge/food-facts';
 import { CameraInput } from '../../ui/CameraInput';
 import { handOverPhoto } from '../photo/photo-handover';
+import { LanguageChoice } from './LanguageChoice';
 
 const t = messages.today.intro;
 
@@ -34,6 +35,7 @@ export function StartIntro() {
   const navigate = useNavigate();
   return (
     <>
+      <LanguageChoice />
       <Card variant="premium" className="space-y-4">
         <div className="space-y-2">
           <p className="text-sm font-semibold tracking-wide text-silver uppercase">{t.eyebrow}</p>

@@ -1,6 +1,7 @@
-import { Info, ShieldCheck, SlidersHorizontal, Users } from 'lucide-react';
+import { Info, Languages, ShieldCheck, SlidersHorizontal, Users } from 'lucide-react';
 import { useState } from 'react';
 import { extrasLevel, isShown, useExtras } from '../../app/extras';
+import { startLanguage } from '../../app/language';
 import { messages } from '../../app/messages';
 import { BackLink } from '../../ui/BackLink';
 import { MenuList, type MenuEntry } from '../../ui/MenuList';
@@ -43,6 +44,12 @@ export function SettingsPage() {
     },
   ];
   const app: MenuEntry[] = [
+    {
+      to: '/settings/language',
+      icon: Languages,
+      title: messages.pages.language,
+      detail: messages.language.names[startLanguage],
+    },
     { to: '/settings/about', icon: Info, title: messages.pages.about, detail: t.aboutDetail },
   ];
   const groups = [
