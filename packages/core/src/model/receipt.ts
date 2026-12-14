@@ -79,6 +79,6 @@ export const SettlementSchema = z
     createdBy: IdSchema,
   })
   .refine((settlement) => settlement.from !== settlement.to, {
-    message: 'A settlement needs two different members',
+    error: 'A settlement needs two different members',
   });
 export type Settlement = z.infer<typeof SettlementSchema>;

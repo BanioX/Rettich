@@ -220,13 +220,13 @@ export const OutcomeEventSchema = z
     by: IdSchema,
   })
   .refine((event) => event.rescued !== true || event.outcome !== 'wasted', {
-    message: 'Thrown away food is not rescued',
+    error: 'Thrown away food is not rescued',
   })
   .refine((event) => event.wasteReason === undefined || event.outcome === 'wasted', {
-    message: 'A waste reason only fits wasted food',
+    error: 'A waste reason only fits wasted food',
   })
   .refine((event) => event.sharedWith === undefined || event.outcome === 'shared_out', {
-    message: 'A recipient only fits shared food',
+    error: 'A recipient only fits shared food',
   });
 export type OutcomeEvent = z.infer<typeof OutcomeEventSchema>;
 
@@ -242,10 +242,10 @@ export const RescueOfferSchema = z
     withdrawnAt: IsoDateTimeSchema.optional(),
   })
   .refine((offer) => !(offer.claimedAt !== undefined && offer.withdrawnAt !== undefined), {
-    message: 'An offer cannot be both claimed and withdrawn',
+    error: 'An offer cannot be both claimed and withdrawn',
   })
   .refine((offer) => (offer.claimedBy === undefined) === (offer.claimedAt === undefined), {
-    message: 'claimedBy and claimedAt belong together',
+    error: 'claimedBy and claimedAt belong together',
   });
 export type RescueOffer = z.infer<typeof RescueOfferSchema>;
 

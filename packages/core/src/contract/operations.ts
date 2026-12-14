@@ -548,7 +548,7 @@ export const CONTRACT_V1 = {
             input.readyMade,
             input.owner,
           ].some((value) => value !== undefined),
-        { message: 'Nothing to change' },
+        { error: 'Nothing to change' },
       ),
     output: z.object({
       changed: z.array(
@@ -620,13 +620,13 @@ export const CONTRACT_V1 = {
         rescued: z.boolean().optional(),
       })
       .refine((input) => input.wasteReason === undefined || input.outcome === 'wasted', {
-        message: 'A waste reason only fits wasted food',
+        error: 'A waste reason only fits wasted food',
       })
       .refine((input) => input.sharedWith === undefined || input.outcome === 'shared_out', {
-        message: 'A recipient only fits shared food',
+        error: 'A recipient only fits shared food',
       })
       .refine((input) => input.rescued !== true || input.outcome !== 'wasted', {
-        message: 'Thrown away food is not rescued',
+        error: 'Thrown away food is not rescued',
       }),
     output: z.object({
       eventId: IdSchema,
@@ -667,10 +667,10 @@ export const CONTRACT_V1 = {
         sharedWith: ShareRecipientSchema.optional(),
       })
       .refine((input) => input.wasteReason === undefined || input.outcome === 'wasted', {
-        message: 'A waste reason only fits wasted food',
+        error: 'A waste reason only fits wasted food',
       })
       .refine((input) => input.sharedWith === undefined || input.outcome === 'shared_out', {
-        message: 'A recipient only fits shared food',
+        error: 'A recipient only fits shared food',
       }),
     output: z.object({ eventId: IdSchema, outcome: OutcomeSchema }),
   }),
@@ -765,13 +765,13 @@ export const CONTRACT_V1 = {
         recipeId: z.string().min(1).max(80).optional(),
       })
       .refine((input) => input.result !== undefined || input.ingredients.length > 0, {
-        message: 'Nothing to process: give ingredients or a result',
+        error: 'Nothing to process: give ingredients or a result',
       })
       .refine(
         (input) =>
           new Set(input.ingredients.map((entry) => entry.itemId)).size === input.ingredients.length,
         {
-          message: 'Each ingredient only once',
+          error: 'Each ingredient only once',
         },
       ),
     output: z.object({
@@ -1361,7 +1361,7 @@ export const CONTRACT_V1 = {
     scopes: ['stats:read'],
     input: z
       .object({ ...queryBase, from: LocalDateSchema, to: LocalDateSchema })
-      .refine((input) => input.from <= input.to, { message: 'from must not be after to' }),
+      .refine((input) => input.from <= input.to, { error: 'from must not be after to' }),
     output: ReportSchema,
   }),
   'rescue.offer': command({
