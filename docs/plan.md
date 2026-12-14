@@ -11,7 +11,7 @@
 Grosses Review am 8.11.2026, Bericht: [`reviews/2026-11-08-200-prs.md`](./reviews/2026-11-08-200-prs.md). Seit dem ersten Plan sind dazugekommen:
 
 - «Wissen» statt «Kochen» (ADR-0041), Haltbarkeit 1–10 (ADR-0038), «Von der Theke», «Das wirfst du oft weg».
-- «Gerettet» nur auf Bestätigung, mit Belohnung und wachsendem Rettich (ADR-0039, ADR-0042, ADR-0043).
+- «Gerettet» nur auf Bestätigung, mit Belohnung und wachsendem Rettich (ADR-0039, ADR-0042, ADR-0043); seit 14.12.2026 zählt nur noch, was entsorgt wird (ADR-0111, ADR-0110).
 - Der mitgelieferte Produktkatalog mit 7'169 Schweizer Produkten (ADR-0045), mehrere Quittungen auf einer Seite (#212), «Wo eingekauft?» und die Laden-Buchstaben.
 - Die Auszüge wie ein Kontoauszug (ADR-0030), «Verwertet» und «Entsorgt» statt «Weitergegeben» (ADR-0046), Wischen in beide Richtungen, Auswählen und die Namen wie bei einer Privatbank (ADR-0047).
 - Seit 11.11.2026 der Alltag: Abzeichen, Töpfe, Plätze mit Foto, Klimabilanz, «Gehört», Lagerort-Kacheln auf Start, Sicherung mit Erinnerung, Mindestbestand, mehrere Artikel auf einmal ändern, Einräumen, Rezepte zur Auswahl, Check Fach für Fach, Datum fotografieren (ADR-0052 bis ADR-0062).

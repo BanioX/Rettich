@@ -67,7 +67,7 @@ test('corrects a wrong «Entsorgt» to «Verwertet», the impact follows', async
   await expect(entry).toContainText('Verwertet');
   await expect(entry).not.toContainText('verdorben');
 
-  // Nothing thrown away any more; a corrected entry is eaten, not «gerettet» (ADR-0039).
+  // Nothing thrown away any more; a corrected entry is simply eaten (ADR-0111).
   await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page.getByRole('img', { name: /% gerettet$/ })).toHaveCount(0);

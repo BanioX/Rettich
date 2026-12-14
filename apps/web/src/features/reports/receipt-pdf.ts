@@ -248,7 +248,7 @@ function foot(
         { x: CENTER - 30, y: y + 10, width: 60, height: 11 },
         `${options.household}|${options.detail}|${options.createdOn}`,
       );
-      write(doc, t.receipt.thanks, CENTER, y + 28, { ...mono(9, C.ink), align: 'center' });
+      write(doc, t.receipt.footer, CENTER, y + 28, { ...mono(9, C.ink), align: 'center' });
       if (source !== undefined) {
         write(doc, source, CENTER, y + 35, { ...mono(7, C.muted), align: 'center' }, RIGHT - LEFT);
       }

@@ -1,7 +1,8 @@
+import { importOneRescue } from './seed-rescue';
 import { AxeBuilder, expect, test } from './test';
 
 /**
- * «Abzeichen» (docs/abzeichen.md, ADR-0054): one confirmed rescue unlocks «Erste Rettung». It
+ * «Abzeichen» (docs/abzeichen.md, ADR-0054): one rescue from an old backup unlocks «Erste Rettung». It
  * shows on Start and on the page under «Mehr», each medal reads as one sentence, and a calm note
  * says so, without confetti.
  */
@@ -17,18 +18,8 @@ test('one rescue unlocks «Erste Rettung» on Start and under Mehr', async ({ pa
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 2, name: 'Abzeichen' })).toHaveCount(0);
 
-  // Yoghurt on its last day, confirmed as a rescue.
-  await page.goto('/inventory/new');
-  await page.getByLabel('Was ist es?').fill('Joghurt');
-  await page.getByLabel('Haltbar bis').fill(today);
-  await page.getByRole('button', { name: 'Speichern', exact: true }).click();
-  await page.getByRole('link', { name: /Joghurt/ }).click();
-  await page.locator('label').filter({ hasText: 'Ja, gerettet' }).click();
-  await page.getByRole('button', { name: 'Als verwertet speichern' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Vorrat' })).toBeVisible();
-  await expect(
-    page.getByRole('status').filter({ hasText: 'Neues Abzeichen: Erste Rettung.' }),
-  ).toBeVisible();
+  // An old backup with one rescue: the app no longer asks for rescues (ADR-0111).
+  await importOneRescue(page);
 
   // Start: the newest ones under the Bilanz.
   await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click();

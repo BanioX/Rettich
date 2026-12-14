@@ -16,8 +16,9 @@ const monthName = (day: LocalDate) =>
   messages.reports.monthNames[Number(day.slice(5, 7)) - 1] ?? '';
 
 /**
- * «Bilanz November» (step 6, US-06, ADR-0047): «Verwertet» and «Entsorgt» as two rings (ADR-0046), and below what was rescued: confirmed rescues of food
- * at risk (ADR-0033, ADR-0039). Hidden until something was closed in the period.
+ * «Bilanz November» (step 6, US-06, ADR-0047): «Verwertet» and «Entsorgt» as two rings (ADR-0046)
+ * and the link to the journal. Only what is thrown away counts (ADR-0111); rescues are no longer
+ * shown. Hidden until something was closed in the period.
  */
 export function ImpactCard({ from, to }: { from: LocalDate; to: LocalDate }) {
   const { householdId, inventory } = useAppData();
@@ -31,13 +32,6 @@ export function ImpactCard({ from, to }: { from: LocalDate; to: LocalDate }) {
   }
   const used = { rappen: stats.usedRappen, count: stats.usedCount };
   const wasted = { rappen: stats.wastedRappen, count: stats.wastedCount };
-  const atRisk = stats.savedRappen + stats.wastedRappen;
-  const percent =
-    stats.savedCount + stats.wastedCount === 0
-      ? null
-      : atRisk === 0
-        ? Math.round((100 * stats.savedCount) / (stats.savedCount + stats.wastedCount))
-        : Math.round((100 * stats.savedRappen) / atRisk);
 
   return (
     <Card>
@@ -61,19 +55,6 @@ export function ImpactCard({ from, to }: { from: LocalDate; to: LocalDate }) {
             to: '/more/history?outcome=wasted',
           }}
         />
-      </div>
-      <div className="mt-4 rounded-xl bg-basil-50 p-3">
-        <p className="flex items-baseline justify-between gap-2">
-          <span className="font-semibold text-basil-800">{t.saved}</span>
-          <span className="font-display text-xl font-semibold text-basil-800 tabular-nums">
-            {money.format(stats.savedRappen)}
-          </span>
-        </p>
-        <p className="text-sm text-ink-muted">
-          {t.savedCount(stats.savedCount)}
-          {percent === null ? null : ` · ${t.savedShare(percent)} ${t.ofAtRisk}`}
-          {stats.estimated ? ` · ${t.estimated}` : null}
-        </p>
       </div>
       <Link
         to="/more/history"

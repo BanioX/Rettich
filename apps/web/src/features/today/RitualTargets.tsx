@@ -8,9 +8,8 @@ const BASKET: DropTarget = { kind: 'action', action: 'eaten' };
 const BIN: DropTarget = { kind: 'action', action: 'wasted' };
 
 /**
- * While a row of «Heute retten» is held (ADR-0084): the basket «Gerettet» and the bin «Entsorgt»
- * rise above the tab bar; the one under the finger grows. Dropping there records it, with the
- * moment. A shortcut for the swipe and the item page, which stay the accessible ways.
+ * While a row of «Heute retten» is held (ADR-0084): the basket «Verwertet» and the bin «Entsorgt»
+ * rise above the tab bar; the one under the finger grows. Dropping there records it. A shortcut for the swipe and the item page, which stay the accessible ways.
  */
 export function RitualTargets({ over }: { over: DropTarget | null }) {
   const basket = sameTarget(over, BASKET);

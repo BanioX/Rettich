@@ -4,7 +4,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 
 **Pflege:** Wer ein ADR anlegt oder dessen Status ändert, führt diese Tabelle im selben PR nach. Ein abgelöstes ADR bleibt als Verlauf stehen, seine Statuszeile nennt das ADR, das es ablöst.
 
-**Stand:** 14.12.2026, 110 Entscheide.
+**Stand:** 14.12.2026, 111 Entscheide.
 
 | Nr. | Titel | Status | Datum |
 | --- | --- | --- | --- |
@@ -46,10 +46,10 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0036](0036-receipt-open-food-facts.md) | Bon mit Open Food Facts abgleichen | angenommen; Reihenfolge ergänzt durch ADR-0045 (zuerst der mitgelieferte Katalog) | 2026-11-07 |
 | [0037](0037-shop-names.md) | Namen der Läden in der App, und «Quittung» statt «Bon» | angenommen | 2026-11-07 |
 | [0038](0038-perishability.md) | Haltbarkeits-Stufe pro Kategorie, und neue Kategorien für Saucen und Dips | angenommen | 2026-11-08 |
-| [0039](0039-rescue-confirmed.md) | «Gerettet» nur, wenn du es bestätigst | angenommen; ersetzt die Zählregel von ADR-0033 | 2026-11-08 |
+| [0039](0039-rescue-confirmed.md) | «Gerettet» nur, wenn du es bestätigst | abgelöst durch ADR-0111 (14.12.2026); ersetzte die Zählregel von ADR-0033 | 2026-11-08 |
 | [0040](0040-no-recipes.md) | Rezepte und der Tab «Kochen» fallen weg | angenommen; teilweise abgelöst durch ADR-0048 | 2026-11-08 |
 | [0041](0041-knowledge-tab.md) | Tab «Wissen» statt «Kochen» | angenommen | 2026-11-08 |
-| [0042](0042-rescue-reward.md) | Die Belohnung nach «Gerettet»: nüchtern, mit Betrag und Food Fact | angenommen | 2026-11-08 |
+| [0042](0042-rescue-reward.md) | Die Belohnung nach «Gerettet»: nüchtern, mit Betrag und Food Fact | abgelöst durch ADR-0111 (14.12.2026) | 2026-11-08 |
 | [0043](0043-growing-rettich.md) | Der wachsende Rettich auf Start, mit «Vorbild» als Meilenstein | abgelöst durch 0110 | 2026-11-08 |
 | [0044](0044-swelper.md) | Rettich ist der erste Kontext des SWELPER | angenommen | 2026-11-08 |
 | [0045](0045-retailer-catalog.md) | Produktdaten der Händler sammeln (höflicher Crawler) | angenommen; `retail-ch.json` noch ungenutzt (TD-16) | 2026-11-08 |
@@ -91,7 +91,7 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0081](0081-dark-mode.md) | Dunkelmodus nach Einstellung des Geräts | angenommen | 2026-11-13 |
 | [0082](0082-spot-photo-large.md) | Das Foto eines Platzes gross zeigen | angenommen | 2026-11-13 |
 | [0083](0083-amount-wheel.md) | Mengen in Gramm und Milliliter auf einem Rad | angenommen | 2026-11-13 |
-| [0084](0084-rescue-ritual.md) | Retten als Ritual auf Start | angenommen | 2026-11-13 |
+| [0084](0084-rescue-ritual.md) | Retten als Ritual auf Start | abgelöst durch ADR-0111 (14.12.2026) | 2026-11-13 |
 | [0085](0085-package-cooldown.md) | Neue Pakete erst nach drei Tagen | angenommen | 2026-11-13 |
 | [0086](0086-app-lock.md) | Optionale App-Sperre mit Face ID, nur auf dem Gerät | angenommen | 2026-11-13 |
 | [0087](0087-encrypted-backup.md) | Sicherung mit Passwort verschlüsseln; security.txt | angenommen | 2026-11-13 |
@@ -118,3 +118,4 @@ Jeder Entscheid mit Folgen steht hier als eigene Datei `NNNN-titel.md` (ADR-0001
 | [0108](0108-extended-by-default.md) | Neue Personen starten in «Erweitert» | angenommen | 2026-11-30 |
 | [0109](0109-list-parser-removed.md) | Der ungenutzte Listen-Parser ist gelöscht | angenommen | 2026-12-14 |
 | [0110](0110-no-mascot.md) | Kein Maskottchen, die App zeigt Zahlen | angenommen | 2026-12-14 |
+| [0111](0111-only-waste-counts.md) | Nur Entsorgtes zählt | angenommen | 2026-12-14 |

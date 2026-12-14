@@ -198,7 +198,7 @@ describe('InventoryPage', () => {
       expect(outcome?.wasteReason).toBeUndefined();
     });
 
-    it('asks the rescue question once for food due today; only «Ja» counts as rescued', async () => {
+    it('settles food due today as «Verwertet» without asking anything or flagging a rescue', async () => {
       const db = await seededPots();
       renderPage(db);
       await screen.findByText('Hummus');
@@ -206,38 +206,12 @@ describe('InventoryPage', () => {
       await userEvent.click(screen.getByRole('checkbox', { name: 'Hummus' }));
       await userEvent.click(screen.getByRole('checkbox', { name: 'Butter' }));
       await userEvent.click(within(pots()).getByRole('button', { name: 'Verwertet' }));
-
-      const sheet = await screen.findByRole('alertdialog');
-      expect(
-        within(sheet).getByText(messages.itemDetail.rescueQuestion, { selector: 'h2' }),
-      ).toBeDefined();
-      expect(within(sheet).getByText('Hummus')).toBeDefined();
-      expect(within(sheet).queryByText('Butter')).toBeNull();
-      expect(within(sheet).getByRole('radio', { name: 'Nein' })).toHaveProperty('checked', true);
-      await userEvent.click(within(sheet).getByRole('radio', { name: 'Ja, gerettet' }));
-      await userEvent.click(within(sheet).getByRole('button', { name: 'Als verwertet speichern' }));
       expect(await screen.findByText('2 Artikel verwertet.')).toBeDefined();
+      expect(screen.queryByRole('alertdialog')).toBeNull();
 
       const outcomes = await db.outcomes.toArray();
       expect(outcomes).toHaveLength(2);
-      expect(outcomes.filter((o) => o.rescued === true).map((o) => o.itemId)).toEqual([
-        await itemIdOf(db, 'Hummus'),
-      ]);
-    });
-
-    it('records nothing when the rescue question is cancelled', async () => {
-      const db = await seededPots();
-      renderPage(db);
-      await screen.findByText('Hummus');
-      await userEvent.click(screen.getByRole('button', { name: 'Auswählen' }));
-      await userEvent.click(screen.getByRole('checkbox', { name: 'Hummus' }));
-      await userEvent.click(within(pots()).getByRole('button', { name: 'Verwertet' }));
-      await userEvent.click(
-        within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Abbrechen' }),
-      );
-      expect(screen.queryByRole('alertdialog')).toBeNull();
-      expect(await db.outcomes.toArray()).toHaveLength(0);
-      expect(screen.getByText('1 ausgewählt')).toBeDefined();
+      expect(outcomes.every((o) => o.outcome === 'eaten' && o.rescued !== true)).toBe(true);
     });
 
     it('puts the products on the shopping list and keeps them in stock', async () => {

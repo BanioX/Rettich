@@ -11,11 +11,13 @@ const labels = (kind: QuickKind, days = 3) =>
   spec(kind, days).sections.flatMap((section) => section.map((post) => post.label));
 
 describe('receiptSpec', () => {
-  it('sums up the impact: saved and wasted (no «Weitergegeben»), then the total saved', () => {
+  it('sums up the impact: only what was thrown away, then its total (ADR-0111)', () => {
     const receipt = spec('impact');
-    expect(receipt.sections.map((section) => section.length)).toEqual([2, 2]);
-    expect(receipt.sections[0]?.map((post) => post.label)).toEqual(['GERETTET', 'ENTSORGT']);
-    expect(receipt.totals.at(-1)).toMatchObject({ label: 'TOTAL GERETTET', big: true });
+    expect(receipt.sections.map((section) => section.length)).toEqual([1, 2]);
+    expect(receipt.sections[0]?.map((post) => post.label)).toEqual(['ENTSORGT']);
+    expect(receipt.totals).toHaveLength(1);
+    expect(receipt.totals.at(-1)).toMatchObject({ label: 'TOTAL ENTSORGT', big: true });
+    expect(JSON.stringify(receipt)).not.toMatch(/GERETTET|RETTUNG/);
     expect(receipt.empty).toBeUndefined();
   });
 
@@ -42,7 +44,7 @@ describe('receiptSpec', () => {
         ]),
       );
       // After the totals, as one block: the money part of the receipt stays complete.
-      expect(receipt.sections.map((section) => section.length)).toEqual([2, 2]);
+      expect(receipt.sections.map((section) => section.length)).toEqual([1, 2]);
       expect(all(receipt).find((post) => post.label === 'KEHRICHT')?.note).toBe(
         'etwa 1,3 Säcke à 35 l',
       );

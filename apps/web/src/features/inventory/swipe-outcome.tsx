@@ -1,5 +1,4 @@
 import {
-  canBeRescued,
   shouldAskStillGood,
   type Id,
   type InventoryItemView,
@@ -14,7 +13,6 @@ import { formatQuantity } from '../../ui/quantity-text';
 import type { SwipeSide } from '../../ui/SwipeAction';
 import { swipePortion } from './swipe-portion';
 import { useToastTimer } from './use-toast-timer';
-import { RescueMoment, type Moment } from '../today/RescueMoment';
 
 /** The toast stays this long, like the pots' toast; a new swipe replaces it earlier. */
 const TOAST_MS = 8000;
@@ -70,15 +68,7 @@ interface Toast {
  * toast. `sides(item)` goes straight into `SwipeAction`; `tip` is the one-line hint above a list
  * until a visit after the first swipe.
  */
-export function useSwipeOutcome({
-  ritual = false,
-}: {
-  /**
-   * On Start (ADR-0084): a row that can be rescued says «Gerettet» and counts as rescued, and a
-   * rescue or a loss gets its moment instead of the toast. The Vorrat stays quick and plain.
-   */
-  ritual?: boolean;
-} = {}): {
+export function useSwipeOutcome(): {
   sides: (item: InventoryItemView) => { end: SwipeSide; start: SwipeSide };
   /** K4: one tap into the freezer, with «Rückgängig» in the toast. */
   freeze: (item: InventoryItemView) => void;
@@ -87,9 +77,8 @@ export function useSwipeOutcome({
   tip: ReactNode;
   toast: ReactNode;
 } {
-  const { householdId, ids, inventory, today } = useAppData();
+  const { householdId, ids, inventory } = useAppData();
   const [toast, setToast] = useState<Toast | null>(null);
-  const [moment, setMoment] = useState<(Moment & { eventId: Id }) | null>(null);
   // Read once per visit: the tip stays until the page is opened again, so the list does not jump
   // up under the finger right after the first swipe.
   const [seen] = useState(readSeen);
@@ -106,7 +95,7 @@ export function useSwipeOutcome({
   );
 
   const record = useCallback(
-    (item: InventoryItemView, outcome: SwipeOutcome, rescue = false) => {
+    (item: InventoryItemView, outcome: SwipeOutcome) => {
       const portion = swipePortion(item);
       void (async () => {
         try {
@@ -116,22 +105,8 @@ export function useSwipeOutcome({
             itemId: item.id,
             outcome,
             quantity: portion.quantity,
-            ...(rescue ? { rescued: true } : {}),
           });
           writeSeen();
-          if (ritual && (result.rescued || outcome === 'wasted')) {
-            setToast(null);
-            setMoment({
-              key: Date.now(),
-              kind: result.rescued ? 'rescued' : 'wasted',
-              name: item.name,
-              categoryId: item.categoryId,
-              location: item.location,
-              valueRappen: result.valueRappen,
-              eventId: result.eventId,
-            });
-            return;
-          }
           const text =
             portion.kind === 'piece'
               ? messages.swipe.pieces(portion.quantity, item.name, outcome)
@@ -162,7 +137,7 @@ export function useSwipeOutcome({
         }
       })();
     },
-    [householdId, ids, inventory, ritual],
+    [householdId, ids, inventory],
   );
 
   const freeze = useCallback(
@@ -190,22 +165,20 @@ export function useSwipeOutcome({
 
   const settle = useCallback(
     (item: InventoryItemView, outcome: SwipeOutcome) => {
-      record(item, outcome, outcome === 'eaten' && ritual && canBeRescued(item, today));
+      record(item, outcome);
     },
-    [record, ritual, today],
+    [record],
   );
 
   const sides = useCallback(
     (item: InventoryItemView) => {
       const detail = messages.swipe[swipePortion(item).kind];
-      // «Heute retten» on Start: using food that would be lost is a rescue, no extra question.
-      const rescue = ritual && canBeRescued(item, today);
       return {
         end: {
-          label: rescue ? messages.ritual.rescueLabel : messages.swipe.outcomes.eaten,
+          label: messages.swipe.outcomes.eaten,
           detail,
           onCommit: () => {
-            record(item, 'eaten', rescue);
+            record(item, 'eaten');
           },
         },
         start: {
@@ -217,7 +190,7 @@ export function useSwipeOutcome({
         },
       };
     },
-    [record, ritual, today],
+    [record],
   );
 
   const undo = async (action: NonNullable<Toast['undo']>) => {
@@ -243,9 +216,7 @@ export function useSwipeOutcome({
         });
       }
       setToast(null);
-      setMoment(null);
     } catch {
-      setMoment(null);
       setToast({ key: Date.now(), text: messages.inventory.undoFailed, undo: null });
     } finally {
       setBusy(false);
@@ -253,9 +224,6 @@ export function useSwipeOutcome({
   };
 
   const undoAction = toast?.undo ?? null;
-  const closeMoment = useCallback(() => {
-    setMoment(null);
-  }, []);
   return {
     sides,
     freeze,
@@ -277,15 +245,6 @@ export function useSwipeOutcome({
     // The live region stays mounted and only its content changes, so screen readers announce it.
     toast: (
       <>
-        {moment === null ? null : (
-          <RescueMoment
-            moment={moment}
-            onUndo={() => {
-              void undo({ kind: 'outcome', eventId: moment.eventId });
-            }}
-            onClose={closeMoment}
-          />
-        )}
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:left-64 z-20 mx-auto max-w-xl px-4">
           <div
             role="status"

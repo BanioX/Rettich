@@ -1,5 +1,4 @@
 import {
-  canBeRescued,
   categoryById,
   perishabilityOf,
   shelfScore,
@@ -83,10 +82,6 @@ const kindOptions = [
   { value: 'cook' as const, label: t.kind.cook },
   { value: 'ready' as const, label: t.kind.ready },
 ];
-const rescueOptions = [
-  { value: 'yes' as const, label: messages.itemDetail.rescueYes },
-  { value: 'no' as const, label: messages.itemDetail.rescueNo },
-];
 const reasonOptions = WasteReasonSchema.options.map((value) => ({
   value,
   label: messages.wasteReasons[value],
@@ -116,8 +111,6 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
   /** «Andere Menge» opens on request; the four portions cover most cases (ADR-0079). */
   const [otherOpen, setOtherOpen] = useState(false);
   const [reason, setReason] = useState<WasteReason | null>(null);
-  /** «Ohne Rettich im Abfall gelandet?» (ADR-0039): only a «Ja» counts as rescued. */
-  const [rescued, setRescued] = useState<'yes' | 'no'>('no');
   const [status, setStatus] = useState('');
   /** The partial outcome just saved: it can be undone until the next action. */
   const [undoable, setUndoable] = useState<Id | null>(null);
@@ -180,8 +173,6 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
   const pack = currentPack(item);
   const attention = attentionOf(item);
   const level = perishabilityOf(score);
-  // «Gerettet» only when it really was on the brink, never for thrown away food (ADR-0039).
-  const rescuable = outcome !== 'wasted' && canBeRescued(item, today);
 
   async function run(action: () => Promise<string | null>) {
     if (busy) {
@@ -209,9 +200,6 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
     result: {
       eventId: Id;
       addedToList?: boolean | undefined;
-      rescued: boolean;
-      valueRappen: number;
-      valueEstimated: boolean;
     },
     how: Outcome,
   ) => {
@@ -221,12 +209,6 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
       name: item.name,
       outcome: how,
       ...(result.addedToList === true ? { addedToList: true as const } : {}),
-      ...(result.rescued
-        ? {
-            rescuedRappen: result.valueRappen,
-            ...(result.valueEstimated ? { estimated: true as const } : {}),
-          }
-        : {}),
     };
     void navigate(`/inventory?location=${item.location}`, { state: { closed } });
   };
@@ -273,7 +255,6 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
         outcome,
         quantity,
         ...(outcome === 'wasted' && reason !== null ? { wasteReason: reason } : {}),
-        ...(rescuable && rescued === 'yes' ? { rescued: true } : {}),
       });
       if (result.remainingQuantity === 0) {
         leaveClosed(result, outcome);
@@ -550,15 +531,6 @@ function ItemDetail({ itemId }: { itemId: string | undefined }) {
         ) : null}
         {outcome === 'wasted' ? (
           <ChoiceChips legend={t.why} options={reasonOptions} value={reason} onChange={setReason} />
-        ) : null}
-        {!simple && rescuable ? (
-          <ChoiceChips
-            legend={t.rescueQuestion}
-            options={rescueOptions}
-            value={rescued}
-            onChange={setRescued}
-            segmented
-          />
         ) : null}
         <Button
           fullWidth
