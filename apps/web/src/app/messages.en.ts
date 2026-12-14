@@ -35,8 +35,8 @@ export const english: Part<Messages> = {
   },
 };
 
-/** English is offered once every text is translated. */
-export const ENGLISH_READY = false;
+/** Every text is translated; the switch follows with the English data (categories, recipes). */
+export const ENGLISH_READY = true;
 
 function merge(base: unknown, part: unknown): unknown {
   if (part === undefined) return base;
