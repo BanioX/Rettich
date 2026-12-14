@@ -186,7 +186,7 @@ export function SpotDetailPage() {
                 onChange={(event) => {
                   setRenaming(event.target.value);
                 }}
-                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-brand-600"
+                className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-brand-500"
               />
             </div>
             <div className="grid gap-2 sm:grid-cols-2">

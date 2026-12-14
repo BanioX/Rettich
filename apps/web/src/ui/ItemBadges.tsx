@@ -42,12 +42,12 @@ const looks: Record<ItemBadge['kind'], Look> = {
   },
   frozen: {
     icon: Snowflake,
-    classes: 'bg-ice-bg text-ice',
+    classes: 'bg-surface-muted text-ink-muted',
     text: (badge) => messages.badges.frozen('on' in badge ? shortDay(badge.on) : ''),
   },
   thawed: {
     icon: Droplets,
-    classes: 'border border-ice bg-surface text-ice',
+    classes: 'border border-line bg-surface text-ink-muted',
     text: () => messages.badges.thawed,
   },
   ready: {
@@ -62,7 +62,7 @@ const looks: Record<ItemBadge['kind'], Look> = {
   },
   loose: {
     icon: Store,
-    classes: 'bg-olive-bg text-olive',
+    classes: 'bg-surface-muted text-ink-muted',
     text: () => messages.badges.loose,
   },
 };

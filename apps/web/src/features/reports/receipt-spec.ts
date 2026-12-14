@@ -53,7 +53,7 @@ export interface ReceiptPost {
   label: string;
   value: string;
   note?: string;
-  /** Smaragd for what was saved, red for what is lost or at risk. */
+  /** Blue for what was saved, red for what is lost or at risk. */
   tint?: 'saved' | 'lost';
   bold?: boolean;
   /** The last, large line («TOTAL …»). */

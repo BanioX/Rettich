@@ -475,7 +475,7 @@ export function ReceiptUpload() {
   return (
     <Card>
       <p className="text-ink-muted">{t.intro}</p>
-      <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 font-semibold text-white transition-colors hover:bg-brand-800 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600">
+      <label className="mt-4 flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 font-semibold text-white transition-colors hover:bg-brand-600 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-500">
         <FileText size={20} aria-hidden="true" />
         {t.choose}
         <input

@@ -14,8 +14,8 @@ interface ChoiceChipsProps<TValue extends string> {
 }
 
 const FOCUS =
-  'cursor-pointer font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-600';
-const CHOSEN = 'bg-brand-700 text-white shadow-card';
+  'cursor-pointer font-semibold transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-500';
+const CHOSEN = 'bg-brand-500 text-white shadow-card';
 const CHOSEN_DANGER = 'bg-danger text-white shadow-card';
 
 /*
@@ -29,7 +29,7 @@ const LOOKS = {
   chips: {
     group: 'flex flex-wrap gap-2',
     option: `flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm whitespace-nowrap ${FOCUS}`,
-    chosen: `border-brand-700 ${CHOSEN}`,
+    chosen: `border-brand-500 ${CHOSEN}`,
     chosenDanger: `border-danger ${CHOSEN_DANGER}`,
     idle: 'border-line bg-surface text-ink hover:bg-surface-muted',
   },

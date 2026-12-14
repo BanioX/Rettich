@@ -12,7 +12,7 @@ import { useMembers } from './use-members';
 
 const t = messages.people;
 const inputClass =
-  'min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-brand-600';
+  'min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-lg outline-none focus:border-brand-500';
 
 /** Why a name was refused, in words. */
 function problemOf(error: unknown): string {

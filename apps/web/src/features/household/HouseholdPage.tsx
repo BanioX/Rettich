@@ -181,7 +181,7 @@ export function HouseholdPage() {
               setProtect(event.target.checked);
               setPassword('');
             }}
-            className="size-6 shrink-0 accent-brand-700"
+            className="size-6 shrink-0 accent-brand-500"
           />
           {t.protect}
         </label>

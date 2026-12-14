@@ -50,7 +50,7 @@ export function PasswordField({
           onChange={(event) => {
             onChange(event.target.value);
           }}
-          className={`min-h-12 min-w-0 flex-1 rounded-xl border bg-surface px-4 text-lg outline-none focus:border-brand-600 ${
+          className={`min-h-12 min-w-0 flex-1 rounded-xl border bg-surface px-4 text-lg outline-none focus:border-brand-500 ${
             error ? 'border-today' : 'border-line'
           }`}
         />

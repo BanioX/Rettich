@@ -30,7 +30,7 @@ function Entry({ entry }: { entry: GuideEntry }) {
     .join(' · ');
   return (
     <details className="group">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3 has-focus-visible:outline-2 has-focus-visible:outline-brand-500 [&::-webkit-details-marker]:hidden">
         <FoodIcon categoryId={entry.id} />
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{entry.name}</span>
@@ -161,7 +161,7 @@ export function KnowledgePage() {
                 {t.explain.map((item) => (
                   <GroupedListItem key={item.title} inset="text">
                     <details className="group">
-                      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-500 [&::-webkit-details-marker]:hidden">
                         <span className="flex-1">{item.title}</span>
                         <ChevronDown
                           size={18}
@@ -186,7 +186,7 @@ export function KnowledgePage() {
                 {everyday.map((item) => (
                   <GroupedListItem key={item.title} inset="text">
                     <details className="group">
-                      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
+                      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-4 py-3 font-semibold has-focus-visible:outline-2 has-focus-visible:outline-brand-500 [&::-webkit-details-marker]:hidden">
                         <span className="flex-1">{item.title}</span>
                         <ChevronDown
                           size={18}
@@ -228,7 +228,7 @@ export function KnowledgePage() {
             onChange={(event) => {
               setQuery(event.target.value);
             }}
-            className="min-h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-lg outline-none focus:border-brand-600"
+            className="min-h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-lg outline-none focus:border-brand-500"
           />
         </div>
         {groups.length === 0 ? <p className="text-ink-muted">{t.noMatch}</p> : null}
