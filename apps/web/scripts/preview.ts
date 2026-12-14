@@ -1,7 +1,7 @@
 /**
  * Renders small phone-sized previews of app routes so every visible UI change can be reviewed.
  *
- * Usage:  pnpm preview:shots [route ...]      (default routes: / and /styleguide)
+ * Usage:  pnpm preview:shots [--en] [route ...]      (default routes: / and /styleguide)
  *         A route prefixed with `!` is visited but not captured, e.g. `!/dev/seed` for demo data.
  * Output: apps/web/.previews/<timestamp>/sheet.png (all routes side by side) plus one PNG per route.
  *
@@ -15,6 +15,8 @@ import { createServer } from 'vite';
 
 const requested = process.argv.slice(2).filter((arg) => /^!?\//.test(arg));
 const routes = requested.length > 0 ? requested : ['/', '/styleguide'];
+/** `--en` shows the app in English (ADR-0116), as if the person had chosen it. */
+const english = process.argv.includes('--en');
 
 const appRoot = resolve(import.meta.dirname, '..');
 const outDir = join(appRoot, '.previews', new Date().toISOString().replace(/[:.]/g, '-'));
@@ -36,6 +38,11 @@ const browser = await chromium.launch(executablePath ? { executablePath } : {});
 
 try {
   const phone = await browser.newContext({ ...devices['iPhone 14'], deviceScaleFactor: 2 });
+  if (english) {
+    await phone.addInitScript(() => {
+      window.localStorage.setItem('fridgeai:language', 'en');
+    });
+  }
   const page = await phone.newPage();
   const shots: { route: string; png: Buffer }[] = [];
 
