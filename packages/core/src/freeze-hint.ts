@@ -1,3 +1,4 @@
+import { categoryFreezeNote } from './catalog/category-text';
 import { categoryById, fallbackCategory } from './catalog/match';
 import { isFreezable } from './catalog/category';
 
@@ -27,7 +28,7 @@ export function adviseFreezing<T extends FreezeCandidate>(items: readonly T[]): 
     if (isFreezable(category)) {
       advice.suitable.push(item);
     } else {
-      advice.unsuitable.push({ item, note: category.freezeNote?.de });
+      advice.unsuitable.push({ item, note: categoryFreezeNote(category) });
     }
   }
   return advice;

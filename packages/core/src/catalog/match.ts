@@ -53,6 +53,18 @@ const indexed = CATEGORIES.map((category) => ({
 }));
 
 /**
+ * Adds the words of the app's language (ADR-0116), so «minced meat» finds the same category as
+ * «Hackfleisch». Called once at start by `setCategoryTexts`.
+ */
+export function addCategoryKeywords(extra: Readonly<Record<string, readonly string[]>>): void {
+  for (const entry of indexed) {
+    for (const keyword of (extra[entry.category.id] ?? []).map(normalizeFoodText)) {
+      if (keyword.length >= 3 && !entry.keywords.includes(keyword)) entry.keywords.push(keyword);
+    }
+  }
+}
+
+/**
  * Flavour and origin words: «Glace Schokolade», «Eistee Pfirsich», «Appenzeller Bratspeck». They
  * name the product only when nothing else does («Pfirsiche», «Appenzeller ¼ Laib»).
  */

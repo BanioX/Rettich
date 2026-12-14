@@ -1,4 +1,4 @@
-import { categoryById, startOfMonth } from '@fridgeai/core';
+import { categoryNameById, startOfMonth } from '@fridgeai/core';
 import { useState } from 'react';
 import { useAppData } from '../../app/AppData';
 import { messages } from '../../app/messages';
@@ -156,13 +156,12 @@ export function ClimatePage() {
               <Card>
                 <ol className="space-y-2">
                   {footprint.topCategories.map((entry) => {
-                    const category = categoryById(entry.categoryId);
                     return (
                       <li key={entry.categoryId} className="flex items-center gap-2">
                         <FoodIcon categoryId={entry.categoryId} size="xs" />
                         <span>
                           {t.topEntry(
-                            category?.name.de ?? entry.categoryId,
+                            categoryNameById(entry.categoryId),
                             text(co2e(entry.co2eGrams)),
                           )}
                         </span>

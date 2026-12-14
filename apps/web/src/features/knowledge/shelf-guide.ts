@@ -1,11 +1,14 @@
 import {
   CATEGORIES,
-  normalizeFoodText,
-  perishabilityOf,
-  shelfScore,
   type Category,
   type CategoryGroup,
+  categoryKeywords,
+  categoryName,
+  categoryTips,
+  normalizeFoodText,
   type Perishability,
+  perishabilityOf,
+  shelfScore,
   type StorageLocation,
 } from '@fridgeai/core';
 
@@ -62,14 +65,14 @@ function entryOf(category: Category): GuideEntry {
   const kept = keeps(category);
   return {
     id: category.id,
-    name: category.name.de,
+    name: categoryName(category),
     score,
     level: perishabilityOf(score),
     keeps: kept,
     ...(category.afterOpeningDays === undefined ? {} : { openedDays: category.afterOpeningDays }),
     // Frozen food keeps in the freezer anyway; «einfrieren» is about fresh food.
     freezerDays: kept?.at === 'freezer' ? null : freezer,
-    tips: category.tips.de,
+    tips: categoryTips(category),
   };
 }
 
@@ -84,7 +87,9 @@ export function shelfGuide(query = ''): GuideGroup[] {
   const needle = fold(query);
   const matches = (category: Category) =>
     needle === '' ||
-    [category.name.de, ...category.keywords].some((word) => fold(word).includes(needle));
+    [categoryName(category), category.name.de, ...categoryKeywords(category)].some((word) =>
+      fold(word).includes(needle),
+    );
   return GROUP_ORDER.map((group) => ({
     group,
     entries: CATEGORIES.filter(

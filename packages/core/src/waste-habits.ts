@@ -1,3 +1,4 @@
+import { categoryName, categoryTips } from './catalog/category-text';
 import { categoryById, fallbackCategory } from './catalog/match';
 import { toLocalDate } from './dates';
 import type { LocalDate } from './model/primitives';
@@ -48,10 +49,10 @@ export function wasteHabits(input: {
   for (const outcome of wasted) {
     const info = input.itemInfo(outcome.itemId);
     const category = categoryById(info?.categoryId ?? '') ?? fallbackCategory();
-    const name = info?.name ?? category.name.de;
+    const name = info?.name ?? categoryName(category);
     const habit = byCategory.get(category.id);
     if (habit === undefined) {
-      const tip = category.tips.de[0];
+      const tip = categoryTips(category)[0];
       byCategory.set(category.id, {
         categoryId: category.id,
         times: 1,

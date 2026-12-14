@@ -2,27 +2,28 @@ import {
   addDays,
   CATEGORIES,
   categoryById,
+  categoryName,
+  type Container,
   ContainerSchema,
+  type DateKind,
   expiryFromScan,
   fallbackCategory,
   formatSwissDate,
-  matchCategoryByName,
-  minLocalDate,
-  parseScannedCode,
-  piecesPerPackFor,
-  portioningOf,
-  shelfLifeAt,
-  StorageLocationSchema,
-  toBaseQuantity,
-  type Container,
-  type DateKind,
   type Gtin,
   type InputUnit,
   type LocalDate,
+  matchCategoryByName,
+  minLocalDate,
   type Owner,
-  type StorageLocation,
-  type WasteHabit,
+  parseScannedCode,
+  piecesPerPackFor,
+  portioningOf,
   rappen,
+  shelfLifeAt,
+  type StorageLocation,
+  StorageLocationSchema,
+  toBaseQuantity,
+  type WasteHabit,
 } from '@fridgeai/core';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown, Lightbulb } from 'lucide-react';
@@ -61,7 +62,9 @@ const boughtOptions = [
   { value: 'packed' as const, label: t.packed },
   { value: 'loose' as const, label: t.loose },
 ];
-const sortedCategories = [...CATEGORIES].sort((a, b) => a.name.de.localeCompare(b.name.de, 'de'));
+const sortedCategories = [...CATEGORIES].sort((a, b) =>
+  categoryName(a).localeCompare(categoryName(b)),
+);
 const fieldClass = (invalid: boolean, width = 'w-full') =>
   `min-h-12 ${width} rounded-xl border bg-surface px-4 text-lg outline-none focus:border-brand-600 ${
     invalid ? 'border-today' : 'border-line'
@@ -194,7 +197,7 @@ export function AddItemPage() {
       ? messages.containers[container]
       : null,
     price === undefined || price === null || price < 0 ? null : money.format(price),
-    categoryChoice === null ? null : category.name.de,
+    categoryChoice === null ? null : categoryName(category),
     ownerName === undefined ? null : t.ownerSummary(ownerName),
   ]);
 
@@ -732,7 +735,7 @@ export function AddItemPage() {
               >
                 {sortedCategories.map((option) => (
                   <option key={option.id} value={option.id}>
-                    {option.name.de}
+                    {categoryName(option)}
                   </option>
                 ))}
               </select>

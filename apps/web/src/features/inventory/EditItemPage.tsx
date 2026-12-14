@@ -1,14 +1,15 @@
 import {
   CATEGORIES,
   categoryById,
+  categoryName,
+  type DateKind,
   DateKindSchema,
   fallbackCategory,
-  shelfLifeAt,
-  type DateKind,
   type InventoryItemView,
   type LocalDate,
-  type StorageLocation,
   rappen,
+  shelfLifeAt,
+  type StorageLocation,
 } from '@fridgeai/core';
 import { ArrowLeft } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -29,7 +30,9 @@ import { FoodIcon } from '../../ui/FoodIcon';
 const t = messages.editItem;
 const kindOptions = DateKindSchema.options.map((value) => ({ value, label: t.dateKinds[value] }));
 const locationOptions = locationOrder.map((value) => ({ value, label: messages.locations[value] }));
-const sortedCategories = [...CATEGORIES].sort((a, b) => a.name.de.localeCompare(b.name.de, 'de'));
+const sortedCategories = [...CATEGORIES].sort((a, b) =>
+  categoryName(a).localeCompare(categoryName(b)),
+);
 const fieldClass = (invalid: boolean) =>
   `min-h-12 w-full rounded-xl border bg-surface px-4 text-lg tabular-nums outline-none focus:border-brand-600 ${
     invalid ? 'border-today' : 'border-line'
@@ -199,7 +202,7 @@ function EditItemForm({ item }: { item: InventoryItemView }) {
             >
               {sortedCategories.map((option) => (
                 <option key={option.id} value={option.id}>
-                  {option.name.de}
+                  {categoryName(option)}
                 </option>
               ))}
             </select>

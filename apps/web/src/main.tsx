@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
+import './app/content';
 import { AppDataProvider } from './app/AppData';
 import { AppLockGate, AppLockProvider } from './app/lock/AppLock';
 import { createAppRouter } from './app/routes';

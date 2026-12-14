@@ -1,3 +1,4 @@
+import { categoryName } from '../catalog/category-text';
 import { categoryById, fallbackCategory, normalizeFoodText } from '../catalog/match';
 import { CONTRACT_V1, type FrequentProduct } from '../contract/operations';
 import { toLocalDate } from '../dates';
@@ -182,7 +183,7 @@ export function createInsightQueries({ storage, clock }: AppContext) {
           : spot.name;
       const initials = item.owner === 'shared' ? undefined : initialsById.get(item.owner);
       return {
-        name: productById.get(item.productId)?.name ?? category.name.de,
+        name: productById.get(item.productId)?.name ?? categoryName(category),
         categoryId: category.id,
         location: item.location,
         quantity: item.quantity,
@@ -205,7 +206,7 @@ export function createInsightQueries({ storage, clock }: AppContext) {
         categoryId: category.id,
         name:
           (item === undefined ? undefined : productById.get(item.productId)?.name) ??
-          category.name.de,
+          categoryName(category),
       };
     });
     const purchases = receipts
